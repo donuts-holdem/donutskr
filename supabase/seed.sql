@@ -1,3 +1,2 @@
--- Minimal, non-destructive development seed after all migrations.
--- Never import the handoff demo passwords into Auth or production data.
-insert into public.site_config (id) values (1) on conflict (id) do nothing;
+-- 개발용 seed. 계정이나 신청 데이터는 넣지 않는다.
+-- 운영진은 Supabase Auth에 계정을 만든 뒤 public.admin_emails에 이메일을 추가한다.

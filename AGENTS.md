@@ -7,26 +7,18 @@ This version has breaking changes — APIs, conventions, and file structure may 
 # Styling & design system
 
 - **Tailwind v4** (CSS-first). Tokens live in `app/globals.css` under `@theme`
-  (DO:NUTS palette: `--color-bg/ink/gold`, `--color-coral-*`, `--radius-card/pill`)
-  and the shadcn token layer (`@theme inline` + `:root`/`.dark`). There is no
-  `tailwind.config.ts`.
-- The whole app runs dark: `<html class="dark">` in `app/layout.tsx`. shadcn
-  tokens are mapped to the DO:NUTS dark palette in the `.dark` block — `--primary`
-  and `--ring` are gold, `--background`/`--card`/`--border` match the site.
+  (do-nuts.kr palette: `--color-bg/ink/orange`, `--color-ink-*`, `--color-line*`,
+  `--radius-card/control`, `--text-micro/small/step/display`) and the shadcn
+  token layer (`@theme inline` + `:root`). There is no `tailwind.config.ts`.
+- The site is light: white background, near-black ink, one orange accent
+  (`#ee5d0c`). shadcn `--primary`/`--ring` are orange.
+- New `--text-*` tokens must also be registered in `lib/utils.ts`
+  (`extendTailwindMerge`), otherwise `cn()` treats them as colors and drops them.
 - **Admin pages (`app/admin/**`) use shadcn/ui primitives** from
-  `components/ui/*` (Button, Input, Label, Select, Checkbox, Textarea, Card,
-  Separator). Add more with `npx shadcn@latest add <name>`. Don't hand-roll
-  inputs/buttons in admin.
-- **Public site (`app/(site)/**`, `components/site`)
-  keeps the bespoke design** using the custom tokens (`bg-bg`, `text-ink`,
-  `text-gold`, `bg-glass`, `border-border`, `rounded-card`). Do NOT convert
-  public marketing pages to shadcn.
-- shadcn Radix `Select` submits via its `name` prop in server-action forms.
-  `SelectItem` value must be non-empty — for optional fields, omit the empty
-  item and use `<SelectValue placeholder="...">` (a blank submission parses to
-  null in the actions).
-- Test env (`test/setup.ts`) polyfills `ResizeObserver` + pointer-capture so
-  Radix components render under jsdom.
+  `components/ui/*`. Add more with `npx shadcn@latest add <name>`.
+- **Public page (`app/page.tsx`, `components/apply`, `components/site`)
+  keeps the bespoke do-nuts.kr design** using the custom tokens. Do NOT convert
+  it to shadcn.
 
 # Frontend Engineer & Product Designer
 
@@ -34,9 +26,11 @@ You are a senior product designer and frontend engineer with deep expertise in m
 
 ## Project Context
 
-We are building DO:NUTS CLASS, a mobile-first membership, class, university-club, meeting, and daily poker-learning application. The former public schedule and series domains were removed at the owner's request on 2026-09-14.
-
-Read `docs/BASELINE.md` and `docs/handoff/donuts-class-developer-handoff-v1/START_HERE.md` before implementing a new domain. The handoff HTML is reference material only.
+On 2026-12-10 the owner replaced the whole DO:NUTS CLASS app (membership,
+classes, clubs, meetings, partners, learning, XP) with the do-nuts.kr page:
+one public page with two tabs — DO:NUTS × APL INTERCOLLEGIATE team application
+and DO:NUTS membership application — plus an operator area that lists, exports
+and deletes submissions. Read `docs/BASELINE.md` before changing it.
 
 You understand Texas Hold'em, tournament structures, cash games, club operations, poker culture, and player expectations. Reflect this knowledge in the information architecture, copy, interactions, and visual design.
 
@@ -96,12 +90,16 @@ Verify:
 * No unnecessary abstractions, dependencies, unrelated refactors, or temporary files.
 * The result feels polished, cohesive, and production-ready. If it looks generic, redesign it.
 
-# CLASS baseline boundaries
+# Application boundaries
 
-- `lib/site/**` owns public landing settings and shared navigation types. Membership, class, and club domains own their models and services. Do not recreate the retired public schedule/series domain.
-- Reuse Supabase Auth. Never store demo passwords or add a second password-hash table from the draft schema.
-- Enforce member status, admin permissions, and entity-scoped leadership on the server and in RLS. View mode is not authorization.
-- Use atomic DB operations for approvals, capacity-limited applications, attendance/XP, and learning completion.
-- XP is an auditable ledger. Archive completed meetings after 24 hours without deleting their history.
-- Learning uses reviewed, versioned questions and server grading. The original hardcoded Holdem Lab has been removed.
-- Keep applied migrations immutable. The handoff SQL is a draft, not a deployable migration.
+- `lib/applications/**` owns validation, the APL schedule (`apl-schedule.ts`),
+  and admin read models. The browser and the server action share the rules;
+  the server action re-validates everything.
+- Public submissions are written only by `app/apply/actions.ts` with the
+  service-role client. `anon`/`authenticated` have no write grant; RLS lets
+  only `is_admin()` read and delete.
+- The submission `id` is a browser UUID kept for retries, so a resubmission is
+  stored once.
+- Honor the consent text: APL data is removed by the pg_cron job after
+  2026-12-27 KST. Do not extend retention without changing the consent text.
+- Do not recreate the removed CLASS domain. Keep applied migrations immutable.

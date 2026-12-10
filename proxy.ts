@@ -5,26 +5,17 @@ export async function proxy(request: NextRequest) {
   const { response, user } = await updateSession(request);
   const { pathname } = request.nextUrl;
 
-  // Guard all /admin/* routes except /admin/login itself
-  if (
-    pathname.startsWith("/admin") &&
-    !pathname.startsWith("/admin/login") &&
-    !user
-  ) {
+  // 로그인 페이지를 뺀 /admin/*는 세션이 있어야 한다. 운영진 권한은 requireAdmin과 RLS가 확인한다.
+  if (!pathname.startsWith("/admin/login") && !user) {
     const redirectResponse = NextResponse.redirect(new URL("/admin/login", request.url));
     response.cookies.getAll().forEach(cookie => redirectResponse.cookies.set(cookie));
     return redirectResponse;
   }
 
-  // Membership authorization lives in its DAL and RLS, not in this proxy.
   response.headers.set("Cache-Control", "private, no-store");
   return response;
 }
 
 export const config = {
-  matcher: [
-    "/admin", "/admin/:path*", "/login", "/signup/:path*",
-    "/membership/:path*", "/home", "/my", "/class/:path*", "/club/:path*", "/leader/:path*",
-    "/forgot-password", "/reset-password", "/auth/callback",
-  ],
+  matcher: ["/admin", "/admin/:path*"],
 };

@@ -1,37 +1,26 @@
 import type { Metadata, Viewport } from "next";
-import { Inter } from "next/font/google";
 import "@/app/globals.css";
 
-const inter = Inter({
-  variable: "--font-inter",
-  subsets: ["latin"],
-});
+const title = "함께하는 즐거운 성장 DO:NUTS";
+const description = "도너츠 스쿨과 DO:NUTS × APL INTERCOLLEGIATE 소개 및 참가신청.";
 
 export const metadata: Metadata = {
-  title: "DO:NUTS",
-  description: "DO:NUTS CLASS · 대학 포커 동아리연합",
+  metadataBase: new URL("https://do-nuts.kr"),
+  title,
+  description,
+  openGraph: { type: "website", title, description, url: "/", images: "/donuts-logo.png" },
+  twitter: { card: "summary_large_image", title, description, images: "/donuts-logo.png" },
 };
 
-// Dark-theme platform hints: matches scrollbars/form controls to the theme and
-// sets the browser UI color.
 export const viewport: Viewport = {
-  themeColor: "#0A0908",
-  colorScheme: "dark",
+  themeColor: "#ffffff",
+  colorScheme: "light",
 };
 
-// Root shell only (html/body/font). Site chrome lives in app/(site)/layout.tsx
-// so member and admin routes can use their own navigation.
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html
-      lang="ko"
-      className={`${inter.variable} dark h-full antialiased`}
-    >
-      <body className="min-h-full flex flex-col bg-bg text-ink overflow-x-clip">{children}</body>
+    <html lang="ko" className="h-full antialiased">
+      <body className="flex min-h-full flex-col overflow-x-clip">{children}</body>
     </html>
   );
 }

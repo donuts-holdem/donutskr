@@ -22,3 +22,6 @@ if (!HTMLElement.prototype.setPointerCapture) {
 if (!HTMLElement.prototype.releasePointerCapture) {
   HTMLElement.prototype.releasePointerCapture = () => {};
 }
+
+// jsdom은 scrollTo를 구현하지 않는다. 단계 이동 시 호출된다.
+window.scrollTo = () => {};

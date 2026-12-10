@@ -1,95 +1,39 @@
-# DO:NUTS CLASS
+# DO:NUTS
 
-Development baseline for the DO:NUTS university poker union's membership,
-classes, clubs, meetings, partners, and daily learning application.
+do-nuts.kr 신청 사이트. 한 페이지에 두 탭이 있다.
 
-The former public schedule and series, their operator tools, and their database
-tables are removed by migration `0031_remove_schedule_series.sql`.
-The app uses email login with verification, independent affiliation approvals,
-class sessions and attendance, club/DO:NUTS meetings, partners, daily learning,
-an auditable XP ledger and member administration. See the reference-completion
-report for the applied schema and remaining enrollment-content prerequisites.
+- **APL INTERCOLLEGIATE** (기본, `/#apl`): DO:NUTS × APL INTERCOLLEGIATE 소개, 상세 안내,
+  개인정보 동의, 팀 정보, 예선 가능 일정 선택, 완료.
+- **DO:NUTS 가입신청** (`/#join`): 도너츠 소개·인스타그램·활동 계획, 개인정보 동의,
+  가입정보, 카카오톡 공지방 안내.
 
-## Start here
-
-- [Baseline architecture and decisions](docs/BASELINE.md)
-- [Original developer handoff](docs/handoff/donuts-class-developer-handoff-v1/START_HERE.md)
-- [Product requirements](docs/handoff/donuts-class-developer-handoff-v1/docs/01_PRODUCT_REQUIREMENTS.md)
-- [XP and daily learning](docs/handoff/donuts-class-developer-handoff-v1/docs/05_XP_DAILY_LEARNING.md)
-- [Database migration notes](supabase/README.md)
-- [Membership implementation and rollout](docs/MEMBERSHIP.md)
-- [Reference completion and verification](docs/REFERENCE_COMPLETION.md)
-- [Engineering and design rules](AGENTS.md)
+신청은 Supabase `apl_applications`, `membership_applications`에 저장된다.
+운영진은 `/admin`(가입신청)과 `/admin/apl`(APL 참가신청)에서 목록을 보고, CSV로 내려받고,
+개별 신청을 삭제한다.
 
 ## Development
 
-Use Node.js 22 or later and npm. Install the lockfile dependencies with `npm ci`.
-Configure `.env.local` using the variables documented in `.env.example`:
-
-- `NEXT_PUBLIC_SUPABASE_URL`
-- `NEXT_PUBLIC_SUPABASE_ANON_KEY`
-- `SUPABASE_SERVICE_ROLE_KEY` (server-only auth throttling and withdrawal cleanup)
-- `SITE_URL` (canonical origin for authentication emails)
-- `ADMIN_EMAILS` (optional extra administrator restriction)
-
-Connect a Supabase project with the repository migrations applied, then run:
+Node.js 22 이상. `npm ci` 후 `.env.example`대로 `.env.local`을 채우고 `npm run dev`.
 
 ```sh
-npm run dev
-```
-
-`/` shows the original DO:NUTS hero without the former lower content sections.
-The landing links to member services. `/admin` opens member management, and
-`/admin/settings` manages public page settings. Admin identities must be authorized by
-`public.admin_emails`; being signed in is not sufficient.
-
-## Code structure
-
-```text
-app/(site)/         Public landing
-app/(auth)/         Member signup, login, recovery, and application status
-app/(member)/       Authenticated member home, profile, and scoped approvals
-app/admin/          Membership, class, club, learning and public settings screens
-components/site/    Public navigation and footer
-components/ui/      Shared shadcn primitives
-lib/site/           Public settings queries and shared navigation types
-lib/membership/     Membership models, authorization, queries, and validation
-lib/supabase/       Shared Auth/database clients
-supabase/           Migration history and minimal non-destructive seed
-docs/handoff/       Original product reference and prototype
-```
-
-Member features get their own domain modules and route shell as described in
-`docs/BASELINE.md`. The handoff prototype and demo credentials are not runtime
-application code or production seeds.
-
-## Checks
-
-```sh
-npm test
+npm test          # vitest
+npm run typecheck
 npm run lint
 npm run build
-npm run typecheck
 ```
 
-The production build generates route types; run it before the standalone type
-check on a fresh checkout. Existing `next/font/google` fonts require network
-access during the build.
+## 구조
 
-## Database transition
+```text
+app/page.tsx              공개 페이지 (서버에서 APL 일정 마감 계산)
+app/apply/actions.ts      신청 저장 server action
+app/admin/                운영진 로그인, 신청 목록, CSV 내보내기
+components/apply/         신청 흐름과 정적 안내 본문
+components/admin/         어드민 전용 컴포넌트
+hooks/                    클라이언트 hook (완료 기억, 해시 탭, 숫자 포맷, 단계 포커스)
+lib/applications/         검증, APL 일정, 어드민 조회·CSV
+supabase/migrations/      마이그레이션 기록 (적용된 파일은 수정하지 않음)
+```
 
-Migration `0031_remove_schedule_series.sql` drops `events`, `seasons`,
-`blind_structures`, `blind_structure_rows`, `activate_season(uuid)` and `row_type`.
-It preserves member/class/club/meeting/learning data, Auth, Storage and site settings.
-Back up the target and deploy this application before applying the migration.
-Unknown dependencies stop the transaction; the migration does not use CASCADE.
-
-Applied migrations remain in place and replay in their original order.
-The remote migration history uses timestamps; do not blindly push the numbered
-filenames over an existing project. `supabase/seed.sql` only ensures that the
-public settings singleton exists. CLASS history keeps its own archival rules.
-
-Migration `0024_membership_foundation.sql` adds membership without changing any
-schedule/series table. Signup is closed by default. Before opening enrollment,
-follow `docs/MEMBERSHIP.md` for migrations, email delivery, callback URLs, actual
-catalog setup, and the published privacy notice. No demo identities are created.
+APL 예선 일정이나 신청 마감이 바뀌면 `lib/applications/apl-schedule.ts`만 고친다.
+날짜가 지난 슬롯은 자동으로 마감된다.

@@ -1,36 +1,19 @@
 # Database migrations
 
-The public-site tables after migration `0031` are:
+`0037_remove_class_domain.sql` 이후 public 스키마에는 다음만 남는다.
 
-- `site_config`
-- `admin_emails`
+- `membership_applications`, `apl_applications` (0036): 공개 신청 접수함
+- `admin_emails` + `is_admin()`: 운영진 권한
+- `membership_auth_limits` + `consume_member_auth_attempt()`: 어드민 로그인 시도 제한
+- pg_cron `donuts-apl-applications-retention`: 2026-12-28 0시(KST) 이후 APL 신청 삭제
 
-Supabase owns the Auth and Storage schemas. The `media` bucket and admin storage
-policies are retained. `0024_membership_foundation.sql` adds membership catalogs,
-profiles, applications, leadership assignments, audit records, RLS, and atomic
-approval functions. It does not modify the tables listed above. A local migration
-file is not evidence that the remote database has been migrated.
+프로덕션 히스토리는 timestamp 버전에 숫자 파일명을 이름으로 기록한다.
+`supabase db push`로 옛 마이그레이션을 다시 적용하지 않는다. 새 마이그레이션은
+백업 후 Management API(`POST /v1/projects/{ref}/database/migrations`)나 Supabase MCP의
+`apply_migration`으로 하나씩 적용한다. 적용된 파일은 고치지 않는다.
 
-For a fresh database, apply migrations in their recorded order. The existing
-production history uses timestamp versions with numeric filenames in the names;
-do not blindly run `supabase db push` and reapply historical numeric migrations.
-Apply only the new migration through a history-aware, backed-up rollout.
-Keep already-applied migration files unchanged. For an existing project, deploy
-the cleaned application and back up the database before applying `0031`; it drops
-`events`, `seasons`, `blind_structures`, `blind_structure_rows`, the season
-activation function and `row_type`. Member/class/club/meeting/learning data and
-shared Auth/Storage/site settings remain. Unknown dependencies abort the entire
-transaction instead of being removed with CASCADE.
+`0037`은 CLASS 테이블 35개와 함수 78개를 지운다. 배포된 앱이 그 테이블을 쓰는 동안에는
+적용하지 않는다. 새 앱을 배포한 직후에 적용한다.
 
-See [the removal record](../docs/SCHEDULE_SERIES_REMOVAL.md) for the object list,
-backup, validation and rollout details.
-
-The seed is non-destructive and contains no demo accounts. To authorize an actual
-operator, create their identity in Supabase Auth and add their email to
-`public.admin_emails` using a privileged database connection. An optional
-`ADMIN_EMAILS` environment value can restrict the list further; it cannot grant
-access on its own.
-
-The original handoff SQL under `docs/handoff` is reference material, not a
-migration. Membership reuses Auth with explicit RLS, scoped leadership, audit
-records, and transactions. See `docs/BASELINE.md` and `docs/MEMBERSHIP.md`.
+운영진 추가: Supabase Auth에 계정을 만들고 `public.admin_emails`에 이메일을 넣는다.
+`ADMIN_EMAILS` 환경변수는 목록을 더 좁힐 뿐 권한을 주지 않는다.
