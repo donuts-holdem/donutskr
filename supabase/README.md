@@ -3,7 +3,7 @@
 `0038` 기준 public 스키마.
 
 - `apl_applications` (0036): APL 신청 접수함. `membership_applications`는 0039에서 지운다.
-- `members`, `tournament_results`, `activities`, `activity_photos` (0038)와 버킷 `activity-photos`(공개), `avatars`(공개), `evidence`(비공개)
+- `members`, `tournament_results`, `activities`, `activity_photos` (0038)와 버킷 `activity-photos`(공개), `avatars`(공개), `evidence`(비공개). 0040에서 삭제용 SELECT 정책을 더했다.
 - `admin_emails` + `is_admin()`: 운영진 권한
 - `membership_auth_limits` + `consume_member_auth_attempt()`: 어드민 로그인 시도 제한
 - pg_cron `donuts-apl-applications-retention`: 2026-12-28 0시(KST) 이후 APL 신청 삭제

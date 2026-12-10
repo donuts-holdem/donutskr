@@ -4,7 +4,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { getMemberSession, requireMember } from "@/lib/members/server";
 import { FormInputError, parseMemberForm, parseResultForm } from "@/lib/members/validation";
-import { isOwnedPath } from "@/lib/storage";
+import { isOwnedPath, removeStorageFiles } from "@/lib/storage";
 import { createServerSupabase } from "@/lib/supabase/server";
 import { createServiceRoleSupabase } from "@/lib/supabase/service-role";
 
@@ -103,7 +103,7 @@ export async function setAvatar(path: string | null): Promise<ActionState> {
     const { error } = await supabase.from("members").update({ avatar_path: path }).eq("id", member.id);
     if (error) throw error;
     if (member.avatar_path && member.avatar_path !== path) {
-      await supabase.storage.from("avatars").remove([member.avatar_path]);
+      await removeStorageFiles(supabase, "avatars", [member.avatar_path]);
     }
   } catch (error) {
     return failure(error);
@@ -136,7 +136,7 @@ export async function saveResult(_state: ActionState, form: FormData): Promise<A
       if (error) throw error;
       if (data.length !== 1) throw new FormInputError("기록을 찾을 수 없습니다.");
       if (previous?.evidence_path && previous.evidence_path !== input.evidencePath) {
-        await supabase.storage.from("evidence").remove([previous.evidence_path]);
+        await removeStorageFiles(supabase, "evidence", [previous.evidence_path]);
       }
     } else {
       const { error } = await supabase.from("tournament_results").insert({ ...row, member_id: member.id });
@@ -155,7 +155,7 @@ export async function deleteResult(id: string): Promise<ActionState> {
     const { data, error } = await supabase.from("tournament_results").delete().eq("id", id).select("evidence_path");
     if (error) throw error;
     if (data.length !== 1) throw new FormInputError("기록을 찾을 수 없습니다.");
-    if (data[0].evidence_path) await supabase.storage.from("evidence").remove([data[0].evidence_path]);
+    if (data[0].evidence_path) await removeStorageFiles(supabase, "evidence", [data[0].evidence_path]);
   } catch (error) {
     return failure(error);
   }
@@ -171,7 +171,7 @@ export async function withdraw(_state: ActionState, form: FormData): Promise<Act
     const admin = createServiceRoleSupabase();
     for (const bucket of ["avatars", "evidence"] as const) {
       const { data: files } = await admin.storage.from(bucket).list(member.id, { limit: 1000 });
-      if (files?.length) await admin.storage.from(bucket).remove(files.map(file => `${member.id}/${file.name}`));
+      if (files?.length) await removeStorageFiles(admin, bucket, files.map(file => `${member.id}/${file.name}`));
     }
     const { error } = await admin.auth.admin.deleteUser(member.id);
     if (error) throw error;

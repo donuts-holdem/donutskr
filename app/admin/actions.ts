@@ -6,6 +6,7 @@ import { redirect } from "next/navigation";
 import { sanitizeActivityHtml } from "@/lib/activities/sanitize";
 import { ActivityInputError, parseActivityForm } from "@/lib/activities/validation";
 import { requireAdmin } from "@/lib/auth";
+import { removeStorageFiles } from "@/lib/storage";
 import { createServerSupabase } from "@/lib/supabase/server";
 import { createServiceRoleSupabase } from "@/lib/supabase/service-role";
 
@@ -147,7 +148,7 @@ export async function deleteActivity(id: string): Promise<AdminResult> {
     const { data, error } = await supabase.from("activities").delete().eq("id", id).select("id");
     if (error) throw error;
     if (data.length !== 1) throw new ActivityInputError("활동을 찾을 수 없습니다.");
-    if (photos?.length) await supabase.storage.from("activity-photos").remove(photos.map(photo => photo.path));
+    if (photos?.length) await removeStorageFiles(supabase, "activity-photos", photos.map(photo => photo.path));
   } catch (error) {
     return failure(error, "활동을 삭제하지 못했습니다.");
   }
@@ -163,7 +164,7 @@ export async function addActivityPhoto(activityId: string, path: string, width: 
     const { count } = await supabase.from("activity_photos").select("id", { count: "exact", head: true }).eq("activity_id", activityId);
     const { error } = await supabase.from("activity_photos").insert({ activity_id: activityId, path, width, height, sort: count ?? 0 });
     if (error) {
-      await supabase.storage.from("activity-photos").remove([path]);
+      await removeStorageFiles(supabase, "activity-photos", [path]);
       if (error.message.includes("photo_limit")) throw new ActivityInputError("사진은 활동 하나에 30장까지 올릴 수 있습니다.");
       throw error;
     }
@@ -183,7 +184,7 @@ export async function deleteActivityPhoto(photoId: string): Promise<AdminResult>
     if (error) throw error;
     if (data.length !== 1) throw new ActivityInputError("사진을 찾을 수 없습니다.");
     activityId = data[0].activity_id;
-    await supabase.storage.from("activity-photos").remove([data[0].path]);
+    await removeStorageFiles(supabase, "activity-photos", [data[0].path]);
   } catch (error) {
     return failure(error, "사진을 지우지 못했습니다.");
   }
