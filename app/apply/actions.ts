@@ -4,7 +4,6 @@ import { createServiceRoleSupabase } from "@/lib/supabase/service-role";
 import {
   ApplicationInputError,
   parseAplApplication,
-  parseMembershipApplication,
 } from "@/lib/applications/validation";
 
 export type SubmitResult = { ok: true } | { ok: false; error: string };
@@ -15,29 +14,6 @@ function failure(error: unknown): SubmitResult {
   if (error instanceof ApplicationInputError) return { ok: false, error: error.message };
   console.error("[apply] submission failed", error);
   return { ok: false, error: SAVE_FAILED };
-}
-
-export async function submitMembershipApplication(input: unknown): Promise<SubmitResult> {
-  try {
-    const now = new Date();
-    const application = parseMembershipApplication(input, now);
-    // 같은 id를 다시 보내면(응답 유실 후 재시도) 기존 행을 그대로 둔다.
-    const { error } = await createServiceRoleSupabase()
-      .from("membership_applications")
-      .upsert({
-        id: application.id,
-        name: application.name,
-        school: application.school,
-        major: application.major,
-        phone: application.phone,
-        birth_date: application.birthDate,
-        consented_at: now.toISOString(),
-      }, { onConflict: "id", ignoreDuplicates: true });
-    if (error) throw error;
-    return { ok: true };
-  } catch (error) {
-    return failure(error);
-  }
 }
 
 export async function submitAplApplication(input: unknown): Promise<SubmitResult> {

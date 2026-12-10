@@ -1,39 +1,17 @@
 import { describe, expect, it } from "vitest";
-import { parseAplApplication, parseBirthDate, parseMembershipApplication } from "@/lib/applications/validation";
+import { parseAplApplication, parseBirthDate } from "@/lib/applications/validation";
 
 const NOW = new Date("2026-12-10T12:00:00+09:00");
 const ID = "3f2b8c1e-4d5a-4b6c-8d7e-9f0a1b2c3d4e";
 
-const membership = {
-  id: ID, consent: true, name: " 홍길동 ", school: "세종대학교", major: "", phone: "010-1234-5678", birth: "2001/01/31",
-};
-
-describe("가입신청 검증", () => {
-  it("값을 다듬어 저장 형식으로 바꾼다", () => {
-    expect(parseMembershipApplication(membership, NOW)).toEqual({
-      id: ID, name: "홍길동", school: "세종대학교", major: null, phone: "010-1234-5678", birthDate: "2001-01-31",
-    });
-  });
-
-  it("동의 없이는 받지 않는다", () => {
-    expect(() => parseMembershipApplication({ ...membership, consent: false }, NOW)).toThrow("동의");
-  });
-
+describe("생년월일 검증", () => {
   it.each(["2001/02/30", "1899/12/31", "2026/12/11", "20010131", "2001-01-31"])("잘못된 생년월일 %s를 거절한다", birth => {
-    expect(() => parseMembershipApplication({ ...membership, birth }, NOW)).toThrow("생년월일");
+    expect(parseBirthDate(birth, NOW)).toBeNull();
   });
 
-  it("오늘(KST) 날짜는 허용한다", () => {
+  it("오늘(KST) 날짜와 실제 날짜는 허용한다", () => {
     expect(parseBirthDate("2026/12/10", NOW)).toBe("2026-12-10");
-  });
-
-  it.each(["01012345678", "010-123-5678", "02-1234-5678"])("잘못된 전화번호 %s를 거절한다", phone => {
-    expect(() => parseMembershipApplication({ ...membership, phone }, NOW)).toThrow("전화번호");
-  });
-
-  it("빈 이름과 잘못된 id를 거절한다", () => {
-    expect(() => parseMembershipApplication({ ...membership, name: "  " }, NOW)).toThrow("이름");
-    expect(() => parseMembershipApplication({ ...membership, id: "x" }, NOW)).toThrow();
+    expect(parseBirthDate("2001/01/31", NOW)).toBe("2001-01-31");
   });
 });
 

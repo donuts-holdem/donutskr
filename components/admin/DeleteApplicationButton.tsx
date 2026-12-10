@@ -2,22 +2,21 @@
 
 import { useState, useTransition } from "react";
 import { toast } from "sonner";
-import { deleteApplication } from "@/app/admin/actions";
-import type { ApplicationKind } from "@/lib/applications/records";
+import { deleteAplApplication } from "@/app/admin/actions";
 import {
   AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription,
   AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
 import { Button } from "@/components/ui/button";
 
-export function DeleteApplicationButton({ kind, id, label }: { kind: ApplicationKind; id: string; label: string }) {
+export function DeleteApplicationButton({ id, label }: { id: string; label: string }) {
   const [open, setOpen] = useState(false);
   const [pending, startTransition] = useTransition();
 
   function confirm(event: React.MouseEvent) {
     event.preventDefault();
     startTransition(async () => {
-      const result = await deleteApplication(kind, id);
+      const result = await deleteAplApplication(id);
       if (result.error) {
         toast.error(result.error);
         return;

@@ -5,15 +5,6 @@ const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3
 
 export class ApplicationInputError extends Error {}
 
-export type MembershipApplication = {
-  id: string;
-  name: string;
-  school: string;
-  major: string | null;
-  phone: string;
-  birthDate: string; // YYYY-MM-DD
-};
-
 export type AplApplication = {
   id: string;
   type: "complete" | "matching";
@@ -65,25 +56,6 @@ export function parseBirthDate(value: string, now: Date): string | null {
   ) return null;
   const iso = `${match[1]}-${match[2]}-${match[3]}`;
   return iso <= kstDate(now) ? iso : null;
-}
-
-export function parseMembershipApplication(input: unknown, now: Date): MembershipApplication {
-  const data = record(input);
-  if (data.consent !== true) throw new ApplicationInputError("개인정보 수집·이용에 동의해 주세요.");
-  const majorRaw = typeof data.major === "string" ? data.major.trim() : "";
-  if (majorRaw.length > 100) throw new ApplicationInputError("학과는 100자 이내로 입력해 주세요.");
-  const birthDate = typeof data.birth === "string" ? parseBirthDate(data.birth, now) : null;
-  if (!birthDate) {
-    throw new ApplicationInputError("생년월일을 확인해 주세요. 실제 생년월일을 YYYY/MM/DD 형식으로 입력해 주세요.");
-  }
-  return {
-    id: id(data.id),
-    name: text(data.name, 50, "이름을 50자 이내로 입력해 주세요."),
-    school: text(data.school, 100, "학교를 100자 이내로 입력해 주세요."),
-    major: majorRaw || null,
-    phone: phone(data.phone, "전화번호를 010-1234-5678 형식으로 입력해 주세요."),
-    birthDate,
-  };
 }
 
 export function parseAplApplication(input: unknown, now: Date): AplApplication {

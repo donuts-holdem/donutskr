@@ -1,13 +1,20 @@
-/* 어드민 목록과 CSV 내보내기가 함께 쓰는 신청 행 타입과 표시 규칙. */
+/* 어드민 목록과 CSV 내보내기가 함께 쓰는 행 타입과 표시 규칙. */
 
-export type MembershipApplicationRow = {
+export type MemberSheetRow = {
   id: string;
   name: string;
   school: string;
-  major: string | null;
+  enrollment_status: string;
   phone: string;
   birth_date: string;
+  profile_public: boolean;
+  approved_at: string | null;
+  notice_room_requested_at: string | null;
   created_at: string;
+  providers: string[];
+  last_sign_in_at: string | null;
+  approved_prize_krw: number;
+  pending_results: number;
 };
 
 export type AplApplicationRow = {
@@ -20,15 +27,16 @@ export type AplApplicationRow = {
   created_at: string;
 };
 
-export type ApplicationKind = "membership" | "apl";
+export type ExportKind = "members" | "apl";
 
-export const APPLICATION_TABLES: Record<ApplicationKind, string> = {
-  membership: "membership_applications",
-  apl: "apl_applications",
-};
+export function isExportKind(value: string): value is ExportKind {
+  return value === "members" || value === "apl";
+}
 
-export function isApplicationKind(value: string): value is ApplicationKind {
-  return value === "membership" || value === "apl";
+const PROVIDER_LABELS: Record<string, string> = { kakao: "카카오", google: "구글", email: "이메일" };
+
+export function providerLabel(providers: string[]) {
+  return providers.map(provider => PROVIDER_LABELS[provider] ?? provider).join(", ") || "—";
 }
 
 export function formatKst(iso: string) {
@@ -41,6 +49,10 @@ export function formatKst(iso: string) {
     minute: "2-digit",
     hour12: false,
   }).format(new Date(iso));
+}
+
+export function kstFileDate(now: Date) {
+  return new Intl.DateTimeFormat("sv-SE", { timeZone: "Asia/Seoul" }).format(now);
 }
 
 export function aplTypeLabel(row: Pick<AplApplicationRow, "application_type" | "members">) {
@@ -58,10 +70,17 @@ function toCsv(rows: string[][]) {
   return "﻿" + rows.map(row => row.map(csvCell).join(",")).join("\r\n") + "\r\n";
 }
 
-export function membershipCsv(rows: MembershipApplicationRow[]) {
+export function memberCsv(rows: MemberSheetRow[]) {
   return toCsv([
-    ["접수 시각(KST)", "이름", "학교", "학과", "전화번호", "생년월일", "신청 ID"],
-    ...rows.map(row => [formatKst(row.created_at), row.name, row.school, row.major ?? "", row.phone, row.birth_date, row.id]),
+    ["가입 시각(KST)", "이름", "대학(소속)", "재학 여부", "전화번호", "생년월일", "로그인", "공지톡방 입장 신청(KST)", "운영진 승인(KST)", "프로필 공개", "승인 누적 상금(원)", "회원 ID"],
+    ...rows.map(row => [
+      formatKst(row.created_at), row.name, row.school, row.enrollment_status, row.phone, row.birth_date,
+      providerLabel(row.providers),
+      row.notice_room_requested_at ? formatKst(row.notice_room_requested_at) : "",
+      row.approved_at ? formatKst(row.approved_at) : "",
+      row.profile_public ? "공개" : "비공개",
+      String(row.approved_prize_krw), row.id,
+    ]),
   ]);
 }
 
@@ -73,8 +92,4 @@ export function aplCsv(rows: AplApplicationRow[]) {
       row.members.join(" / "), row.slots.join(" / "), row.id,
     ]),
   ]);
-}
-
-export function kstFileDate(now: Date) {
-  return new Intl.DateTimeFormat("sv-SE", { timeZone: "Asia/Seoul" }).format(now);
 }

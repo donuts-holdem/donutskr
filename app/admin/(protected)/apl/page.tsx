@@ -46,7 +46,7 @@ export default async function AplApplicationsPage() {
                 <TableCell>
                   <ul className="space-y-0.5 tabular-nums">{row.slots.map(slot => <li key={slot}>{slot}</li>)}</ul>
                 </TableCell>
-                <TableCell className="text-right"><DeleteApplicationButton kind="apl" id={row.id} label={`${row.school} ${row.members[0]}`} /></TableCell>
+                <TableCell className="text-right"><DeleteApplicationButton id={row.id} label={`${row.school} ${row.members[0]}`} /></TableCell>
               </TableRow>
             ))}
           </TableBody>

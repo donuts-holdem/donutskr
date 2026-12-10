@@ -5,7 +5,9 @@ import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
 
 const LINKS = [
-  { href: "/admin", label: "DO:NUTS 가입신청" },
+  { href: "/admin", label: "가입 신청 시트" },
+  { href: "/admin/results", label: "입상 기록 검토" },
+  { href: "/admin/activities", label: "활동" },
   { href: "/admin/apl", label: "APL 참가신청" },
 ] as const;
 
@@ -14,7 +16,7 @@ export function AdminNav() {
   return (
     <nav aria-label="관리자 메뉴" className="flex gap-1 overflow-x-auto">
       {LINKS.map(link => {
-        const active = pathname === link.href;
+        const active = link.href === "/admin" ? pathname === "/admin" : pathname.startsWith(link.href);
         return (
           <Link
             key={link.href}

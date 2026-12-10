@@ -26,11 +26,11 @@ You are a senior product designer and frontend engineer with deep expertise in m
 
 ## Project Context
 
-On 2026-12-10 the owner replaced the whole DO:NUTS CLASS app (membership,
-classes, clubs, meetings, partners, learning, XP) with the do-nuts.kr page:
-one public page with two tabs — DO:NUTS × APL INTERCOLLEGIATE team application
-and DO:NUTS membership application — plus an operator area that lists, exports
-and deletes submissions. Read `docs/BASELINE.md` before changing it.
+do-nuts.kr is the DO:NUTS site: public activity calendar/gallery and current
+list, social-login (Kakao·Google) membership with an operator-approved notice
+room, a member poker profile (tournament results reviewed by operators, total
+earnings, shareable profile image), recommended programs, and the APL
+INTERCOLLEGIATE application. Read `docs/BASELINE.md` before changing it.
 
 You understand Texas Hold'em, tournament structures, cash games, club operations, poker culture, and player expectations. Reflect this knowledge in the information architecture, copy, interactions, and visual design.
 
@@ -92,14 +92,17 @@ Verify:
 
 # Application boundaries
 
-- `lib/applications/**` owns validation, the APL schedule (`apl-schedule.ts`),
-  and admin read models. The browser and the server action share the rules;
-  the server action re-validates everything.
-- Public submissions are written only by `app/apply/actions.ts` with the
-  service-role client. `anon`/`authenticated` have no write grant; RLS lets
-  only `is_admin()` read and delete.
-- The submission `id` is a browser UUID kept for retries, so a resubmission is
-  stored once.
-- Honor the consent text: APL data is removed by the pg_cron job after
-  2026-12-27 KST. Do not extend retention without changing the consent text.
-- Do not recreate the removed CLASS domain. Keep applied migrations immutable.
+- `lib/members/**` owns member/result validation and the member session;
+  `lib/activities/**` owns activities, the KST calendar and HTML sanitizing;
+  `lib/applications/**` owns APL and operator read models/CSV.
+- Members write only their own rows through RLS and column grants. Operator
+  decisions (member approval, result review) go through security definer
+  functions guarded by `is_admin()`; never grant those columns to members.
+- A member edit of a tournament result returns it to `pending` (DB trigger).
+- Public profiles are served only by `get_public_profile()` (public + approved).
+- Activity HTML is sanitized on save (`sanitizeActivityHtml`). Never render
+  unsanitized HTML.
+- Uploads go from the browser to storage under `<owner uuid>/`; evidence is a
+  private bucket read by operators via signed URLs.
+- Honor consent text and retention. Do not recreate the removed CLASS domain.
+  Keep applied migrations immutable.

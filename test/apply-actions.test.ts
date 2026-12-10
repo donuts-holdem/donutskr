@@ -7,7 +7,7 @@ const db = vi.hoisted(() => {
 });
 vi.mock("@/lib/supabase/service-role", () => ({ createServiceRoleSupabase: () => ({ from: db.from }) }));
 
-import { submitAplApplication, submitMembershipApplication } from "@/app/apply/actions";
+import { submitAplApplication } from "@/app/apply/actions";
 
 const ID = "3f2b8c1e-4d5a-4b6c-8d7e-9f0a1b2c3d4e";
 
@@ -22,21 +22,22 @@ afterEach(() => {
 });
 
 describe("신청 저장 서버 액션", () => {
-  it("가입신청을 id 기준으로 한 번만 저장한다", async () => {
-    const result = await submitMembershipApplication({
-      id: ID, consent: true, name: "홍길동", school: "세종대학교", major: "경영학과", phone: "010-1234-5678", birth: "2001/01/31",
+  it("APL 신청을 id 기준으로 한 번만 저장한다", async () => {
+    const result = await submitAplApplication({
+      id: ID, consent: true, type: "matching", school: "세종대학교", phone: "010-1234-5678",
+      members: ["가", "나"], slots: ["2026-12-19 13:00 - 18:00"],
     });
     expect(result).toEqual({ ok: true });
-    expect(db.from).toHaveBeenCalledWith("membership_applications");
+    expect(db.from).toHaveBeenCalledWith("apl_applications");
     expect(db.upsert).toHaveBeenCalledWith(
-      expect.objectContaining({ id: ID, name: "홍길동", major: "경영학과", birth_date: "2001-01-31", consented_at: expect.any(String) }),
+      expect.objectContaining({ id: ID, application_type: "matching", members: ["가", "나"], consented_at: expect.any(String) }),
       { onConflict: "id", ignoreDuplicates: true },
     );
   });
 
   it("검증 오류는 저장하지 않고 메시지를 돌려준다", async () => {
-    const result = await submitMembershipApplication({ id: ID, consent: true, name: "홍길동", school: "a", phone: "1", birth: "2001/01/31" });
-    expect(result).toEqual({ ok: false, error: "전화번호를 010-1234-5678 형식으로 입력해 주세요." });
+    const result = await submitAplApplication({ id: ID, consent: true, type: "complete", school: "a", phone: "1", members: ["가", "나", "다", "라"], slots: ["2026-12-19 13:00 - 18:00"] });
+    expect(result).toEqual({ ok: false, error: "팀장 전화번호를 010-1234-5678 형식으로 입력해 주세요." });
     expect(db.upsert).not.toHaveBeenCalled();
   });
 

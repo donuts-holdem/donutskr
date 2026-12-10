@@ -59,6 +59,8 @@
 
   --height-feed: 36.25rem; /* 580px */
   --height-feed-compact: 28.75rem; /* 460px */
+  --height-lightbox: 80svh;
+  --height-share: 33.75rem; /* 프로필 이미지 미리보기 */
 
   --shadow-feed: 0 8px 28px rgb(0 0 0 / 0.04);
 
@@ -79,6 +81,23 @@
   button {
     cursor: pointer;
   }
+}
+
+/* 위지윅 본문(활동 소개). 저장 시 허용 태그만 남긴다(lib/activities/sanitize.ts). */
+@layer components {
+  .rich-text { @apply text-base leading-copy text-ink-soft break-keep; }
+  .rich-text > * + * { @apply mt-4; }
+  .rich-text h2 { @apply mt-8 text-xl font-bold tracking-title text-ink; }
+  .rich-text h3 { @apply mt-6 text-lg font-bold text-ink; }
+  .rich-text strong { @apply font-bold text-ink-strong; }
+  .rich-text a { @apply font-bold text-orange underline underline-offset-2; }
+  .rich-text ul { @apply list-disc pl-5; }
+  .rich-text ol { @apply list-decimal pl-5; }
+  .rich-text li + li { @apply mt-1; }
+  .rich-text blockquote { @apply border-l-2 border-orange pl-4 text-ink-mute; }
+  .rich-text hr { @apply border-line-soft; }
+  .rich-text code { @apply rounded-sm bg-quiet px-1 text-small; }
+  .rich-text pre { @apply overflow-x-auto rounded-card bg-quiet p-4 text-small; }
 }
 
 /* shadcn token layer — 어드민 화면도 같은 라이트 팔레트와 오렌지 포커스를 쓴다. */

@@ -1,39 +1,36 @@
 # DO:NUTS
 
-do-nuts.kr 신청 사이트. 한 페이지에 두 탭이 있다.
+do-nuts.kr. 도너츠 활동 안내, 소셜 로그인 가입, 포커 프로필, 추천 프로그램, APL 참가신청.
 
-- **APL INTERCOLLEGIATE** (기본, `/#apl`): DO:NUTS × APL INTERCOLLEGIATE 소개, 상세 안내,
-  개인정보 동의, 팀 정보, 예선 가능 일정 선택, 완료.
-- **DO:NUTS 가입신청** (`/#join`): 도너츠 소개·인스타그램·활동 계획, 개인정보 동의,
-  가입정보, 카카오톡 공지방 안내.
-
-신청은 Supabase `apl_applications`, `membership_applications`에 저장된다.
-운영진은 `/admin`(가입신청)과 `/admin/apl`(APL 참가신청)에서 목록을 보고, CSV로 내려받고,
-개별 신청을 삭제한다.
+| 경로 | 내용 |
+| --- | --- |
+| `/` | 지금 모집·진행 중 목록, 월간 캘린더, 그 달의 사진 |
+| `/activities/[id]` | 활동 소개(위지윅), 사진 갤러리(최대 30장), 카카오톡 참여 링크 |
+| `/join` | 카카오·구글 로그인 → 가입정보 → 공지톡방 입장 신청 |
+| `/my` | 포커 프로필(사진, 공개 설정, 누적 상금, 이미지 저장), 입상 기록, 정보 수정, 탈퇴 |
+| `/u/[id]` | 공개 프로필(회원이 공개 + 운영진 승인) |
+| `/programs` | 도너츠·제휴 프로그램 |
+| `/apl` | DO:NUTS × APL INTERCOLLEGIATE 참가신청(본선 전까지 메뉴 노출) |
+| `/admin` | 가입 신청 시트(승인, CSV), 입상 기록 검토, 활동 관리, APL 신청 |
 
 ## Development
 
 Node.js 22 이상. `npm ci` 후 `.env.example`대로 `.env.local`을 채우고 `npm run dev`.
+소셜 로그인은 Supabase Auth의 카카오·구글 제공자 설정과 리디렉션 허용 목록
+(`<origin>/auth/callback`)이 필요하다.
 
 ```sh
-npm test          # vitest
-npm run typecheck
-npm run lint
-npm run build
+npm test && npm run typecheck && npm run lint && npm run build
 ```
 
 ## 구조
 
 ```text
-app/page.tsx              공개 페이지 (서버에서 APL 일정 마감 계산)
-app/apply/actions.ts      신청 저장 server action
-app/admin/                운영진 로그인, 신청 목록, CSV 내보내기
-components/apply/         신청 흐름과 정적 안내 본문
-components/admin/         어드민 전용 컴포넌트
-hooks/                    클라이언트 hook (완료 기억, 해시 탭, 숫자 포맷, 단계 포커스)
-lib/applications/         검증, APL 일정, 어드민 조회·CSV
-supabase/migrations/      마이그레이션 기록 (적용된 파일은 수정하지 않음)
+app/(site)/          공개 페이지와 회원 페이지
+app/admin/           운영진 화면과 server action
+app/members/         회원 server action
+app/auth/callback/   소셜 로그인 콜백
+components/          apply(APL), activities, members, admin, site, ui(shadcn)
+lib/                 members, activities, applications, storage, image-upload
+supabase/migrations/ 마이그레이션 기록 (적용된 파일은 수정하지 않음)
 ```
-
-APL 예선 일정이나 신청 마감이 바뀌면 `lib/applications/apl-schedule.ts`만 고친다.
-날짜가 지난 슬롯은 자동으로 마감된다.
