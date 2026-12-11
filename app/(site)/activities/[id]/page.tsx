@@ -22,11 +22,11 @@ export default async function ActivityPage({ params }: Props) {
 
   return (
     <article className="mx-auto w-full max-w-page px-5 pt-10 pb-16 sm:px-9 sm:pt-14">
-      <Link href={`/?month=${kstDay(activity.starts_at).slice(0, 7)}#calendar`} className="text-small font-bold text-ink-mute hover:text-orange">← 캘린더</Link>
+      <Link href={`/?month=${kstDay(activity.starts_at).slice(0, 7)}#calendar`} className="text-small font-bold text-ink-mute hover:text-orange-ink">← 캘린더</Link>
       <header className="mt-6 max-w-3xl">
         <div className="flex flex-wrap items-center gap-2">
           <KindBadge kind={activity.kind} />
-          {activity.is_recruiting && <span className="text-micro font-bold text-orange">모집 중</span>}
+          {activity.is_recruiting && <span className="text-micro font-bold text-orange-ink">모집 중</span>}
           {!activity.published && <span className="text-micro font-bold text-error">비공개(운영진만 보임)</span>}
         </div>
         <h1 className="mt-3 text-3xl font-bold leading-tight tracking-title break-keep sm:text-4xl">{activity.title}</h1>

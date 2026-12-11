@@ -19,10 +19,6 @@ export function Card({ className, ...props }: ComponentProps<"div">) {
   );
 }
 
-export function Tag({ children }: { children: ReactNode }) {
-  return <span className="text-micro tracking-eyebrow text-orange">{children}</span>;
-}
-
 export function StepTitle({ children }: { children: ReactNode }) {
   return <h2 className="mb-2.5 text-2xl font-bold tracking-title sm:text-step">{children}</h2>;
 }
@@ -52,7 +48,7 @@ export function StepRail({ labels, current }: { labels: readonly string[]; curre
             <b
               className={cn(
                 "grid size-5 place-items-center rounded-full text-micro font-normal sm:size-6",
-                active && "bg-orange text-white",
+                active && "bg-orange-ink text-white",
               )}
             >
               {String(index + 1).padStart(2, "0")}
@@ -81,7 +77,7 @@ export function FlowProgress({ stage, current, total }: { stage: string; current
         aria-valuenow={current + 1}
         className="mb-7 h-0.75 bg-track"
       >
-        <div className="h-0.75 bg-orange transition-[width] duration-300" style={{ width: `${percent}%` }} />
+        <div className="h-0.75 bg-orange-ink transition-[width] duration-300" style={{ width: `${percent}%` }} />
       </div>
     </>
   );
@@ -95,7 +91,7 @@ export function NextButton({ className, ...props }: ComponentProps<"button">) {
   return (
     <button
       className={cn(
-        "min-w-40 rounded-control bg-orange px-6 py-4 text-small font-bold text-white transition-colors",
+        "min-w-40 rounded-control bg-orange-ink px-6 py-4 text-small font-bold text-white transition-colors",
         "hover:bg-orange-deep active:bg-orange-deep disabled:cursor-default disabled:bg-line disabled:text-ink-soft",
         focusRing,
         className,
@@ -142,7 +138,7 @@ export function FieldLabel({ htmlFor, children, required, optional }: {
   return (
     <label htmlFor={htmlFor} className="mb-4 block text-sm font-bold">
       {children}
-      {required && <span className="text-orange"> *</span>}
+      {required && <span className="text-orange-ink"> *</span>}
       {optional && <span className="ml-2 text-micro font-normal text-ink-mute">선택</span>}
     </label>
   );
@@ -197,7 +193,7 @@ export function KakaoLink({ href, children }: { href: string; children: ReactNod
 
 export function Checkmark() {
   return (
-    <div aria-hidden="true" className="mt-2 mb-7 grid size-16 place-items-center rounded-full bg-orange text-3xl">
+    <div aria-hidden="true" className="mt-2 mb-7 grid size-16 place-items-center rounded-full bg-orange-ink text-3xl">
       ✓
     </div>
   );

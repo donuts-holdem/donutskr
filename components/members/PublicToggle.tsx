@@ -24,7 +24,7 @@ export function PublicToggle({ isPublic, approved }: { isPublic: boolean; approv
         onClick={toggle}
         className="inline-flex items-center gap-3 rounded-md text-small font-bold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange"
       >
-        <span className={`relative h-6 w-11 rounded-pill transition-colors ${optimistic ? "bg-orange" : "bg-line"}`}>
+        <span className={`relative h-6 w-11 rounded-pill transition-colors ${optimistic ? "bg-orange-ink" : "bg-line"}`}>
           <span className={`absolute top-0.5 size-5 rounded-full bg-white shadow-feed transition-all ${optimistic ? "left-5.5" : "left-0.5"}`} />
         </span>
         프로필 공개

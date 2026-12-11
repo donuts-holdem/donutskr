@@ -53,7 +53,7 @@ export function MonthCalendar({ month, activities, today }: {
                         <span
                           className={cn(
                             "grid size-6 place-items-center rounded-full text-micro tabular-nums",
-                            day === today ? "bg-orange font-bold text-white" : "text-ink-soft",
+                            day === today ? "bg-orange-ink font-bold text-white" : "text-ink-soft",
                           )}
                         >
                           {Number(day.slice(8))}
@@ -66,7 +66,7 @@ export function MonthCalendar({ month, activities, today }: {
                                 title={item.title}
                                 className={cn(
                                   "block truncate rounded-sm px-1 py-0.5 text-micro leading-tight font-bold focus-visible:outline-2 focus-visible:outline-orange",
-                                  kstDay(item.starts_at) === day ? "bg-orange text-white" : "bg-orange-wash text-orange-deep",
+                                  kstDay(item.starts_at) === day ? "bg-orange-ink text-white" : "bg-orange-wash text-orange-deep",
                                 )}
                               >
                                 {item.title}
@@ -94,7 +94,7 @@ function MonthLink({ href, label, children }: { href: string; label: string; chi
       href={href}
       aria-label={label}
       scroll={false}
-      className="grid h-9 min-w-9 place-items-center rounded-md border border-line px-2.5 text-small font-bold text-ink-soft hover:border-orange hover:text-orange focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange"
+      className="grid h-9 min-w-9 place-items-center rounded-md border border-line px-2.5 text-small font-bold text-ink-soft hover:border-orange hover:text-orange-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange"
     >
       {children}
     </Link>

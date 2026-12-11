@@ -7,7 +7,7 @@ export function ResultStatus({ status }: { status: keyof typeof LABELS }) {
     <span
       className={cn(
         "inline-flex rounded-sm px-2 py-0.5 text-micro font-bold",
-        status === "approved" && "bg-orange text-white",
+        status === "approved" && "bg-orange-ink text-white",
         status === "pending" && "bg-quiet text-ink-soft",
         status === "rejected" && "bg-orange-wash text-error",
       )}

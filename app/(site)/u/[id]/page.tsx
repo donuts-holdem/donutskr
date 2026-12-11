@@ -37,8 +37,7 @@ export default async function PublicProfilePage({ params }: Props) {
   return (
     <div className="mx-auto w-full max-w-3xl px-5 pt-10 pb-16 sm:px-9 sm:pt-14">
       <section className="rounded-feature border border-orange p-6 sm:p-10">
-        <p className="text-micro font-bold tracking-eyebrow text-orange">DO:NUTS POKER PROFILE</p>
-        <div className="mt-6 flex items-center gap-6">
+        <div className="flex items-center gap-6">
           <div className="relative size-24 shrink-0 overflow-hidden rounded-full bg-quiet sm:size-28">
             {avatar
               ? <Image src={avatar} alt={`${profile.name} 프로필 사진`} fill sizes="112px" className="object-cover" />
@@ -50,7 +49,7 @@ export default async function PublicProfilePage({ params }: Props) {
           </div>
         </div>
         <p className="mt-8 text-micro font-bold tracking-eyebrow text-ink-mute">TOTAL EARNINGS</p>
-        <p className="mt-1 text-4xl font-bold tracking-title text-orange tabular-nums">{formatWon(Number(profile.total_prize_krw))}</p>
+        <p className="mt-1 text-4xl font-bold tracking-title text-orange-ink tabular-nums">{formatWon(Number(profile.total_prize_krw))}</p>
       </section>
       <section aria-labelledby="public-results" className="mt-10">
         <h2 id="public-results" className="text-xl font-bold tracking-title">입상 기록</h2>
@@ -60,7 +59,7 @@ export default async function PublicProfilePage({ params }: Props) {
           <ul className="mt-4 divide-y divide-line-soft border-y border-line-soft">
             {profile.results.map(result => (
               <li key={result.id} className="flex items-center gap-4 py-4">
-                <span className="w-14 shrink-0 font-bold text-orange tabular-nums">{result.rank}위</span>
+                <span className="w-14 shrink-0 font-bold text-orange-ink tabular-nums">{result.rank}위</span>
                 <div className="min-w-0 flex-1">
                   <p className="font-bold break-keep">{result.tournament_name}</p>
                   <p className="text-small text-ink-mute">

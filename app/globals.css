@@ -13,10 +13,11 @@
   --color-ink: #101010;
   --color-ink-strong: #171717;
   --color-ink-soft: #555555;
-  --color-ink-mute: #707070;
-  --color-ink-faint: #999999;
+  --color-ink-mute: #636363;
+  --color-ink-faint: #6b6b6b;
 
-  --color-orange: #ee5d0c;
+  --color-orange: #ee5d0c; /* 브랜드 면·테두리·포커스. 글자에는 쓰지 않는다(흰 바탕 3.4:1) */
+  --color-orange-ink: #bf4500; /* 글자와 흰 글자가 올라가는 면. 모든 바탕에서 4.5:1 이상 */
   --color-orange-deep: #a83b00;
   --color-orange-wash: #fff8f3;
   --color-error: #bb3800;
@@ -42,7 +43,7 @@
   --container-tabs: 70.5rem; /* 1128px */
   --container-header: 90rem; /* 1440px */
 
-  --text-micro: 0.6875rem; /* 11px */
+  --text-micro: 0.75rem; /* 12px */
   --text-small: 0.8125rem; /* 13px */
   --text-lead: 0.9375rem; /* 15px */
   --text-about: 1.6875rem; /* 27px */
@@ -90,7 +91,7 @@
   .rich-text h2 { @apply mt-8 text-xl font-bold tracking-title text-ink; }
   .rich-text h3 { @apply mt-6 text-lg font-bold text-ink; }
   .rich-text strong { @apply font-bold text-ink-strong; }
-  .rich-text a { @apply font-bold text-orange underline underline-offset-2; }
+  .rich-text a { @apply font-bold text-orange-ink underline underline-offset-2; }
   .rich-text ul { @apply list-disc pl-5; }
   .rich-text ol { @apply list-decimal pl-5; }
   .rich-text li + li { @apply mt-1; }
@@ -108,7 +109,7 @@
   --card-foreground: #171717;
   --popover: #ffffff;
   --popover-foreground: #171717;
-  --primary: #ee5d0c;
+  --primary: #bf4500;
   --primary-foreground: #ffffff;
   --secondary: #f2f2f2;
   --secondary-foreground: #171717;

@@ -116,7 +116,7 @@ export function AplFlow({ overview, details, qualified, schedule }: {
     <div className="mx-auto w-full max-w-page px-5 pt-8 pb-10 sm:flex sm:gap-8 sm:px-9 sm:pt-13 sm:pb-16 lg:gap-19">
       <aside className="shrink-0 sm:w-60 lg:w-85">
         <h1 className="mt-5 mb-6 text-step leading-snug font-bold tracking-title break-words sm:mt-6 sm:mb-8 sm:text-apl-title">
-          DO:NUTS <span className="text-orange">× APL</span><br />INTERCOLLEGIATE
+          DO:NUTS <span className="text-orange-ink">× APL</span><br />INTERCOLLEGIATE
         </h1>
         <StepRail labels={STEPS} current={current} />
       </aside>
@@ -172,7 +172,7 @@ export function AplFlow({ overview, details, qualified, schedule }: {
 
           <form ref={basicForm} hidden={current !== 3} onSubmit={event => { event.preventDefault(); go(4); }}>
             <StepTitle>참가 신청 - 기본정보</StepTitle>
-            <Lead>참가 안내를 위한 기본정보입니다. <span className="text-orange">*</span> 필수 항목</Lead>
+            <Lead>참가 안내를 위한 기본정보입니다. <span className="text-orange-ink">*</span> 필수 항목</Lead>
             <Card>
               <fieldset>
                 <legend className="mb-4 text-base font-bold">신청 유형</legend>
@@ -203,7 +203,7 @@ export function AplFlow({ overview, details, qualified, schedule }: {
             </Card>
             <Card>
               <fieldset>
-                <legend className="mb-4 text-base font-bold">팀원 이름 <span className="text-orange">*</span></legend>
+                <legend className="mb-4 text-base font-bold">팀원 이름 <span className="text-orange-ink">*</span></legend>
                 <Hint>첫 번째 팀원이 팀장입니다. 실명을 입력해 주세요.</Hint>
                 {Array.from({ length: memberCount }, (_, index) => (
                   <div key={index} className="mt-4">
@@ -231,14 +231,14 @@ export function AplFlow({ overview, details, qualified, schedule }: {
             <Lead>접수 가능한 일정 중 참여 가능한 날짜와 시간대를 모두 선택해 주세요.</Lead>
             <Card>
               <fieldset>
-                <legend className="mb-4 text-base font-bold">참여 가능 일정 <span className="text-orange">*</span></legend>
+                <legend className="mb-4 text-base font-bold">참여 가능 일정 <span className="text-orange-ink">*</span></legend>
                 <Hint>
                   참여 가능한 일정을 여러 개 선택할 수 있습니다.<br />
                   선택하신 일정에 확정적으로 참여하시는 것은 아닙니다. 개별적으로 연락드려 일정을 조율하고 안내드립니다.
                 </Hint>
                 {schedule.weeks.map(week => (
                   <section key={week.title} className="mt-7" aria-label={week.title}>
-                    <h4 className="m-0 border-b-2 border-orange pb-3 text-base font-bold text-orange">{week.title}</h4>
+                    <h4 className="m-0 border-b-2 border-orange pb-3 text-base font-bold text-orange-ink">{week.title}</h4>
                     {week.slots.map(slot => (
                       <SlotRow
                         key={slot.value}
@@ -304,7 +304,7 @@ function SlotRow({ dateLabel, time, closedLabel, checked, onChange }: {
         <span
           className={cn(
             "flex flex-wrap items-center justify-center gap-3 rounded-md border border-line px-1 py-3 text-sm transition-colors",
-            "peer-checked:border-orange peer-checked:bg-orange peer-checked:text-white",
+            "peer-checked:border-orange peer-checked:bg-orange-ink peer-checked:text-white",
             "peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-orange",
             !closed && "hover:border-orange",
             closed && "bg-quiet text-ink-mute",

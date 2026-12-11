@@ -46,7 +46,7 @@ export function ResultForm({ memberId, result }: { memberId: string; result?: To
       <input type="hidden" name="evidencePath" value={evidencePath} />
 
       <Card>
-        <h3>입상 기록 <span className="text-orange">*</span></h3>
+        <h3>입상 기록 <span className="text-orange-ink">*</span></h3>
         <div className="space-y-6">
           <div>
             <FieldLabel htmlFor="result-name" required>대회명</FieldLabel>
@@ -67,14 +67,14 @@ export function ResultForm({ memberId, result }: { memberId: string; result?: To
       </Card>
 
       <Card>
-        <h3>증빙 <span className="text-orange">*</span></h3>
+        <h3>증빙 <span className="text-orange-ink">*</span></h3>
         <Hint>바우처 사진이나 온라인 결과 링크 중 하나는 꼭 제출해 주세요. 증빙 사진은 운영진만 봅니다.</Hint>
         <div className="mt-4 flex flex-wrap items-center gap-3">
           <button
             type="button"
             onClick={() => fileInput.current?.click()}
             disabled={uploading}
-            className="rounded-md border border-line px-4 py-2.5 text-small font-bold hover:border-orange hover:text-orange focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange disabled:cursor-wait"
+            className="rounded-md border border-line px-4 py-2.5 text-small font-bold hover:border-orange hover:text-orange-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange disabled:cursor-wait"
           >
             {uploading ? "올리는 중…" : evidencePath ? "바우처 사진 바꾸기" : "바우처 사진 올리기"}
           </button>

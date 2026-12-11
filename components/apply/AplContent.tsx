@@ -1,6 +1,6 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
-import { Card, Tag } from "@/components/apply/primitives";
+import { Card } from "@/components/apply/primitives";
 import poster from "@/public/apl-intercollegiate-poster.png";
 import cartoonTables from "@/public/apl-event-cartoon-01-v2.png";
 import cartoonBanners from "@/public/apl-event-cartoon-02-v2.png";
@@ -22,8 +22,7 @@ export function AplOverview() {
           className="block h-auto w-full rounded-card"
         />
         <div className="mt-6">
-          <Tag>EVENT OVERVIEW</Tag>
-          <h3 className="mt-2">학교의 이름을 걸고, 하나의 팀으로.</h3>
+          <h3>학교의 이름을 걸고, 하나의 팀으로.</h3>
           <p>2026년 12월 23일 수요일 오후 7시 30분,<br />세종대학교 광개토홀에서 진행됩니다.</p>
           <p>각 학교를 대표하는 4인 1팀, 총 10개 학교의 10개 팀이 출전하여 총 600만 원의 장학금을 두고 경쟁합니다.</p>
         </div>
@@ -32,8 +31,7 @@ export function AplOverview() {
         <Image src={cartoonTables} alt="대학 포커 이벤트에서 테이블에 둘러앉아 플레이하는 참가자들의 카툰 일러스트" sizes="(min-width: 1200px) 720px, 100vw" className="block h-auto w-full rounded-xl" />
         <Image src={cartoonBanners} alt="대학별 배너가 있는 대회장에서 함께 플레이하는 참가자들의 카툰 일러스트" sizes="(min-width: 1200px) 720px, 100vw" className="block h-auto w-full rounded-xl" />
         <div>
-          <Tag>ABOUT THE EVENT</Tag>
-          <h3 className="mt-2">대학 홀덤의 역사를 이어, APL과 함께.</h3>
+          <h3>대학 홀덤의 역사를 이어, APL과 함께.</h3>
           <p>2023년과 2024년 삼성동 COEX에서 열린 한국 대학 홀덤 대회를 계승하는 이벤트입니다. 올해는 대한민국을 대표하는 포커 대회 APL과 함께 새로운 무대를 만들어 갑니다.</p>
           <p>학교별 신청 인원에 맞춰 일정을 조율한 뒤 예선전을 진행할 예정입니다.</p>
         </div>
@@ -45,7 +43,7 @@ export function AplOverview() {
 function DetailSection({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section className="border-line-soft not-first:mt-7 not-first:border-t not-first:pt-7">
-      <h3 className="text-orange">{title}</h3>
+      <h3 className="text-orange-ink">{title}</h3>
       {children}
     </section>
   );

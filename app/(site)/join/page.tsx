@@ -20,7 +20,7 @@ export default async function JoinPage({ searchParams }: { searchParams: Promise
     <div className="mx-auto w-full max-w-page px-5 pt-8 pb-10 sm:flex sm:gap-8 sm:px-9 sm:pt-13 sm:pb-16 lg:gap-19">
       <aside className="shrink-0 sm:w-60 lg:w-85">
         <h1 className="mt-5 mb-6 text-display leading-display font-bold tracking-display sm:mt-6 sm:mb-8">
-          DO:NUTS<br /><span className="text-orange">가입</span>
+          DO:NUTS<br /><span className="text-orange-ink">가입</span>
         </h1>
         <StepRail labels={STEPS} current={step} />
       </aside>
@@ -45,7 +45,7 @@ export default async function JoinPage({ searchParams }: { searchParams: Promise
         {step === 1 && (
           <>
             <StepTitle>당신을 소개해 주세요.</StepTitle>
-            <Lead>가입 안내를 위한 기본정보입니다. <span className="text-orange">*</span> 필수 항목</Lead>
+            <Lead>가입 안내를 위한 기본정보입니다. <span className="text-orange-ink">*</span> 필수 항목</Lead>
             <SignupForm />
           </>
         )}
@@ -62,7 +62,7 @@ export default async function JoinPage({ searchParams }: { searchParams: Promise
             <Card className="mt-10">
               <h3>이제 할 수 있는 것</h3>
               <p>
-                <Link href="/my" className="font-bold text-orange underline-offset-2 hover:underline">마이페이지</Link>에서 프로필 사진과 입상 기록을 올려 나만의 포커 프로필을 만들어 보세요.
+                <Link href="/my" className="font-bold text-orange-ink underline-offset-2 hover:underline">마이페이지</Link>에서 프로필 사진과 입상 기록을 올려 나만의 포커 프로필을 만들어 보세요.
                 {member.approved_at ? " 공개를 켜면 다른 사람도 볼 수 있습니다." : " 운영진 승인 후 공개 프로필을 켤 수 있습니다."}
               </p>
             </Card>

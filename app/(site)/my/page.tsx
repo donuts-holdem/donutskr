@@ -30,21 +30,20 @@ export default async function MyPage({ searchParams }: { searchParams: Promise<{
       )}
 
       <section aria-labelledby="profile-title" className="rounded-feature border border-orange p-6 sm:p-10">
-        <p className="text-micro font-bold tracking-eyebrow text-orange">POKER PROFILE</p>
-        <div className="mt-5 flex flex-col gap-8 sm:flex-row sm:items-center">
+        <div className="flex flex-col gap-8 sm:flex-row sm:items-center">
           <AvatarUploader memberId={member.id} url={avatarUrl} name={member.name} />
           <div className="min-w-0 flex-1">
             <h1 id="profile-title" className="text-3xl font-bold tracking-title">{member.name}</h1>
             <p className="mt-1 text-small text-ink-mute">{member.school} · {member.enrollment_status}</p>
             <p className="mt-2 text-micro font-bold">
               {member.approved_at
-                ? <span className="text-orange">운영진 승인 완료</span>
+                ? <span className="text-orange-ink">운영진 승인 완료</span>
                 : <span className="text-ink-mute">운영진 승인 대기 중</span>}
             </p>
           </div>
           <div className="sm:text-right">
             <p className="text-micro font-bold tracking-eyebrow text-ink-mute">TOTAL EARNINGS</p>
-            <p className="mt-1 text-4xl font-bold tracking-title text-orange tabular-nums">{formatWon(total)}</p>
+            <p className="mt-1 text-4xl font-bold tracking-title text-orange-ink tabular-nums">{formatWon(total)}</p>
             <p className="mt-1 text-micro text-ink-mute">승인된 입상 기록 {approved.length}건의 합계</p>
           </div>
         </div>
@@ -52,7 +51,7 @@ export default async function MyPage({ searchParams }: { searchParams: Promise<{
           <PublicToggle isPublic={member.profile_public} approved={Boolean(member.approved_at)} />
           <div className="flex flex-wrap items-center gap-4">
             {publicLive && (
-              <Link href={`/u/${member.id}`} className="text-small font-bold text-orange underline-offset-2 hover:underline">공개 프로필 보기 →</Link>
+              <Link href={`/u/${member.id}`} className="text-small font-bold text-orange-ink underline-offset-2 hover:underline">공개 프로필 보기 →</Link>
             )}
             <ShareImageButton
               name={member.name}
@@ -71,7 +70,7 @@ export default async function MyPage({ searchParams }: { searchParams: Promise<{
             <h2 id="results-title" className="text-xl font-bold tracking-title">입상 기록</h2>
             <p className="mt-1 text-small text-ink-mute">운영진이 확인해 승인하면 프로필에 표시되고 누적 상금에 더해집니다.</p>
           </div>
-          <Link href="/my/results/new" className="rounded-control bg-orange px-5 py-3 text-small font-bold text-white hover:bg-orange-deep focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange">
+          <Link href="/my/results/new" className="rounded-control bg-orange-ink px-5 py-3 text-small font-bold text-white hover:bg-orange-deep focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange">
             + 입상 기록 제출
           </Link>
         </div>
@@ -95,7 +94,7 @@ export default async function MyPage({ searchParams }: { searchParams: Promise<{
                   )}
                 </div>
                 <div className="flex items-center gap-4">
-                  <Link href={`/my/results/${result.id}`} className="text-small font-bold text-orange underline-offset-2 hover:underline">
+                  <Link href={`/my/results/${result.id}`} className="text-small font-bold text-orange-ink underline-offset-2 hover:underline">
                     {result.status === "rejected" ? "수정 후 재신청" : "수정"}
                   </Link>
                   <DeleteResultButton id={result.id} name={result.tournament_name} />

@@ -1,4 +1,4 @@
-import { Card, Tag } from "@/components/apply/primitives";
+import { Card } from "@/components/apply/primitives";
 
 const INSTAGRAM = "https://www.instagram.com/donuts.holdem/";
 
@@ -6,8 +6,7 @@ export function MembershipIntro() {
   return (
     <>
       <Card className="mt-0">
-        <Tag>ABOUT DO:NUTS</Tag>
-        <h3 className="mt-4.5! text-xl! leading-relaxed! tracking-title sm:text-about!">
+        <h3 className="mt-0! text-xl! leading-relaxed! tracking-title sm:text-about!">
           포커 커뮤니티, 그리고 플랫폼<br />도너츠
         </h3>
         <p>도너츠는 2022년, 포커를 잘하고 싶은 대학생들이 모여 시작한 대학 연합 동아리입니다. 함께 배우고 도전하며, 전국 대학의 포커 동아리들과 교류해 왔습니다.</p>
@@ -20,7 +19,6 @@ export function MembershipIntro() {
         className="my-4 rounded-xl border border-orange bg-panel px-3 py-6 sm:rounded-feature sm:p-8"
       >
         <div className="mb-5 px-2 sm:mb-6 sm:px-0">
-          <span className="mb-2.5 block text-xs font-bold tracking-eyebrow text-orange">OUR MOMENTS</span>
           <h3 id="moments-title" className="text-base font-bold leading-normal text-ink">도너츠가 함께해 온 순간들</h3>
         </div>
         <div className="mx-auto max-w-feed overflow-hidden rounded-xl border border-line-soft bg-bg shadow-feed">
@@ -87,7 +85,7 @@ export function MembershipIntro() {
 function ActivityGroup({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <div className="mt-6 border-line-soft not-first-of-type:border-t not-first-of-type:pt-6">
-      <h4 className="mb-4 text-base font-bold leading-normal text-orange">{title}</h4>
+      <h4 className="mb-4 text-base font-bold leading-normal text-orange-ink">{title}</h4>
       {children}
     </div>
   );

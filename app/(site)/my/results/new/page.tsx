@@ -10,7 +10,7 @@ export default async function NewResultPage() {
   return (
     <div className="mx-auto w-full max-w-3xl px-5 pt-10 pb-16 sm:px-9 sm:pt-14">
       <StepTitle>입상 기록 제출</StepTitle>
-      <Lead>운영진이 증빙을 확인한 뒤 승인하면 프로필에 표시됩니다. <span className="text-orange">*</span> 필수 항목</Lead>
+      <Lead>운영진이 증빙을 확인한 뒤 승인하면 프로필에 표시됩니다. <span className="text-orange-ink">*</span> 필수 항목</Lead>
       <ResultForm memberId={member.id} />
     </div>
   );

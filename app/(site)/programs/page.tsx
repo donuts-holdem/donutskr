@@ -10,8 +10,7 @@ export default async function ProgramsPage() {
   const partner = programs.filter(program => program.partner_name);
   return (
     <div className="mx-auto w-full max-w-page px-5 pt-10 pb-16 sm:px-9 sm:pt-14">
-      <p className="text-micro font-bold tracking-eyebrow text-orange">PROGRAMS</p>
-      <h1 className="mt-2 text-display leading-display font-bold tracking-display">추천 프로그램</h1>
+      <h1 className="text-display leading-display font-bold tracking-display">추천 프로그램</h1>
       <p className="mt-4 max-w-xl text-small leading-copy text-ink-mute break-keep">
         도너츠가 직접 운영하는 프로그램과 제휴 프로그램입니다. 앞으로는 포커 수준과 관심사에 맞춰 골라 드릴 예정입니다.
       </p>

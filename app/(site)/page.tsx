@@ -30,9 +30,8 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
       )}
 
       <section aria-labelledby="now-title">
-        <p className="text-micro font-bold tracking-eyebrow text-orange">NOW</p>
-        <h1 id="now-title" className="mt-2 text-display leading-display font-bold tracking-display">
-          지금, <span className="text-orange">도너츠</span>
+        <h1 id="now-title" className="text-display leading-display font-bold tracking-display">
+          지금, <span className="text-orange-ink">도너츠</span>
         </h1>
         <p className="mt-4 max-w-xl text-small leading-copy text-ink-mute break-keep">
           모집 중이거나 진행 중인 대회·모임·프로그램입니다. 참여하려면 각 활동의 카카오톡 링크로 들어와 주세요.
@@ -40,13 +39,14 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
 
         {current.length + upcoming.length === 0 && !showApl ? (
           <p className="mt-8 rounded-card border border-dashed border-line px-6 py-12 text-center text-small text-ink-mute">
-            지금 모집 중인 활동이 없습니다. 새 소식은 <Link href="/join" className="font-bold text-orange underline-offset-2 hover:underline">가입</Link> 후 공지톡방에서 가장 먼저 받아 보세요.
+            지금 모집 중인 활동이 없습니다. 새 소식은 <Link href="/join" className="font-bold text-orange-ink underline-offset-2 hover:underline">가입</Link> 후 공지톡방에서 가장 먼저 받아 보세요.
           </p>
         ) : (
           <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {showApl && (
               <li>
                 <ActivityCard
+                  headingLevel="h2"
                   href="/apl"
                   eyebrow="참가 신청"
                   activity={{
@@ -63,7 +63,7 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
             )}
             {[...current, ...upcoming].map(activity => (
               <li key={activity.id}>
-                <ActivityCard activity={activity} href={`/activities/${activity.id}`} eyebrow={isCurrent(activity, now) ? undefined : "예정"} />
+                <ActivityCard headingLevel="h2" activity={activity} href={`/activities/${activity.id}`} eyebrow={isCurrent(activity, now) ? undefined : "예정"} />
               </li>
             ))}
           </ul>
@@ -83,7 +83,7 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
             {withPhotos.map(activity => (
               <article key={activity.id} aria-labelledby={`gallery-${activity.id}`}>
                 <h3 id={`gallery-${activity.id}`} className="mb-3 text-base font-bold">
-                  <Link href={`/activities/${activity.id}`} className="underline-offset-4 hover:text-orange hover:underline">{activity.title}</Link>
+                  <Link href={`/activities/${activity.id}`} className="underline-offset-4 hover:text-orange-ink hover:underline">{activity.title}</Link>
                   <span className="ml-2 text-small font-normal text-ink-mute">{activity.activity_photos.length}장</span>
                 </h3>
                 <PhotoGallery

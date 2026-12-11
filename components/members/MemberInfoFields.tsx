@@ -63,12 +63,12 @@ export function MemberInfoFields({ defaults = {} }: { defaults?: MemberDefaults 
         </label>
       </div>
       <fieldset>
-        <legend className="mb-4 text-sm font-bold">재학 여부 <span className="text-orange">*</span></legend>
+        <legend className="mb-4 text-sm font-bold">재학 여부 <span className="text-orange-ink">*</span></legend>
         <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
           {ENROLLMENT_STATUSES.map(status => (
             <label key={status} className="relative block cursor-pointer">
               <input type="radio" name="enrollmentStatus" value={status} required defaultChecked={defaults.enrollment_status === status} className="peer sr-only" />
-              <span className="block rounded-md border border-line px-2 py-3 text-center text-sm transition-colors peer-checked:border-orange peer-checked:bg-orange peer-checked:font-bold peer-checked:text-white peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-orange hover:border-orange">
+              <span className="block rounded-md border border-line px-2 py-3 text-center text-sm transition-colors peer-checked:border-orange peer-checked:bg-orange-ink peer-checked:font-bold peer-checked:text-white peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-orange hover:border-orange">
                 {status}
               </span>
             </label>
