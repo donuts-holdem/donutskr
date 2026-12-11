@@ -19,7 +19,7 @@ export async function SiteHeader() {
   ];
   return (
     <header className="border-b border-line">
-      <div className="mx-auto flex w-full max-w-header flex-wrap items-center justify-between gap-x-6 px-5 sm:px-12">
+      <div className="mx-auto flex w-full max-w-page flex-wrap items-center justify-between gap-x-6 px-5 sm:px-9">
         <Link
           href="/"
           className="inline-block focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange"
@@ -34,13 +34,14 @@ export async function SiteHeader() {
 
 export function SiteFooter() {
   return (
-    <footer className="mx-5 mt-auto flex flex-col items-center gap-2 border-t border-line pt-5.5 pb-7.5 text-center text-micro leading-relaxed text-ink-faint sm:mx-auto sm:w-full sm:max-w-tabs">
+    <footer className="mx-auto mt-auto flex w-full max-w-page flex-col gap-2 px-5 pt-6 pb-8 text-micro leading-relaxed text-ink-faint sm:flex-row sm:items-center sm:justify-between sm:px-9"><div className="flex w-full flex-col gap-2 border-t border-line pt-6 sm:flex-row sm:items-center sm:justify-between">
       <nav aria-label="약관" className="flex gap-4">
         <Link href="/privacy" className="font-bold text-ink-mute underline-offset-2 hover:underline">개인정보처리방침</Link>
         <Link href="/terms" className="text-ink-mute underline-offset-2 hover:underline">이용약관</Link>
       </nav>
       <span>함께하는 즐거운 성장, 도너츠.</span>
       <span>© Donuts Poker Club. All rights reserved.</span>
+      </div>
     </footer>
   );
 }

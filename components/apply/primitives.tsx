@@ -10,7 +10,7 @@ export function Card({ className, ...props }: ComponentProps<"div">) {
     <div
       className={cn(
         "my-4 rounded-card border border-orange bg-bg px-5 py-6 text-ink-strong sm:px-7 sm:py-7",
-        "[&_h3]:mb-4 [&_h3]:text-base [&_h3]:font-bold [&_h3]:leading-normal",
+        "[&_h2]:mb-4 [&_h2]:text-base [&_h2]:font-bold [&_h2]:leading-normal [&_h3]:mb-4 [&_h3]:text-base [&_h3]:font-bold [&_h3]:leading-normal",
         "[&_p]:my-2 [&_p]:text-small [&_p]:leading-copy [&_p]:text-ink-soft [&_p]:break-keep",
         className,
       )}
@@ -31,9 +31,10 @@ export function Hint({ children }: { children: ReactNode }) {
   return <p className="text-micro! text-ink-mute!">{children}</p>;
 }
 
-export function StepRail({ labels, current }: { labels: readonly string[]; current: number }) {
+/** 단계 목록. 휴대폰에서는 단계가 적으면 이름까지 보이고(labels), 많으면 숨기고 진행 막대에 맡긴다(hidden). */
+export function StepRail({ labels, current, mobile = "labels" }: { labels: readonly string[]; current: number; mobile?: "labels" | "hidden" }) {
   return (
-    <ol className="my-6 flex justify-between sm:my-8 sm:block" aria-label="신청 단계">
+    <ol className={cn("my-6 flex justify-between sm:my-8 sm:block", mobile === "hidden" && "hidden")} aria-label="신청 단계">
       {labels.map((label, index) => {
         const active = index === current;
         return (
@@ -53,7 +54,7 @@ export function StepRail({ labels, current }: { labels: readonly string[]; curre
             >
               {String(index + 1).padStart(2, "0")}
             </b>
-            <span className={cn(!active && "sr-only sm:not-sr-only")}>{label}</span>
+            <span>{label}</span>
           </li>
         );
       })}

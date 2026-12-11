@@ -18,7 +18,7 @@ export default async function JoinPage({ searchParams }: { searchParams: Promise
 
   return (
     <div className="mx-auto w-full max-w-page px-5 pt-8 pb-10 sm:flex sm:gap-8 sm:px-9 sm:pt-13 sm:pb-16 lg:gap-19">
-      <aside className="shrink-0 sm:w-60 lg:w-85">
+      <aside className="shrink-0 sm:sticky sm:top-8 sm:w-60 sm:self-start lg:w-85">
         <h1 className="mt-5 mb-6 text-display leading-display font-bold tracking-display sm:mt-6 sm:mb-8">
           DO:NUTS<br /><span className="text-orange-ink">가입</span>
         </h1>
@@ -44,7 +44,7 @@ export default async function JoinPage({ searchParams }: { searchParams: Promise
 
         {step === 1 && (
           <>
-            <StepTitle>당신을 소개해 주세요.</StepTitle>
+            <StepTitle>가입 정보를 적어 주세요.</StepTitle>
             <Lead>가입 안내를 위한 기본정보입니다. <span className="text-orange-ink">*</span> 필수 항목</Lead>
             <SignupForm />
           </>

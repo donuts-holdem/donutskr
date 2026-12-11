@@ -114,18 +114,19 @@ export function AplFlow({ overview, details, qualified, schedule }: {
 
   return (
     <div className="mx-auto w-full max-w-page px-5 pt-8 pb-10 sm:flex sm:gap-8 sm:px-9 sm:pt-13 sm:pb-16 lg:gap-19">
-      <aside className="shrink-0 sm:w-60 lg:w-85">
+      <aside className="shrink-0 sm:sticky sm:top-8 sm:w-60 sm:self-start lg:w-85">
         <h1 className="mt-5 mb-6 text-step leading-snug font-bold tracking-title break-words sm:mt-6 sm:mb-8 sm:text-apl-title">
           DO:NUTS <span className="text-orange-ink">× APL</span><br />INTERCOLLEGIATE
         </h1>
-        <StepRail labels={STEPS} current={current} />
+        <StepRail labels={STEPS} current={current} mobile="hidden" />
       </aside>
 
       <section className="min-w-0 flex-1" aria-label="DO:NUTS × APL INTERCOLLEGIATE 참가신청">
-        <FlowProgress stage={STAGES[current]} current={current} total={STEPS.length} />
+        <div className="sm:hidden">
+          <FlowProgress stage={STAGES[current]} current={current} total={STEPS.length} />
+        </div>
         <div ref={regionRef} tabIndex={-1} className="outline-none">
           <div hidden={current !== 0}>
-            <StepTitle>DO:NUTS × APL INTERCOLLEGIATE</StepTitle>
             {overview}
             <Actions className="justify-end">
               <NextButton type="button" onClick={() => go(1)}>상세 안내 보기 →</NextButton>
@@ -137,7 +138,7 @@ export function AplFlow({ overview, details, qualified, schedule }: {
             {details}
             <Actions>
               <BackButton onClick={() => go(0)}>← 이전</BackButton>
-              <NextButton type="button" onClick={() => go(2)}>신청 시작하기 ↗</NextButton>
+              <NextButton type="button" onClick={() => go(2)}>신청 시작하기 →</NextButton>
             </Actions>
           </div>
 
@@ -260,7 +261,7 @@ export function AplFlow({ overview, details, qualified, schedule }: {
             <Actions>
               <BackButton onClick={() => go(3)}>← 이전</BackButton>
               <NextButton type="submit" disabled={submitting || !schedule.applicationOpen} aria-busy={submitting}>
-                {submitting ? "제출 중…" : schedule.applicationOpen ? "신청서 제출하기 ↗" : "신청 마감"}
+                {submitting ? "제출 중…" : schedule.applicationOpen ? "신청서 제출하기" : "신청 마감"}
               </NextButton>
             </Actions>
             <FieldError id="apl-submit-error">{submitError}</FieldError>

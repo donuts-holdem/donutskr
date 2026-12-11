@@ -30,7 +30,7 @@ export function ActivityCard({ activity, href, eyebrow, headingLevel = "h3" }: {
         {activity.location && <> · {activity.location}</>}
       </p>
       {activity.summary && <p className="mt-3 text-small leading-copy text-ink-soft break-keep">{activity.summary}</p>}
-      <span className="mt-auto pt-4 text-small font-bold text-orange-ink group-hover:underline">자세히 보기 →</span>
+      <span aria-hidden="true" className="mt-auto self-end pt-4 text-lg text-orange-ink transition-transform group-hover:translate-x-1">→</span>
     </Link>
   );
 }

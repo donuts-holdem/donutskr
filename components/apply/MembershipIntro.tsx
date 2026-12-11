@@ -1,13 +1,13 @@
 import { Card } from "@/components/apply/primitives";
+import { INSTAGRAM_URL as INSTAGRAM } from "@/lib/site/links";
 
-const INSTAGRAM = "https://www.instagram.com/donuts.holdem/";
 
 export function MembershipIntro() {
   return (
     <>
       <Card className="mt-0">
         <h3 className="mt-0! text-xl! leading-relaxed! tracking-title sm:text-about!">
-          포커 커뮤니티, 그리고 플랫폼<br />도너츠
+          대학생 포커 클럽, 도너츠
         </h3>
         <p>도너츠는 2022년, 포커를 잘하고 싶은 대학생들이 모여 시작한 대학 연합 동아리입니다. 함께 배우고 도전하며, 전국 대학의 포커 동아리들과 교류해 왔습니다.</p>
         <p>DO:NUTS는 도전을 뜻하는 ‘Do’와 포커에서 가장 강한 패를 뜻하는 ‘Nuts’를 합친 이름입니다.</p>

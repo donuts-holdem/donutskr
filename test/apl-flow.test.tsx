@@ -23,7 +23,7 @@ function fillBasicInfo() {
 
 function toBasicInfo() {
   fireEvent.click(screen.getByRole("button", { name: "상세 안내 보기 →" }));
-  fireEvent.click(screen.getByRole("button", { name: "신청 시작하기 ↗" }));
+  fireEvent.click(screen.getByRole("button", { name: "신청 시작하기 →" }));
   fireEvent.click(screen.getByRole("checkbox", { name: /동의합니다/ }));
   fireEvent.click(screen.getByRole("button", { name: "다음 단계 →" }));
 }
@@ -50,12 +50,12 @@ describe("DO:NUTS × APL 참가신청 흐름", () => {
     fillBasicInfo();
 
     expect(screen.getByRole("checkbox", { name: "12/4 (금) 18:00 - 23:00 마감" })).toBeDisabled();
-    fireEvent.click(screen.getByRole("button", { name: "신청서 제출하기 ↗" }));
+    fireEvent.click(screen.getByRole("button", { name: "신청서 제출하기" }));
     expect(screen.getByText("참여 가능한 날짜와 시간대를 하나 이상 선택해 주세요.")).toBeVisible();
 
     fireEvent.click(screen.getByRole("checkbox", { name: "12/19 (토) 13:00 - 18:00" }));
     expect(screen.getByText("1개 시간대 선택")).toBeVisible();
-    fireEvent.click(screen.getByRole("button", { name: "신청서 제출하기 ↗" }));
+    fireEvent.click(screen.getByRole("button", { name: "신청서 제출하기" }));
 
     expect(await screen.findByRole("heading", { name: "신청이 접수되었습니다." })).toBeVisible();
     expect(submit).toHaveBeenCalledWith(expect.objectContaining({
