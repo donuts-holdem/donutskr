@@ -10,7 +10,7 @@ const ORANGE = "#ee5d0c";
 const INK = "#101010";
 const MUTE = "#707070";
 const LINE = "#eeeeee";
-const FONT = 'Arial, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif';
+const FONT = '"Wanted Sans Variable", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif';
 
 function loadImage(src: string) {
   return new Promise<HTMLImageElement>((resolve, reject) => {
@@ -31,6 +31,10 @@ function fitText(context: CanvasRenderingContext2D, text: string, maxWidth: numb
 
 /** 프로필 사진·입상 기록·누적 상금을 4:5 이미지(1080×1350, 인스타그램 피드 비율)로 그린다. */
 export async function drawProfileImage(input: { name: string; school: string; avatarUrl: string | null; total: number; results: ShareResult[] }) {
+  // 캔버스는 웹폰트를 기다리지 않으므로, 그릴 글자가 든 분할 파일을 먼저 받아 둔다.
+  const text = [input.name, input.school, "TOTAL EARNINGS 입상 기록 아직 승인된 기록이 없습니다 외 건 위 원 do-nuts.kr 0123456789,₩",
+    ...input.results.map(result => result.tournament_name)].join(" ");
+  await Promise.all(["400", "700"].map(weight => document.fonts.load(`${weight} 32px "Wanted Sans Variable"`, text).catch(() => [])));
   const canvas = document.createElement("canvas");
   canvas.width = W;
   canvas.height = H;

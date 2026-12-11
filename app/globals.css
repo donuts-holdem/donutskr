@@ -4,6 +4,9 @@
 
 @import "shadcn/tailwind.css";
 
+/* Wanted Sans Variable (OFL-1.1, wanted-sans@1.0.3 분할판). 페이지에 쓰인 글자 묶음만 내려받는다. */
+@import "./fonts/wanted-sans.css";
+
 /*
   DO:NUTS 신청 사이트 토큰 (do-nuts.kr 디자인).
   흰 바탕, 거의 검은 잉크, 오렌지 한 가지 강조색.
@@ -65,7 +68,7 @@
 
   --shadow-feed: 0 8px 28px rgb(0 0 0 / 0.04);
 
-  --font-sans: Arial, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --font-sans: "Wanted Sans Variable", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
 }
 
 @layer base {

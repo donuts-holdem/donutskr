@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // 설치한 에이전트 skill(impeccable 등)은 우리 코드가 아니다.
+    ".claude/**",
   ]),
 ]);
 
