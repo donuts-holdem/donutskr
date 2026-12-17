@@ -127,8 +127,8 @@ export function AplFlow({ overview, story, details, qualified, schedule }: {
     <FlowLayout
       label="DO:NUTS × APL INTERCOLLEGIATE 참가신청"
       title={
-        <h1 className="mt-5 mb-6 text-step leading-snug font-bold tracking-title break-words sm:mt-6 sm:mb-10 sm:text-apl-title">
-          DO:NUTS <span className="text-orange-ink">× APL</span> INTERCOLLEGIATE
+        <h1 className="text-step leading-tight font-bold tracking-title break-words sm:text-display sm:leading-display sm:tracking-display">
+          DO:NUTS <span className="text-ink">× APL</span><br />INTERCOLLEGIATE
         </h1>
       }
       rail={

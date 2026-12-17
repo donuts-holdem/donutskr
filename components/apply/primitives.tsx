@@ -1,4 +1,5 @@
 import type { ComponentProps, ReactNode } from "react";
+import { PokerChip } from "@/components/site/PokerChip";
 import { cn } from "@/lib/utils";
 
 /* do-nuts.kr 신청 흐름이 공유하는 표현 컴포넌트. 상태가 없어 서버·클라이언트 어디서나 쓴다. */
@@ -54,7 +55,7 @@ export function Hint({ children }: { children: ReactNode }) {
 }
 
 /**
- * 신청 흐름 화면 틀. 제목은 위에 두고, 그 아래에서 단계 목록이 본문 옆을 따라 내려온다.
+ * 신청 흐름 화면 틀. 제목은 화면 끝까지 차는 주황 머리 영역에 두고, 그 아래에서 단계 목록이 본문 옆을 따라 내려온다.
  * 본문이 페이지 폭을 거의 다 쓰도록 단계 목록 칼럼은 좁게 둔다.
  */
 export function FlowLayout({ title, rail, label, children }: {
@@ -64,13 +65,21 @@ export function FlowLayout({ title, rail, label, children }: {
   children: ReactNode;
 }) {
   return (
-    <div className="mx-auto w-full max-w-page px-5 pt-8 pb-10 sm:px-9 sm:pt-13 sm:pb-16">
-      {title}
-      <div className="sm:flex sm:gap-8 lg:gap-12">
-        <div className="shrink-0 sm:sticky sm:top-8 sm:w-36 sm:self-start">{rail}</div>
-        <section className="min-w-0 flex-1" aria-label={label}>{children}</section>
+    <>
+      <div className="relative isolate overflow-hidden bg-orange-ink text-white">
+        <PokerChip
+          className="absolute -right-10 -bottom-44 -z-10 hidden size-96 text-orange-deep motion-safe:animate-chip-in sm:inline-grid"
+          cutClassName="fill-orange-ink"
+        />
+        <div className="mx-auto w-full max-w-page px-5 pt-10 pb-10 sm:px-9 sm:pt-14 sm:pb-14">{title}</div>
       </div>
-    </div>
+      <div className="mx-auto w-full max-w-page px-5 pt-8 pb-10 sm:px-9 sm:pt-12 sm:pb-16">
+        <div className="sm:flex sm:gap-8 lg:gap-12">
+          <div className="shrink-0 sm:sticky sm:top-8 sm:w-36 sm:self-start">{rail}</div>
+          <section className="min-w-0 flex-1" aria-label={label}>{children}</section>
+        </div>
+      </div>
+    </>
   );
 }
 
@@ -92,14 +101,15 @@ export function StepRail({ labels, current, mobile = "labels", onSelect, canSele
           const active = index === current;
           const content = (
             <>
-              <b
-                className={cn(
-                  "grid size-5 shrink-0 place-items-center rounded-full text-micro font-normal sm:size-6",
-                  active && "bg-orange-ink text-white",
-                )}
-              >
-                {String(index + 1).padStart(2, "0")}
-              </b>
+              {active ? (
+                <PokerChip className="size-7 text-micro font-bold text-orange-ink sm:size-8" cutClassName="fill-bg">
+                  {String(index + 1).padStart(2, "0")}
+                </PokerChip>
+              ) : (
+                <b className="grid size-7 shrink-0 place-items-center text-micro font-normal sm:size-8">
+                  {String(index + 1).padStart(2, "0")}
+                </b>
+              )}
               <span>{label}</span>
             </>
           );

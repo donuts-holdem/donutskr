@@ -30,7 +30,7 @@ export function MembershipIntro() {
         <Link href="/programs" className={linkClass}>프로그램 보기</Link>
       </div>
 
-      <details className="group mt-8 max-w-2xl border-t border-line-soft pt-2">
+      <details open className="group mt-8 max-w-2xl border-t border-line-soft pt-2">
         <summary className="flex cursor-pointer list-none items-center justify-between gap-4 rounded-control py-3 text-base font-bold text-ink hover:text-orange-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange [&::-webkit-details-marker]:hidden">
           앞으로 함께할 활동
           <svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.6" className="shrink-0 transition-transform group-open:rotate-180">

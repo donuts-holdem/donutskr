@@ -19,8 +19,8 @@ export default async function JoinPage({ searchParams }: { searchParams: Promise
   return (
     <FlowLayout
       title={
-        <h1 className="mt-5 mb-6 text-display leading-display font-bold tracking-display sm:mt-6 sm:mb-10">
-          DO:NUTS <span className="text-orange-ink">가입</span>
+        <h1 className="text-display leading-display font-bold tracking-display">
+          DO:NUTS <span className="text-ink">가입</span>
         </h1>
       }
       rail={<StepRail labels={STEPS} current={step} />}

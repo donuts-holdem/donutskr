@@ -53,20 +53,29 @@
   --text-step: 1.8125rem; /* 29px */
   --text-apl-title: clamp(1.25rem, 2.6vw, 1.875rem);
   --text-display: clamp(3.5rem, 6vw, 4.25rem); /* 56–68px */
+  --text-hero: clamp(3.5rem, 8vw, 6rem); /* 56–96px, 홈 첫 화면 제목 */
 
-  --tracking-display: -0.06em;
+  --tracking-display: -0.04em;
   --tracking-title: -0.035em;
   --tracking-eyebrow: 0.14em;
 
   --leading-display: 0.94;
   --leading-copy: 1.9;
 
+  --spacing-chip: 40rem; /* 첫 화면 장식 칩 640px */
   --height-feed: 36.25rem; /* 580px */
   --height-feed-compact: 28.75rem; /* 460px */
   --height-lightbox: 80svh;
   --height-share: 33.75rem; /* 프로필 이미지 미리보기 */
 
   --shadow-feed: 0 8px 28px rgb(0 0 0 / 0.04);
+
+  /* 주황 머리 영역의 칩이 처음 한 번 굴러 들어온다. 움직임 줄이기 설정에서는 motion-safe로 끈다. */
+  --animate-chip-in: chip-in 1.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+  @keyframes chip-in {
+    from { transform: translateX(18%) rotate(-150deg); opacity: 0; }
+    to { transform: translateX(0) rotate(0deg); opacity: 1; }
+  }
 
   --font-sans: "Wanted Sans Variable", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
 }

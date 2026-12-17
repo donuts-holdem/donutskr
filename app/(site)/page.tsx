@@ -11,6 +11,7 @@ import { APL_ACTIVITY, aplEventActive } from "@/lib/applications/apl-event";
 import { CLUB_FACTS } from "@/lib/site/facts";
 import { INSTAGRAM_HANDLE, INSTAGRAM_URL } from "@/lib/site/links";
 import { InstagramIcon } from "@/components/site/InstagramIcon";
+import { PokerChip } from "@/components/site/PokerChip";
 import { publicStorageUrl } from "@/lib/storage";
 
 export const metadata: Metadata = { title: "DO:NUTS · 대학생 포커 클럽" };
@@ -32,21 +33,21 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
   const hasOpen = current.length + upcoming.length > 0 || showApl;
 
   return (
-    <div className="mx-auto w-full max-w-page px-5 pt-10 pb-16 sm:px-9 sm:pt-16">
-      {params.withdrawn && (
-        <p role="status" className="mb-8 rounded-card bg-quiet px-5 py-4 text-small text-ink-soft">탈퇴가 완료되었습니다. 그동안 함께해 주셔서 고맙습니다.</p>
-      )}
-
-      <section aria-labelledby="club-title" className="grid gap-10 border-b border-line pb-12 lg:pb-16 xl:grid-cols-2 xl:gap-16">
-        {/* 넓은 화면에서는 제목을 연혁 첫 줄에, 버튼을 연혁 마지막 줄에 맞춘다. */}
-        <div className="xl:flex xl:flex-col xl:justify-between">
-          <h1 id="club-title" className="text-display leading-display font-bold tracking-display break-keep">
+    <>
+      {/* 첫 화면: 화면 끝까지 차는 주황 면. 로고의 칩을 크게 걸쳐 클럽의 얼굴로 쓴다. */}
+      <section aria-labelledby="club-title" className="relative isolate overflow-hidden bg-orange-ink text-white">
+        <PokerChip
+          className="absolute -right-24 -bottom-32 -z-10 size-96 text-orange-deep motion-safe:animate-chip-in sm:-right-20 sm:-bottom-40 sm:size-chip lg:-right-16"
+          cutClassName="fill-orange-ink"
+        />
+        <div className="mx-auto grid w-full max-w-page gap-x-16 gap-y-12 px-5 pt-14 pb-16 sm:px-9 sm:pt-20 sm:pb-24 xl:grid-cols-2">
+          <h1 id="club-title" className="text-hero leading-display font-bold tracking-display break-keep xl:col-span-2">
             대학생 포커 클럽,<br />도너츠
           </h1>
-          <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-4">
+          <div className="flex flex-wrap items-center gap-x-7 gap-y-4 xl:self-end">
             <Link
               href="/join"
-              className="rounded-control bg-orange-ink px-6 py-4 text-small font-bold text-white transition-colors hover:bg-orange-deep focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange"
+              className="rounded-control bg-white px-7 py-4 text-sm font-bold text-orange-ink transition-colors hover:bg-orange-wash focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             >
               가입하기
             </Link>
@@ -54,22 +55,27 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
               href={INSTAGRAM_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 text-small font-bold text-ink-soft underline-offset-4 hover:text-ink hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange"
+              className="inline-flex items-center gap-2 text-sm font-bold text-white underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             >
               <InstagramIcon />
               {INSTAGRAM_HANDLE}<span className="sr-only"> 인스타그램 (새 창)</span>
             </a>
           </div>
+          <dl className="max-w-2xl divide-y divide-white/25 border-t border-white/25 xl:border-t-0">
+            {CLUB_FACTS.map(fact => (
+              <div key={fact.term} className="flex items-baseline gap-6 py-4 xl:first:pt-0 xl:last:pb-0 lg:py-5">
+                <dt className="w-20 shrink-0 text-2xl font-bold tracking-title sm:text-step">{fact.term}</dt>
+                <dd className="text-base leading-copy text-white break-keep sm:text-lg">{fact.detail}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
-        <dl className="max-w-2xl divide-y divide-line">
-          {CLUB_FACTS.map(fact => (
-            <div key={fact.term} className="flex items-baseline gap-6 py-4 first:pt-0 last:pb-0 lg:py-5">
-              <dt className="w-20 shrink-0 text-2xl font-bold tracking-title text-orange-ink sm:text-step">{fact.term}</dt>
-              <dd className="text-base leading-copy text-ink-soft break-keep sm:text-lg">{fact.detail}</dd>
-            </div>
-          ))}
-        </dl>
       </section>
+
+      <div className="mx-auto w-full max-w-page px-5 pb-16 sm:px-9">
+      {params.withdrawn && (
+        <p role="status" className="mt-10 rounded-card bg-quiet px-5 py-4 text-small text-ink-soft">탈퇴가 완료되었습니다. 그동안 함께해 주셔서 고맙습니다.</p>
+      )}
 
       <section aria-labelledby="now-title" className="mt-14">
         <h2 id="now-title" className="text-2xl font-bold tracking-title sm:text-step">지금 모집·진행 중</h2>
@@ -117,6 +123,7 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
           </div>
         </section>
       )}
-    </div>
+      </div>
+    </>
   );
 }
