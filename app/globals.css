@@ -71,7 +71,7 @@
   --shadow-feed: 0 8px 28px rgb(0 0 0 / 0.04);
 
   /* 주황 머리 영역의 칩이 처음 한 번 굴러 들어온다. 움직임 줄이기 설정에서는 motion-safe로 끈다. */
-  --animate-chip-in: chip-in 1.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+  --animate-chip-in: chip-in 1s cubic-bezier(0.16, 1, 0.3, 1) both;
   @keyframes chip-in {
     from { transform: translateX(18%) rotate(-150deg); opacity: 0; }
     to { transform: translateX(0) rotate(0deg); opacity: 1; }
