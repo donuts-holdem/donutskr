@@ -35,6 +35,29 @@ beforeEach(() => {
 afterEach(() => vi.clearAllMocks());
 
 describe("DO:NUTS × APL 참가신청 흐름", () => {
+  it("단계 목록 버튼으로 바로 이동하고, 제출 전에는 완료 단계로 갈 수 없다", () => {
+    renderFlow();
+    const rail = within(screen.getByRole("navigation", { name: "신청 단계" }));
+    expect(rail.getByRole("button", { name: /완료/ })).toBeDisabled();
+
+    fireEvent.click(rail.getByRole("button", { name: /기본정보/ }));
+    expect(screen.getByRole("heading", { name: "참가 신청 - 기본정보" })).toBeVisible();
+    expect(rail.getByRole("button", { name: /기본정보/ })).toHaveAttribute("aria-current", "step");
+
+    fireEvent.click(rail.getByRole("button", { name: /소개/ }));
+    expect(screen.getByText("개요")).toBeVisible();
+  });
+
+  it("단계 목록으로 동의를 건너뛰어도 제출하면 동의 단계로 돌려보낸다", () => {
+    renderFlow();
+    const rail = within(screen.getByRole("navigation", { name: "신청 단계" }));
+    fireEvent.click(rail.getByRole("button", { name: /참가신청/ }));
+    fireEvent.click(screen.getByRole("checkbox", { name: "12/19 (토) 13:00 - 18:00" }));
+    fireEvent.click(screen.getByRole("button", { name: "신청서 제출하기" }));
+    expect(screen.getByRole("heading", { name: "시작 전, 확인해 주세요." })).toBeVisible();
+    expect(submit).not.toHaveBeenCalled();
+  });
+
   it("팀 매칭을 고르면 인원 수만큼 팀원 칸을 보여 준다", () => {
     renderFlow();
     toBasicInfo();

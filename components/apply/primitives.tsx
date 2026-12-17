@@ -31,34 +31,85 @@ export function Hint({ children }: { children: ReactNode }) {
   return <p className="text-micro! text-ink-mute!">{children}</p>;
 }
 
-/** 단계 목록. 휴대폰에서는 단계가 적으면 이름까지 보이고(labels), 많으면 숨기고 진행 막대에 맡긴다(hidden). */
-export function StepRail({ labels, current, mobile = "labels" }: { labels: readonly string[]; current: number; mobile?: "labels" | "hidden" }) {
+/**
+ * 신청 흐름 화면 틀. 제목은 위에 두고, 그 아래에서 단계 목록이 본문 옆을 따라 내려온다.
+ * 본문이 페이지 폭을 거의 다 쓰도록 단계 목록 칼럼은 좁게 둔다.
+ */
+export function FlowLayout({ title, rail, label, children }: {
+  title: ReactNode;
+  rail: ReactNode;
+  label?: string;
+  children: ReactNode;
+}) {
   return (
-    <ol className={cn("my-6 flex justify-between sm:my-8 sm:block", mobile === "hidden" && "hidden")} aria-label="신청 단계">
-      {labels.map((label, index) => {
-        const active = index === current;
-        return (
-          <li
-            key={label}
-            aria-current={active ? "step" : undefined}
-            className={cn(
-              "flex items-center gap-1.5 text-micro whitespace-nowrap sm:gap-4 sm:py-3 sm:text-small",
-              active ? "font-bold text-ink" : "text-ink-faint",
-            )}
-          >
-            <b
-              className={cn(
-                "grid size-5 place-items-center rounded-full text-micro font-normal sm:size-6",
-                active && "bg-orange-ink text-white",
+    <div className="mx-auto w-full max-w-page px-5 pt-8 pb-10 sm:px-9 sm:pt-13 sm:pb-16">
+      {title}
+      <div className="sm:flex sm:gap-8 lg:gap-12">
+        <div className="shrink-0 sm:sticky sm:top-8 sm:w-36 sm:self-start">{rail}</div>
+        <section className="min-w-0 flex-1" aria-label={label}>{children}</section>
+      </div>
+    </div>
+  );
+}
+
+/**
+ * 단계 목록. 휴대폰에서는 단계가 적으면 이름까지 보이고(labels), 많으면 숨기고 진행 막대에 맡긴다(hidden).
+ * onSelect를 주면 각 단계가 버튼이 되어 바로 이동한다. canSelect가 false인 단계는 비활성 버튼이다.
+ */
+export function StepRail({ labels, current, mobile = "labels", onSelect, canSelect }: {
+  labels: readonly string[];
+  current: number;
+  mobile?: "labels" | "hidden";
+  onSelect?: (index: number) => void;
+  canSelect?: (index: number) => boolean;
+}) {
+  return (
+    <nav aria-label="신청 단계" className={cn(mobile === "hidden" && "hidden sm:block")}>
+      <ol className="my-6 flex justify-between sm:my-0 sm:block">
+        {labels.map((label, index) => {
+          const active = index === current;
+          const content = (
+            <>
+              <b
+                className={cn(
+                  "grid size-5 shrink-0 place-items-center rounded-full text-micro font-normal sm:size-6",
+                  active && "bg-orange-ink text-white",
+                )}
+              >
+                {String(index + 1).padStart(2, "0")}
+              </b>
+              <span>{label}</span>
+            </>
+          );
+          const itemClass = cn(
+            "flex items-center gap-1.5 text-micro whitespace-nowrap sm:gap-3 sm:py-3 sm:text-small",
+            active ? "font-bold text-ink" : "text-ink-faint",
+          );
+          return (
+            <li key={label}>
+              {onSelect ? (
+                <button
+                  type="button"
+                  aria-current={active ? "step" : undefined}
+                  disabled={canSelect ? !canSelect(index) : false}
+                  onClick={() => { if (!active) onSelect(index); }}
+                  className={cn(
+                    itemClass,
+                    "w-full rounded-control text-left transition-colors sm:px-2",
+                    "enabled:hover:bg-quiet enabled:hover:text-ink disabled:cursor-not-allowed disabled:opacity-60",
+                    focusRing,
+                  )}
+                >
+                  {content}
+                </button>
+              ) : (
+                <span aria-current={active ? "step" : undefined} className={itemClass}>{content}</span>
               )}
-            >
-              {String(index + 1).padStart(2, "0")}
-            </b>
-            <span>{label}</span>
-          </li>
-        );
-      })}
-    </ol>
+            </li>
+          );
+        })}
+      </ol>
+    </nav>
   );
 }
 
