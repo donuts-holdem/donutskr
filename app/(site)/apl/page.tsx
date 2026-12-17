@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { connection } from "next/server";
-import { AplDetails, AplOverview, AplQualified } from "@/components/apply/AplContent";
+import { AplDetails, AplOverview, AplQualified, AplStory } from "@/components/apply/AplContent";
 import { AplFlow } from "@/components/apply/AplFlow";
 import { getAplSchedule } from "@/lib/applications/apl-schedule";
 
@@ -12,6 +12,7 @@ export default async function AplPage() {
   return (
     <AplFlow
       overview={<AplOverview />}
+      story={<AplStory />}
       details={<AplDetails />}
       qualified={<AplQualified />}
       schedule={getAplSchedule(new Date())}

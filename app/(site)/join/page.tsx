@@ -27,8 +27,7 @@ export default async function JoinPage({ searchParams }: { searchParams: Promise
     >
       {step === 0 && (
         <>
-          <StepTitle>도너츠와 함께하세요.</StepTitle>
-          <Lead>카카오 또는 구글 계정으로 가입하거나 로그인합니다. 처음이라면 다음 단계에서 가입정보를 입력합니다.</Lead>
+          <Lead className="text-base">카카오 또는 구글 계정으로 가입하거나 로그인합니다. 처음이라면 다음 단계에서 가입정보를 입력합니다.</Lead>
           <Card className="mt-0">
             <SocialLoginButtons />
             {error === "login" && <p role="alert" className="text-small text-error">로그인을 마치지 못했습니다. 다시 시도해 주세요.</p>}

@@ -5,13 +5,35 @@ import { cn } from "@/lib/utils";
 
 const focusRing = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange";
 
+/* 카드와 읽을거리가 함께 쓰는 글 규칙. 설명 문단은 한 줄이 너무 길어지지 않게 폭을 제한한다. */
+const copyRules = cn(
+  "[&_h2]:mb-4 [&_h2]:text-base [&_h2]:font-bold [&_h2]:leading-normal [&_h3]:mb-4 [&_h3]:text-base [&_h3]:font-bold [&_h3]:leading-normal",
+  "[&_p]:my-2 [&_p]:max-w-2xl [&_p]:leading-copy [&_p]:text-ink-soft [&_p]:break-keep",
+);
+
+/** 입력·버튼처럼 사용자가 행동하는 영역. 주황 테두리는 여기에만 쓴다. */
 export function Card({ className, ...props }: ComponentProps<"div">) {
   return (
     <div
       className={cn(
         "my-4 rounded-card border border-orange bg-bg px-5 py-6 text-ink-strong sm:px-7 sm:py-7",
-        "[&_h2]:mb-4 [&_h2]:text-base [&_h2]:font-bold [&_h2]:leading-normal [&_h3]:mb-4 [&_h3]:text-base [&_h3]:font-bold [&_h3]:leading-normal",
-        "[&_p]:my-2 [&_p]:text-small [&_p]:leading-copy [&_p]:text-ink-soft [&_p]:break-keep",
+        copyRules,
+        "[&_p]:text-small",
+        className,
+      )}
+      {...props}
+    />
+  );
+}
+
+/** 읽을거리. 상자 없이 위쪽 구분선으로만 나누고, 본문은 카드보다 크게 쓴다. */
+export function Prose({ className, ...props }: ComponentProps<"section">) {
+  return (
+    <section
+      className={cn(
+        "mt-10 border-t border-line-soft pt-8 text-ink-strong first:mt-0 first:border-t-0 first:pt-0",
+        copyRules,
+        "[&_h2]:text-lg [&_p]:text-base",
         className,
       )}
       {...props}

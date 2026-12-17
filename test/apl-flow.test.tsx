@@ -10,7 +10,7 @@ import { AplFlow } from "@/components/apply/AplFlow";
 const schedule = getAplSchedule(new Date("2026-12-10T12:00:00+09:00"));
 
 function renderFlow(view = schedule) {
-  return render(<AplFlow overview={<p>개요</p>} details={<p>상세</p>} qualified={<p>진출 현황</p>} schedule={view} />);
+  return render(<AplFlow overview={<p>개요</p>} story={<p>이야기</p>} details={<p>상세</p>} qualified={<p>진출 현황</p>} schedule={view} />);
 }
 
 function fillBasicInfo() {

@@ -21,8 +21,9 @@ const DONE = 5;
 
 type ApplicationType = "complete" | "matching";
 
-export function AplFlow({ overview, details, qualified, schedule }: {
+export function AplFlow({ overview, story, details, qualified, schedule }: {
   overview: ReactNode;
+  story: ReactNode;
   details: ReactNode;
   qualified: ReactNode;
   schedule: AplScheduleView;
@@ -149,6 +150,7 @@ export function AplFlow({ overview, details, qualified, schedule }: {
           <Actions className="justify-end">
             <NextButton type="button" onClick={() => go(1)}>상세 안내 보기 →</NextButton>
           </Actions>
+          {story}
         </div>
 
         <div hidden={current !== 1}>

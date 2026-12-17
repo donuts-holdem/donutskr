@@ -8,16 +8,11 @@ import { kstDay, parseMonth } from "@/lib/activities/calendar";
 import { listMonthActivities, listOpenActivities } from "@/lib/activities/server";
 import { isCurrent } from "@/lib/activities/types";
 import { APL_ACTIVITY, aplEventActive } from "@/lib/applications/apl-event";
+import { CLUB_FACTS } from "@/lib/site/facts";
 import { INSTAGRAM_HANDLE, INSTAGRAM_URL } from "@/lib/site/links";
 import { publicStorageUrl } from "@/lib/storage";
 
 export const metadata: Metadata = { title: "DO:NUTS · 대학생 포커 클럽" };
-
-const FACTS = [
-  { term: "2022", detail: "포커를 잘하고 싶은 대학생들이 모여 시작한 대학 연합 동아리" },
-  { term: "사당", detail: "2026년 11월 문을 연 우리 공간, 두랩 도너츠 사당" },
-  { term: "대회", detail: "COEX 한국 대학 홀덤 대회를 잇는 APL 대학 대항전" },
-] as const;
 
 export default async function HomePage({ searchParams }: { searchParams: Promise<{ month?: string; withdrawn?: string }> }) {
   await connection();
@@ -67,7 +62,7 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
           </div>
         </div>
         <dl className="divide-y divide-line self-end lg:col-span-5">
-          {FACTS.map(fact => (
+          {CLUB_FACTS.map(fact => (
             <div key={fact.term} className="flex items-baseline gap-5 py-4 first:pt-0 last:pb-0">
               <dt className="w-14 shrink-0 text-xl font-bold tracking-title text-orange-ink">{fact.term}</dt>
               <dd className="text-small leading-copy text-ink-soft break-keep">{fact.detail}</dd>

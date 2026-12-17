@@ -1,6 +1,6 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
-import { Card } from "@/components/apply/primitives";
+import { Prose } from "@/components/apply/primitives";
 import poster from "@/public/apl-intercollegiate-poster.png";
 import cartoonTables from "@/public/apl-event-cartoon-01-v2.png";
 import cartoonBanners from "@/public/apl-event-cartoon-02-v2.png";
@@ -10,33 +10,57 @@ import yonsei from "@/public/qualified-yonsei-emblem.png";
 
 /* DO:NUTS × APL INTERCOLLEGIATE 안내 본문. 정적 내용이라 서버에서 렌더한다. */
 
+const OVERVIEW_FACTS = [
+  { term: "본선", detail: "2026년 12월 23일 수요일 오후 7시 30분" },
+  { term: "장소", detail: "세종대학교 광개토홀" },
+  { term: "장학금", detail: "1위 300만 원 · 2위 200만 원 · 3위 100만 원" },
+  { term: "신청", detail: "2026년 11월 15일~12월 17일" },
+] as const;
+
+/** 1단계 첫 화면: 포스터와 핵심 정보. 신청 시작 버튼은 AplFlow가 바로 아래에 붙인다. */
 export function AplOverview() {
   return (
-    <>
-      <Card className="lg:grid lg:grid-cols-2 lg:items-end lg:gap-10">
-        <Image
-          src={poster}
-          alt="APL Intercollegiate Team Event. 12월 23일 수요일 19시 30분 시작. 세종대학교 광개토홀. 대학 장학금 총 6,000,000원."
-          sizes="(min-width: 1024px) 480px, 100vw"
-          priority
-          className="block h-auto w-full rounded-card"
-        />
-        <div className="mt-6 lg:mt-0">
-          <h2>학교의 이름을 걸고, 하나의 팀으로.</h2>
-          <p>2026년 12월 23일 수요일 오후 7시 30분,<br />세종대학교 광개토홀에서 진행됩니다.</p>
-          <p>각 학교를 대표하는 4인 1팀, 총 10개 학교의 10개 팀이 출전하여 총 600만 원의 장학금을 두고 경쟁합니다.</p>
-        </div>
-      </Card>
-      <Card className="grid gap-4.5 lg:grid-cols-2">
-        <Image src={cartoonTables} alt="대학 포커 이벤트에서 테이블에 둘러앉아 플레이하는 참가자들의 카툰 일러스트" sizes="(min-width: 1024px) 480px, 100vw" className="block h-auto w-full rounded-xl lg:h-full lg:object-cover" />
-        <Image src={cartoonBanners} alt="대학별 배너가 있는 대회장에서 함께 플레이하는 참가자들의 카툰 일러스트" sizes="(min-width: 1024px) 480px, 100vw" className="block h-auto w-full rounded-xl lg:h-full lg:object-cover" />
-        <div className="lg:col-span-2">
-          <h2>대학 홀덤의 역사를 이어, APL과 함께.</h2>
-          <p>2023년과 2024년 삼성동 COEX에서 열린 한국 대학 홀덤 대회를 계승하는 이벤트입니다. 올해는 대한민국을 대표하는 포커 대회 APL과 함께 새로운 무대를 만들어 갑니다.</p>
-          <p>학교별 신청 인원에 맞춰 일정을 조율한 뒤 예선전을 진행할 예정입니다.</p>
-        </div>
-      </Card>
-    </>
+    <section aria-labelledby="apl-overview-title" className="sm:flex sm:items-start sm:gap-8 lg:gap-12">
+      <Image
+        src={poster}
+        alt="APL Intercollegiate Team Event. 12월 23일 수요일 19시 30분 시작. 세종대학교 광개토홀. 대학 장학금 총 6,000,000원."
+        sizes="(min-width: 1024px) 256px, (min-width: 640px) 224px, 112px"
+        priority
+        className="float-left mr-4 mb-3 block h-auto w-28 shrink-0 rounded-control sm:float-none sm:m-0 sm:w-56 sm:rounded-card lg:w-64"
+      />
+      {/* 휴대폰에서는 포스터를 작게 띄워 제목·설명이 옆을 감싸고, 핵심 정보는 그 아래 전체 폭으로 내려간다. */}
+      <div className="min-w-0">
+        <h2 id="apl-overview-title" className="text-xl font-bold tracking-title break-keep sm:text-step">
+          학교의 이름을 걸고, 하나의 팀으로.
+        </h2>
+        <p className="mt-2 max-w-2xl text-small leading-copy text-ink-soft break-keep sm:mt-3 sm:text-base">
+          각 학교를 대표하는 4인 1팀, 총 10개 학교의 10개 팀이 출전하여 총 600만 원의 장학금을 두고 경쟁합니다.
+        </p>
+        <dl className="clear-left mt-5 max-w-2xl divide-y divide-line-soft border-y border-line-soft">
+          {OVERVIEW_FACTS.map(fact => (
+            <div key={fact.term} className="flex gap-5 py-3">
+              <dt className="w-14 shrink-0 text-small font-bold text-ink">{fact.term}</dt>
+              <dd className="text-small leading-copy text-ink-soft break-keep">{fact.detail}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </section>
+  );
+}
+
+/** 1단계 아래쪽 읽을거리: 지난 대회 사진과 이어 온 이야기. */
+export function AplStory() {
+  return (
+    <Prose aria-labelledby="apl-story-title">
+      <div className="grid gap-4 sm:grid-cols-2">
+        <Image src={cartoonTables} alt="대학 포커 이벤트에서 테이블에 둘러앉아 플레이하는 참가자들의 카툰 일러스트" sizes="(min-width: 640px) 50vw, 100vw" className="block h-auto w-full rounded-xl sm:h-full sm:object-cover" />
+        <Image src={cartoonBanners} alt="대학별 배너가 있는 대회장에서 함께 플레이하는 참가자들의 카툰 일러스트" sizes="(min-width: 640px) 50vw, 100vw" className="block h-auto w-full rounded-xl sm:h-full sm:object-cover" />
+      </div>
+      <h2 id="apl-story-title" className="mt-8">대학 홀덤의 역사를 이어, APL과 함께.</h2>
+      <p>2023년과 2024년 삼성동 COEX에서 열린 한국 대학 홀덤 대회를 계승하는 이벤트입니다. 올해는 대한민국을 대표하는 포커 대회 APL과 함께 새로운 무대를 만들어 갑니다.</p>
+      <p>학교별 신청 인원에 맞춰 일정을 조율한 뒤 예선전을 진행할 예정입니다.</p>
+    </Prose>
   );
 }
 
@@ -51,7 +75,7 @@ function DetailSection({ title, children }: { title: string; children: ReactNode
 
 export function AplDetails() {
   return (
-    <Card>
+    <Prose className="mt-6 border-t-0 pt-0">
       <DetailSection title="신청 기간 · 참가 신청">
         <p><strong>2026년 11월 15일~12월 17일</strong><br />학교별 모집 상황에 따라 조기 마감될 수 있습니다.</p>
         <p>같은 학교 학생 4명이 한 팀으로 신청합니다. 4명을 채우지 못한 경우에도 신청할 수 있으며, 신청자 정보를 취합해 같은 학교 참가자끼리 팀 구성을 도와드립니다.</p>
@@ -83,20 +107,20 @@ export function AplDetails() {
         <p>총 상금 600만원 상당의 장학금</p>
         <p><strong>1위 팀 300만 원 · 2위 팀 200만 원 · 3위 팀 100만 원</strong></p>
       </DetailSection>
-    </Card>
+    </Prose>
   );
 }
 
 export function AplQualified() {
   return (
-    <Card>
+    <Prose className="mt-6 border-t-0 pt-0">
       <h3 className="text-ink">본선 진출 현황</h3>
       <ul className="my-6 grid grid-cols-3 items-center gap-3 sm:gap-5">
         <li className="flex justify-center"><Image src={kaist} alt="KAIST" sizes="160px" className="aspect-square h-auto w-full max-w-30 object-contain sm:max-w-40" /></li>
         <li className="flex justify-center"><Image src={snu} alt="서울대학교" sizes="160px" className="aspect-square h-auto w-full max-w-30 object-contain sm:max-w-40" /></li>
         <li className="flex justify-center"><Image src={yonsei} alt="연세대학교" sizes="160px" className="aspect-square h-auto w-full max-w-30 object-cover object-left sm:max-w-40" /></li>
       </ul>
-      <p className="text-sm! text-ink-strong!">*현재 KAIST, 서울대학교, 연세대학교는 진출이 확정되어 이후 예선에 참가하실 수 없습니다.</p>
-    </Card>
+      <p className="text-ink-strong!">*현재 KAIST, 서울대학교, 연세대학교는 진출이 확정되어 이후 예선에 참가하실 수 없습니다.</p>
+    </Prose>
   );
 }
