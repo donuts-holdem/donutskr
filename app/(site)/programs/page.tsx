@@ -2,8 +2,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ActivityCard } from "@/components/activities/ActivityCard";
 import { listPrograms } from "@/lib/activities/server";
+import { pageMetadata } from "@/lib/site/seo";
 
-export const metadata: Metadata = { title: "추천 프로그램 | DO:NUTS" };
+export const metadata: Metadata = pageMetadata({
+  title: "추천 프로그램",
+  description: "대학생 포커 클럽 도너츠가 직접 운영하는 포커 프로그램과 제휴 프로그램.",
+  path: "/programs",
+});
 
 export default async function ProgramsPage() {
   const programs = await listPrograms();

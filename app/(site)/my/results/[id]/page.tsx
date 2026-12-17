@@ -5,7 +5,7 @@ import { ResultForm } from "@/components/members/ResultForm";
 import { ResultStatus } from "@/components/members/ResultStatus";
 import { RESULT_COLUMNS, requireMember, type TournamentResult } from "@/lib/members/server";
 
-export const metadata: Metadata = { title: "입상 기록 수정 | DO:NUTS", robots: { index: false } };
+export const metadata: Metadata = { title: "입상 기록 수정", robots: { index: false } };
 
 export default async function EditResultPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;

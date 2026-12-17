@@ -12,7 +12,7 @@ import { listMyResults, requireMember, totalApprovedPrize } from "@/lib/members/
 import { formatWon } from "@/lib/members/validation";
 import { publicStorageUrl } from "@/lib/storage";
 
-export const metadata: Metadata = { title: "마이페이지 | DO:NUTS", robots: { index: false } };
+export const metadata: Metadata = { title: "마이페이지", robots: { index: false } };
 
 export default async function MyPage({ searchParams }: { searchParams: Promise<{ saved?: string }> }) {
   const { member } = await requireMember();

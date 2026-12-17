@@ -6,22 +6,48 @@ import { PhotoGallery } from "@/components/activities/PhotoGallery";
 import { KakaoLink } from "@/components/apply/primitives";
 import { formatPeriod, kstDay } from "@/lib/activities/calendar";
 import { getActivity } from "@/lib/activities/server";
+import { JsonLd } from "@/components/site/JsonLd";
+import { eventJsonLd, pageMetadata, siteUrl } from "@/lib/site/seo";
 import { publicStorageUrl } from "@/lib/storage";
 
 type Props = { params: Promise<{ id: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const activity = await getActivity((await params).id);
-  return activity ? { title: `${activity.title} | DO:NUTS`, description: activity.summary ?? undefined } : {};
+  if (!activity) return {};
+  const photo = activity.activity_photos[0];
+  return {
+    ...pageMetadata({
+      title: activity.title,
+      description: activity.summary ?? `${formatPeriod(activity.starts_at, activity.ends_at)}${activity.location ? ` · ${activity.location}` : ""} 도너츠 ${activity.kind}.`,
+      path: `/activities/${activity.id}`,
+      image: photo ? publicStorageUrl("activity-photos", photo.path) : null,
+    }),
+    // 운영진이 미리 보는 비공개 활동은 검색에 내지 않는다.
+    ...(activity.published ? {} : { robots: { index: false } }),
+  };
 }
 
 export default async function ActivityPage({ params }: Props) {
   const activity = await getActivity((await params).id);
   if (!activity) notFound();
   const photos = activity.activity_photos;
+  const base = siteUrl();
+  const event = activity.published && activity.kind !== "프로그램"
+    ? eventJsonLd(base, {
+      name: activity.title,
+      url: `${base}/activities/${activity.id}`,
+      startDate: activity.starts_at,
+      endDate: activity.ends_at,
+      location: activity.location,
+      description: activity.summary,
+      image: photos[0] ? publicStorageUrl("activity-photos", photos[0].path) : null,
+    })
+    : null;
 
   return (
     <article className="mx-auto w-full max-w-page px-5 pt-10 pb-16 sm:px-9 sm:pt-14">
+      <JsonLd data={event} />
       <Link href={`/?month=${kstDay(activity.starts_at).slice(0, 7)}#calendar`} className="text-small font-bold text-ink-mute hover:text-orange-ink">← 캘린더</Link>
       <header className="mt-6 max-w-3xl">
         <div className="flex flex-wrap items-center gap-2">

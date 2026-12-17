@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/site/seo";
 import { LegalDocument } from "@/components/site/LegalDocument";
 
-export const metadata: Metadata = { title: "이용약관 | DO:NUTS" };
+export const metadata: Metadata = pageMetadata({ title: "이용약관", description: "도너츠(DO:NUTS) 서비스 이용약관.", path: "/terms" });
 
 export default function TermsPage() {
   return (

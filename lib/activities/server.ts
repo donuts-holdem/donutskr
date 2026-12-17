@@ -64,3 +64,16 @@ export async function listPrograms(): Promise<Activity[]> {
   if (error) throw new Error("프로그램 목록을 불러오지 못했습니다.");
   return data as Activity[];
 }
+
+/** 사이트맵용 공개 활동(상세 주소와 마지막 수정 시각). */
+export async function listSitemapActivities(): Promise<{ id: string; updated_at: string }[]> {
+  const supabase = await createServerSupabase();
+  const { data, error } = await supabase
+    .from("activities")
+    .select("id, updated_at")
+    .eq("published", true)
+    .order("starts_at", { ascending: false })
+    .limit(1000);
+  if (error) throw new Error("사이트맵 활동을 불러오지 못했습니다.");
+  return data;
+}

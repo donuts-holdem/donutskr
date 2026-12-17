@@ -9,7 +9,7 @@ import { Toaster } from "@/components/ui/sonner";
 import { requireAdmin } from "@/lib/auth";
 import logo from "@/public/donuts-logo.png";
 
-export const metadata: Metadata = { title: "운영진 | DO:NUTS", robots: { index: false } };
+export const metadata: Metadata = { title: { default: "운영진", template: "%s · 운영진 | DO:NUTS" }, robots: { index: false } };
 
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {
   const supabase = await requireAdmin().catch(() => null);

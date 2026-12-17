@@ -4,7 +4,7 @@ import { AdminLoginForm } from "@/components/admin/AdminLoginForm";
 import { SiteHeader } from "@/components/site/SiteChrome";
 import { requireAdmin } from "@/lib/auth";
 
-export const metadata: Metadata = { title: "운영진 로그인 | DO:NUTS", robots: { index: false } };
+export const metadata: Metadata = { title: "운영진 로그인", robots: { index: false } };
 
 export default async function AdminLoginPage() {
   const isAdmin = await requireAdmin().then(() => true, () => false);

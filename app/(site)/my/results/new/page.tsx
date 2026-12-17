@@ -3,7 +3,7 @@ import { Lead, StepTitle } from "@/components/apply/primitives";
 import { ResultForm } from "@/components/members/ResultForm";
 import { requireMember } from "@/lib/members/server";
 
-export const metadata: Metadata = { title: "입상 기록 제출 | DO:NUTS", robots: { index: false } };
+export const metadata: Metadata = { title: "입상 기록 제출", robots: { index: false } };
 
 export default async function NewResultPage() {
   const { member } = await requireMember();

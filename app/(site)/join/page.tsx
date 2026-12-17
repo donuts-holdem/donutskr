@@ -6,8 +6,13 @@ import { NoticeRoomButton } from "@/components/members/NoticeRoomButton";
 import { SignupForm } from "@/components/members/SignupForm";
 import { SocialLoginButtons } from "@/components/members/SocialLoginButtons";
 import { getMemberSession } from "@/lib/members/server";
+import { pageMetadata } from "@/lib/site/seo";
 
-export const metadata: Metadata = { title: "DO:NUTS 가입 | DO:NUTS" };
+export const metadata: Metadata = pageMetadata({
+  title: "가입",
+  description: "대학생 포커 클럽 도너츠 가입. 카카오·구글 계정으로 로그인하고 가입정보를 남기면 대회·모임 소식을 받는 공지톡방 안내를 드립니다.",
+  path: "/join",
+});
 
 const STEPS = ["로그인", "가입정보", "공지톡방"] as const;
 

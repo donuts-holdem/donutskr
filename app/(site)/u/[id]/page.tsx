@@ -3,6 +3,7 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import { cache } from "react";
 import { formatWon } from "@/lib/members/validation";
+import { pageMetadata } from "@/lib/site/seo";
 import { publicStorageUrl } from "@/lib/storage";
 import { createServerSupabase } from "@/lib/supabase/server";
 
@@ -27,7 +28,12 @@ type Props = { params: Promise<{ id: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const profile = await getProfile((await params).id);
-  return profile ? { title: `${profile.name} | DO:NUTS 포커 프로필` } : { title: "DO:NUTS 포커 프로필" };
+  if (!profile) return { title: "포커 프로필" };
+  return pageMetadata({
+    title: `${profile.name} 포커 프로필`,
+    description: `${profile.school} ${profile.name}의 DO:NUTS 포커 프로필. 운영진이 확인한 토너먼트 입상 기록과 총 상금.`,
+    path: `/u/${profile.id}`,
+  });
 }
 
 export default async function PublicProfilePage({ params }: Props) {

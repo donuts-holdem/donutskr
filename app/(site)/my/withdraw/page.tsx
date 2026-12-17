@@ -3,7 +3,7 @@ import { Card, Lead, StepTitle } from "@/components/apply/primitives";
 import { WithdrawForm } from "@/components/members/WithdrawForm";
 import { requireMember } from "@/lib/members/server";
 
-export const metadata: Metadata = { title: "회원 탈퇴 | DO:NUTS", robots: { index: false } };
+export const metadata: Metadata = { title: "회원 탈퇴", robots: { index: false } };
 
 export default async function WithdrawPage() {
   await requireMember();

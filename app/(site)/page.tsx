@@ -12,9 +12,10 @@ import { CLUB_FACTS } from "@/lib/site/facts";
 import { INSTAGRAM_HANDLE, INSTAGRAM_URL } from "@/lib/site/links";
 import { InstagramIcon } from "@/components/site/InstagramIcon";
 import { PokerChip } from "@/components/site/PokerChip";
+import { pageMetadata } from "@/lib/site/seo";
 import { publicStorageUrl } from "@/lib/storage";
 
-export const metadata: Metadata = { title: "DO:NUTS · 대학생 포커 클럽" };
+export const metadata: Metadata = pageMetadata({ absoluteTitle: "DO:NUTS · 대학생 포커 클럽 도너츠", path: "/" });
 
 export default async function HomePage({ searchParams }: { searchParams: Promise<{ month?: string; withdrawn?: string }> }) {
   await connection();

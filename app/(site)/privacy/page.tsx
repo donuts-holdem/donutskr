@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/site/seo";
 import { LegalDocument } from "@/components/site/LegalDocument";
 
-export const metadata: Metadata = { title: "개인정보처리방침 | DO:NUTS" };
+export const metadata: Metadata = pageMetadata({ title: "개인정보처리방침", description: "도너츠(DO:NUTS) 개인정보처리방침.", path: "/privacy" });
 
 export default function PrivacyPage() {
   return (
