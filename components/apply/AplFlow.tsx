@@ -30,6 +30,8 @@ export function AplFlow({ overview, details, qualified, schedule }: {
   const [completed, markCompleted] = useStoredFlag(COMPLETION_KEY);
   // null: 아직 이동하지 않음. 신청한 기기라면 완료 화면부터 보여 준다.
   const [step, setStep] = useState<number | null>(null);
+  // 정상 흐름(다음 버튼·확인 통과)으로 도달한 가장 먼 단계. 단계 목록은 여기까지만 이동을 허용한다.
+  const [reached, setReached] = useState(0);
   const [consent, setConsent] = useState(false);
   const [consentError, setConsentError] = useState("");
   const [type, setType] = useState<ApplicationType>("complete");
@@ -48,6 +50,14 @@ export function AplFlow({ overview, details, qualified, schedule }: {
   function go(next: number) {
     markMoved();
     setStep(next);
+    setReached(previous => Math.max(previous, next));
+  }
+
+  /** 단계 목록으로 갈 수 있는 단계: 이미 도달했고, 그 단계에 필요한 입력 조건(동의)이 아직 유지되는 곳. */
+  function canJump(index: number) {
+    if (index === DONE) return completed;
+    if (index > reached) return false;
+    return index < 3 || consent;
   }
 
   function nextFromConsent() {
@@ -126,7 +136,7 @@ export function AplFlow({ overview, details, qualified, schedule }: {
           current={current}
           mobile="hidden"
           onSelect={go}
-          canSelect={index => index !== DONE || completed}
+          canSelect={canJump}
         />
       }
     >
