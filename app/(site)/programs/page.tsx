@@ -22,7 +22,7 @@ export default async function ProgramsPage() {
             href="/join"
             className="mt-6 inline-block rounded-control bg-orange-ink px-6 py-4 text-small font-bold text-white transition-colors hover:bg-orange-deep focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange"
           >
-            가입하고 공지톡방 받기
+            가입하기
           </Link>
         </div>
       ) : (

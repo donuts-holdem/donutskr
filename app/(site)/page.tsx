@@ -10,6 +10,7 @@ import { isCurrent } from "@/lib/activities/types";
 import { APL_ACTIVITY, aplEventActive } from "@/lib/applications/apl-event";
 import { CLUB_FACTS } from "@/lib/site/facts";
 import { INSTAGRAM_HANDLE, INSTAGRAM_URL } from "@/lib/site/links";
+import { InstagramIcon } from "@/components/site/InstagramIcon";
 import { publicStorageUrl } from "@/lib/storage";
 
 export const metadata: Metadata = { title: "DO:NUTS · 대학생 포커 클럽" };
@@ -36,36 +37,35 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
         <p role="status" className="mb-8 rounded-card bg-quiet px-5 py-4 text-small text-ink-soft">탈퇴가 완료되었습니다. 그동안 함께해 주셔서 고맙습니다.</p>
       )}
 
-      <section aria-labelledby="club-title" className="grid gap-10 border-b border-line pb-12 lg:grid-cols-12 lg:gap-12 lg:pb-16">
-        <div className="lg:col-span-7">
+      <section aria-labelledby="club-title" className="grid gap-10 border-b border-line pb-12 lg:pb-16 xl:grid-cols-2 xl:gap-16">
+        {/* 넓은 화면에서는 제목을 연혁 첫 줄에, 버튼을 연혁 마지막 줄에 맞춘다. */}
+        <div className="xl:flex xl:flex-col xl:justify-between">
           <h1 id="club-title" className="text-display leading-display font-bold tracking-display break-keep">
             대학생 포커 클럽,<br />도너츠
           </h1>
-          <p className="mt-6 max-w-lg text-lead leading-copy text-ink-soft break-keep">
-            함께 배우고, 테이블에서 겨루고, 기록을 남깁니다. 가입하면 대회·모임 소식을 공지톡방에서 가장 먼저 받습니다.
-          </p>
-          <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
+          <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-4">
             <Link
               href="/join"
               className="rounded-control bg-orange-ink px-6 py-4 text-small font-bold text-white transition-colors hover:bg-orange-deep focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange"
             >
-              가입하고 공지톡방 받기
+              가입하기
             </Link>
             <a
               href={INSTAGRAM_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-small font-bold text-ink-soft underline-offset-4 hover:text-ink hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange"
+              className="inline-flex items-center gap-2 text-small font-bold text-ink-soft underline-offset-4 hover:text-ink hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange"
             >
-              인스타그램 {INSTAGRAM_HANDLE}<span className="sr-only"> (새 창)</span>
+              <InstagramIcon />
+              {INSTAGRAM_HANDLE}<span className="sr-only"> 인스타그램 (새 창)</span>
             </a>
           </div>
         </div>
-        <dl className="divide-y divide-line self-end lg:col-span-5">
+        <dl className="max-w-2xl divide-y divide-line">
           {CLUB_FACTS.map(fact => (
-            <div key={fact.term} className="flex items-baseline gap-5 py-4 first:pt-0 last:pb-0">
-              <dt className="w-14 shrink-0 text-xl font-bold tracking-title text-orange-ink">{fact.term}</dt>
-              <dd className="text-small leading-copy text-ink-soft break-keep">{fact.detail}</dd>
+            <div key={fact.term} className="flex items-baseline gap-6 py-4 first:pt-0 last:pb-0 lg:py-5">
+              <dt className="w-20 shrink-0 text-2xl font-bold tracking-title text-orange-ink sm:text-step">{fact.term}</dt>
+              <dd className="text-base leading-copy text-ink-soft break-keep sm:text-lg">{fact.detail}</dd>
             </div>
           ))}
         </dl>

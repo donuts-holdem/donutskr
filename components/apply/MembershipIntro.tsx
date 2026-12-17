@@ -2,7 +2,9 @@ import type { ReactNode } from "react";
 import Link from "next/link";
 import { Prose } from "@/components/apply/primitives";
 import { CLUB_FACTS } from "@/lib/site/facts";
+import { InstagramIcon } from "@/components/site/InstagramIcon";
 import { INSTAGRAM_HANDLE, INSTAGRAM_URL } from "@/lib/site/links";
+import { cn } from "@/lib/utils";
 
 const linkClass =
   "text-small font-semibold text-ink underline decoration-line underline-offset-4 hover:decoration-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange";
@@ -21,8 +23,9 @@ export function MembershipIntro() {
         ))}
       </dl>
       <div className="mt-5 flex flex-wrap gap-x-6 gap-y-2">
-        <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" className={linkClass}>
-          인스타그램 {INSTAGRAM_HANDLE}<span className="sr-only"> (새 창)</span>
+        <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" className={cn(linkClass, "inline-flex items-center gap-2")}>
+          <InstagramIcon />
+          {INSTAGRAM_HANDLE}<span className="sr-only"> 인스타그램 (새 창)</span>
         </a>
         <Link href="/programs" className={linkClass}>프로그램 보기</Link>
       </div>
