@@ -12,6 +12,7 @@ import { CLUB_FACTS } from "@/lib/site/facts";
 import { INSTAGRAM_HANDLE, INSTAGRAM_URL } from "@/lib/site/links";
 import { InstagramIcon } from "@/components/site/InstagramIcon";
 import { PokerChip } from "@/components/site/PokerChip";
+import { RecoveryRedirect } from "@/components/site/RecoveryRedirect";
 import { pageMetadata } from "@/lib/site/seo";
 import { publicStorageUrl } from "@/lib/storage";
 
@@ -35,6 +36,7 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
 
   return (
     <>
+      <RecoveryRedirect />
       {/* 첫 화면: 화면 끝까지 차는 주황 면. 로고의 칩을 크게 걸쳐 클럽의 얼굴로 쓴다. */}
       <section aria-labelledby="club-title" className="relative isolate overflow-hidden bg-orange-ink text-white">
         <PokerChip

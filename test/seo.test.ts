@@ -1,3 +1,4 @@
+import { describe, expect, it } from "vitest";
 import { eventJsonLd, organizationJsonLd, pageMetadata, serializeJsonLd, siteUrl } from "@/lib/site/seo";
 
 describe("siteUrl", () => {

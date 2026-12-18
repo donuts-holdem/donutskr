@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useActionState } from "react";
 import { loginAdmin, type LoginState } from "@/app/admin/actions";
 import { Button } from "@/components/ui/button";
@@ -22,6 +23,7 @@ export function AdminLoginForm() {
       <Button type="submit" disabled={pending} className="h-11 w-full">
         {pending ? "로그인 중…" : "로그인"}
       </Button>
+      <Link href="/admin/password" className="block text-center text-sm text-muted-foreground underline-offset-4 hover:underline">비밀번호를 잊었나요?</Link>
     </form>
   );
 }

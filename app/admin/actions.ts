@@ -2,10 +2,12 @@
 
 import { createHash } from "node:crypto";
 import { revalidatePath } from "next/cache";
+import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { sanitizeActivityHtml } from "@/lib/activities/sanitize";
 import { ActivityInputError, parseActivityForm } from "@/lib/activities/validation";
 import { requireAdmin } from "@/lib/auth";
+import { siteUrl } from "@/lib/site/seo";
 import { removeStorageFiles } from "@/lib/storage";
 import { createServerSupabase } from "@/lib/supabase/server";
 import { createServiceRoleSupabase } from "@/lib/supabase/service-role";
@@ -14,7 +16,11 @@ export type LoginState = { error?: string };
 export type AdminResult = { error?: string };
 
 async function allowLoginAttempt(email: string) {
-  const key = createHash("sha256").update(`admin-login:${email.toLowerCase()}`).digest("hex");
+  return allowAttempt(`admin-login:${email.toLowerCase()}`);
+}
+
+async function allowAttempt(name: string) {
+  const key = createHash("sha256").update(name).digest("hex");
   const { data, error } = await createServiceRoleSupabase().rpc("consume_member_auth_attempt", { p_key: key });
   if (error) throw new Error("Login throttle unavailable.");
   return data === true;
@@ -41,6 +47,33 @@ export async function loginAdmin(_state: LoginState, form: FormData): Promise<Lo
     return { error: "운영진 계정만 로그인할 수 있습니다." };
   }
   redirect("/admin");
+}
+
+export type ResetRequestState = { error?: string; sent?: boolean };
+
+/**
+ * 운영진 비밀번호 재설정 메일. 운영진 이메일일 때만 보내지만, 어느 이메일이 운영진인지 드러나지 않게
+ * 결과 문구는 같다. 링크는 요청한 브라우저에서 열어야 한다(PKCE 확인값이 이 브라우저 쿠키에 있다).
+ */
+export async function requestAdminPasswordReset(_state: ResetRequestState, form: FormData): Promise<ResetRequestState> {
+  const email = String(form.get("email") ?? "").trim().toLowerCase();
+  if (!email || email.length > 254 || !email.includes("@")) return { error: "이메일을 입력해 주세요." };
+  try {
+    if (!await allowAttempt(`admin-reset:${email}`)) return { error: "요청이 많습니다. 15분 후 다시 시도해 주세요." };
+    const { data: admins, error } = await createServiceRoleSupabase().from("admin_emails").select("email");
+    if (error) throw error;
+    if (admins.some(admin => admin.email.toLowerCase() === email)) {
+      const origin = (await headers()).get("origin") ?? siteUrl();
+      const { error: sendError } = await (await createServerSupabase()).auth.resetPasswordForEmail(email, {
+        redirectTo: `${origin}/auth/callback?next=/admin/password`,
+      });
+      if (sendError?.status === 429) return { error: "메일 발송 한도에 걸렸습니다. 1시간쯤 뒤에 다시 시도해 주세요." };
+      if (sendError) throw sendError;
+    }
+  } catch {
+    return { error: "메일을 보내지 못했습니다. 잠시 후 다시 시도해 주세요." };
+  }
+  return { sent: true };
 }
 
 export async function signOutAdmin() {

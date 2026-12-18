@@ -6,7 +6,8 @@ export async function proxy(request: NextRequest) {
   const { response, user } = await updateSession(request);
   const { pathname } = request.nextUrl;
 
-  if (pathname.startsWith("/admin") && !pathname.startsWith("/admin/login") && !user) {
+  const publicAdmin = pathname.startsWith("/admin/login") || pathname.startsWith("/admin/password");
+  if (pathname.startsWith("/admin") && !publicAdmin && !user) {
     const redirectResponse = NextResponse.redirect(new URL("/admin/login", request.url));
     response.cookies.getAll().forEach(cookie => redirectResponse.cookies.set(cookie));
     return redirectResponse;

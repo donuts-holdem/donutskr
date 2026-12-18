@@ -12,5 +12,7 @@ export async function GET(request: NextRequest) {
     const { error } = await supabase.auth.exchangeCodeForSession(code);
     if (!error) return NextResponse.redirect(new URL(safeNext, url.origin));
   }
+  // 재설정 링크가 만료됐거나 다른 브라우저에서 열렸으면 재설정 화면에서 다시 요청하게 한다.
+  if (safeNext.startsWith("/admin/password")) return NextResponse.redirect(new URL("/admin/password#error=link", url.origin));
   return NextResponse.redirect(new URL("/join?error=login", url.origin));
 }
