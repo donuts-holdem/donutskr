@@ -11,8 +11,8 @@ export function StatusView({ title, body, children }: { title: string; body: str
         <Link href="/" className="text-small font-bold text-ink-soft underline-offset-4 hover:text-ink hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange">
           홈으로
         </Link>
-        <Link href="/join" className="text-small font-bold text-ink-soft underline-offset-4 hover:text-ink hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange">
-          가입 · 로그인
+        <Link href="/login" className="text-small font-bold text-ink-soft underline-offset-4 hover:text-ink hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange">
+          로그인
         </Link>
       </div>
     </div>

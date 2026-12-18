@@ -13,7 +13,7 @@ export async function proxy(request: NextRequest) {
     return redirectResponse;
   }
 
-  if (pathname.startsWith("/admin") || pathname.startsWith("/my") || pathname.startsWith("/join")) {
+  if (pathname.startsWith("/admin") || pathname.startsWith("/my") || pathname.startsWith("/join") || pathname.startsWith("/login")) {
     response.headers.set("Cache-Control", "private, no-store");
   }
   return response;

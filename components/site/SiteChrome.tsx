@@ -13,9 +13,11 @@ export async function SiteHeader() {
     { href: "/", label: "활동" },
     { href: "/programs", label: "프로그램" },
     ...(aplEventActive(new Date()) ? [{ href: "/apl", label: "APL 신청" }] : []),
-    member
-      ? { href: "/my", label: "마이페이지" }
-      : { href: "/join", label: user ? "가입 마저 하기" : "가입 · 로그인" },
+    ...(member
+      ? [{ href: "/my", label: "마이페이지" }]
+      : user
+        ? [{ href: "/join", label: "가입 마저 하기" }]
+        : [{ href: "/login", label: "로그인" }, { href: "/join", label: "가입하기" }]),
   ];
   return (
     <header className="border-b border-line">

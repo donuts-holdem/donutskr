@@ -47,10 +47,11 @@ export const getMemberSession = cache(async () => {
   return { supabase, user, member: data as Member | null };
 });
 
-/** 가입을 마친 회원만. 로그인 전이면 /join, 가입 정보가 없으면 /join(가입 정보 입력)으로 보낸다. */
+/** 가입을 마친 회원만. 로그인 전이면 /login, 가입 정보가 없으면 /join(가입 정보 입력)으로 보낸다. */
 export async function requireMember() {
   const session = await getMemberSession();
-  if (!session.user || !session.member) redirect("/join");
+  if (!session.user) redirect("/login");
+  if (!session.member) redirect("/join");
   return session as typeof session & { user: NonNullable<typeof session.user>; member: Member };
 }
 

@@ -10,11 +10,11 @@ import { pageMetadata } from "@/lib/site/seo";
 
 export const metadata: Metadata = pageMetadata({
   title: "가입",
-  description: "대학생 포커 클럽 도너츠 가입. 카카오·구글 계정으로 로그인하고 가입정보를 남기면 대회·모임 소식을 받는 공지톡방 안내를 드립니다.",
+  description: "대학생 포커 클럽 도너츠 가입. 카카오·구글 계정으로 가입하고 가입정보를 남기면 대회·모임 소식을 받는 공지톡방 안내를 드립니다.",
   path: "/join",
 });
 
-const STEPS = ["로그인", "가입정보", "공지톡방"] as const;
+const STEPS = ["계정 연결", "가입정보", "공지톡방"] as const;
 
 export default async function JoinPage({ searchParams }: { searchParams: Promise<{ error?: string }> }) {
   const { user, member } = await getMemberSession();
@@ -32,13 +32,16 @@ export default async function JoinPage({ searchParams }: { searchParams: Promise
     >
       {step === 0 && (
         <>
-          <Lead className="text-base">카카오 또는 구글 계정으로 가입하거나 로그인합니다. 처음이라면 다음 단계에서 가입정보를 입력합니다.</Lead>
+          <Lead className="text-base">
+            카카오 또는 구글 계정으로 가입합니다. 다음 단계에서 가입정보를 입력합니다.{" "}
+            이미 회원이라면 <Link href="/login" className="font-bold text-orange-ink underline-offset-4 hover:underline">로그인</Link>하세요.
+          </Lead>
           <Card className="mt-0">
             <SocialLoginButtons />
             {error === "login" && <p role="alert" className="text-small text-error">로그인을 마치지 못했습니다. 다시 시도해 주세요.</p>}
             <p className="text-micro! text-ink-mute!">
               계속하면 <Link href="/terms" className="underline">이용약관</Link>과 <Link href="/privacy" className="underline">개인정보처리방침</Link>에 동의하게 됩니다.
-              처음 가입한 방법으로 다시 로그인해 주세요. 카카오와 구글 계정은 서로 연결되지 않습니다.
+              카카오와 구글 계정은 서로 연결되지 않습니다. 나중에도 처음 가입한 방법으로 로그인해 주세요.
             </p>
           </Card>
           <MembershipIntro />
