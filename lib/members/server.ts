@@ -1,6 +1,7 @@
 import "server-only";
 import { cache } from "react";
 import { redirect } from "next/navigation";
+import { isMemberAccount } from "@/lib/members/providers";
 import { createServerSupabase } from "@/lib/supabase/server";
 
 export type Member = {
@@ -36,11 +37,11 @@ export type TournamentResult = {
 const MEMBER_COLUMNS = "id, name, school, enrollment_status, phone, birth_date, avatar_path, profile_public, approved_at, notice_room_requested_at";
 export const RESULT_COLUMNS = "id, tournament_name, rank, prize_krw, event_date, buy_in_krw, field_size, venue, is_online, evidence_path, evidence_url, status, reject_reason, submitted_at";
 
-/** 요청당 한 번: 로그인 사용자와 회원 정보. */
+/** 요청당 한 번: 로그인 사용자와 회원 정보. 카카오·구글이 아닌 계정은 로그인 전으로 본다. */
 export const getMemberSession = cache(async () => {
   const supabase = await createServerSupabase();
   const { data: { user } } = await supabase.auth.getUser();
-  if (!user) return { supabase, user: null, member: null };
+  if (!user || !isMemberAccount(user)) return { supabase, user: null, member: null };
   const { data, error } = await supabase.from("members").select(MEMBER_COLUMNS).eq("id", user.id).maybeSingle();
   if (error) throw new Error("회원 정보를 불러오지 못했습니다.");
   return { supabase, user, member: data as Member | null };
