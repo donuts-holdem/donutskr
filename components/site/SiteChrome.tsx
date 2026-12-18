@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { connection } from "next/server";
-import { SiteNav } from "@/components/site/SiteNav";
+import { AccountNav, type AccountLink, SiteNav } from "@/components/site/SiteNav";
 import { aplEventActive } from "@/lib/applications/apl-event";
 import { getMemberSession } from "@/lib/members/server";
 import logo from "@/public/donuts-logo.png";
@@ -13,22 +13,28 @@ export async function SiteHeader() {
     { href: "/", label: "활동" },
     { href: "/programs", label: "프로그램" },
     ...(aplEventActive(new Date()) ? [{ href: "/apl", label: "APL 신청" }] : []),
-    ...(member
-      ? [{ href: "/my", label: "마이페이지" }]
-      : user
-        ? [{ href: "/join", label: "가입 마저 하기" }]
-        : [{ href: "/login", label: "로그인" }, { href: "/join", label: "가입하기" }]),
   ];
+  const account: AccountLink[] = member
+    ? [{ href: "/my", label: "마이페이지" }]
+    : user
+      ? [{ href: "/join", label: "가입 마저 하기", primary: true }]
+      : [{ href: "/login", label: "로그인" }, { href: "/join", label: "가입하기", primary: true }];
   return (
     <header className="border-b border-line">
-      <div className="mx-auto flex w-full max-w-page flex-wrap items-center justify-between gap-x-6 px-5 sm:px-9">
+      {/* 휴대폰: 로고·계정 한 줄, 주 메뉴는 아랫줄. sm부터: 로고 | 주 메뉴 | 계정. 코드 순서(탭 순서)는 큰 화면 순서를 따른다. */}
+      <div className="mx-auto flex w-full max-w-page flex-wrap items-center gap-x-6 px-5 sm:flex-nowrap sm:px-9">
         <Link
           href="/"
-          className="inline-block focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange"
+          className="order-1 inline-block focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange"
         >
           <Image src={logo} alt="DONUTS 홈" priority sizes="204px" className="block h-auto w-27 sm:w-40 lg:w-51" />
         </Link>
-        <SiteNav links={links} />
+        <div className="order-3 w-full sm:order-2 sm:ml-auto sm:w-auto">
+          <SiteNav links={links} />
+        </div>
+        <div className="order-2 ml-auto sm:order-3 sm:ml-0 sm:border-l sm:border-line sm:pl-4 lg:pl-6">
+          <AccountNav links={account} />
+        </div>
       </div>
     </header>
   );
