@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Card, Lead } from "@/components/apply/primitives";
+import { PageBand } from "@/components/site/PageBand";
 import { SocialLoginButtons } from "@/components/members/SocialLoginButtons";
 import { getMemberSession } from "@/lib/members/server";
 
@@ -16,11 +17,9 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
 
   return (
     <>
-      <div className="bg-orange-ink text-white">
-        <div className="mx-auto w-full max-w-page px-5 pt-10 pb-10 sm:px-9 sm:pt-14 sm:pb-14">
-          <h1 className="text-display leading-display font-bold tracking-display">로그인</h1>
-        </div>
-      </div>
+      <PageBand>
+        <h1 className="text-display leading-display font-bold tracking-display">로그인</h1>
+      </PageBand>
       <div className="mx-auto w-full max-w-page px-5 pt-8 pb-16 sm:px-9 sm:pt-12">
         <div className="max-w-md">
           <Lead className="text-base">가입할 때 쓴 카카오 또는 구글 계정으로 로그인합니다.</Lead>

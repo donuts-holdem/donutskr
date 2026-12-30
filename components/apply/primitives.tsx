@@ -1,4 +1,5 @@
 import type { ComponentProps, ReactNode } from "react";
+import { PageBand } from "@/components/site/PageBand";
 import { PokerChip } from "@/components/site/PokerChip";
 import { cn } from "@/lib/utils";
 
@@ -66,16 +67,10 @@ export function FlowLayout({ title, rail, label, children }: {
 }) {
   return (
     <>
-      <div className="relative isolate overflow-hidden bg-orange-ink text-white">
-        <PokerChip
-          className="absolute -right-10 -bottom-44 -z-10 hidden size-96 text-orange-deep motion-safe:animate-chip-in sm:inline-grid"
-          cutClassName="fill-orange-ink"
-        />
-        <div className="mx-auto w-full max-w-page px-5 pt-10 pb-10 sm:px-9 sm:pt-14 sm:pb-14">{title}</div>
-      </div>
+      <PageBand>{title}</PageBand>
       <div className="mx-auto w-full max-w-page px-5 pt-8 pb-10 sm:px-9 sm:pt-12 sm:pb-16">
         <div className="sm:flex sm:gap-8 lg:gap-12">
-          <div className="shrink-0 sm:sticky sm:top-8 sm:w-36 sm:self-start">{rail}</div>
+          <div className="shrink-0 sm:sticky sm:top-24 sm:w-36 sm:self-start">{rail}</div>
           <section className="min-w-0 flex-1" aria-label={label}>{children}</section>
         </div>
       </div>

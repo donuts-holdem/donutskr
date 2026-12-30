@@ -36,9 +36,9 @@
   --color-kakao: #ffe500;
   --color-kakao-ink: #2d343b;
 
-  --radius-card: 8px;
-  --radius-control: 3px;
-  --radius-feature: 16px;
+  --radius-card: 14px;
+  --radius-control: 10px;
+  --radius-feature: 22px;
   --radius-pill: 999px;
 
   --container-page: 75rem; /* 1200px */
@@ -62,13 +62,21 @@
   --leading-display: 0.94;
   --leading-copy: 1.9;
 
-  --spacing-chip: 40rem; /* 첫 화면 장식 칩 640px */
   --height-feed: 36.25rem; /* 580px */
   --height-feed-compact: 28.75rem; /* 460px */
   --height-lightbox: 80svh;
   --height-share: 33.75rem; /* 프로필 이미지 미리보기 */
 
   --shadow-feed: 0 8px 28px rgb(0 0 0 / 0.04);
+  --shadow-bar: 0 10px 30px -12px rgb(16 16 16 / 0.22);
+  --shadow-card: 0 14px 24px -10px rgb(70 22 0 / 0.55); /* 주황 테이블에 떨어지는 카드 그림자 */
+
+  /* 홈 첫 화면의 카드가 처음 한 번 오른쪽 위에서 테이블로 나뉜다. */
+  --animate-deal: deal 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+  @keyframes deal {
+    from { transform: translate(70%, -90%) rotate(28deg); opacity: 0; }
+    to { transform: none; opacity: 1; }
+  }
 
   /* 주황 머리 영역의 칩이 처음 한 번 굴러 들어온다. 움직임 줄이기 설정에서는 motion-safe로 끈다. */
   --animate-chip-in: chip-in 1s cubic-bezier(0.16, 1, 0.3, 1) both;
@@ -86,6 +94,7 @@
   }
   html {
     @apply font-sans;
+    scroll-padding-top: 6rem; /* 따라오는 머리 영역에 제목·입력칸이 가리지 않게 */
     -webkit-tap-highlight-color: transparent;
   }
   body {
@@ -93,6 +102,34 @@
   }
   button {
     cursor: pointer;
+  }
+}
+
+/*
+  공개 화면 머리 영역. 기본은 위에 붙어 있는 흰 띠이고, 스크롤 연동 애니메이션을 지원하면
+  내려가면서 떠 있는 알약 모양으로 줄어든다. 움직임 줄이기 설정에서는 흰 띠 그대로 둔다.
+*/
+@layer components {
+  .site-bar { @apply border-b border-line bg-bg; }
+  @supports (animation-timeline: scroll()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .site-bar { @apply border-transparent bg-transparent; }
+      .site-bar-inner {
+        animation: bar-float linear both;
+        animation-timeline: scroll(root);
+        animation-range: 0 8rem;
+      }
+    }
+  }
+  @keyframes bar-float {
+    to {
+      max-width: min(60rem, 100% - 1rem);
+      padding-inline: 1rem;
+      transform: translateY(0.5rem);
+      border-color: var(--color-line);
+      background-color: var(--color-bg);
+      box-shadow: var(--shadow-bar);
+    }
   }
 }
 
