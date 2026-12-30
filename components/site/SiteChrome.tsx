@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { connection } from "next/server";
 import { InstagramIcon } from "@/components/site/InstagramIcon";
+import { SiteBar } from "@/components/site/SiteBar";
 import { AccountNav, type AccountLink, SiteNav } from "@/components/site/SiteNav";
 import { aplEventActive } from "@/lib/applications/apl-event";
 import { getMemberSession } from "@/lib/members/server";
@@ -22,22 +23,20 @@ export async function SiteHeader() {
       ? [{ href: "/join", label: "가입 마저 하기", primary: true }]
       : [{ href: "/login", label: "로그인" }, { href: "/join", label: "가입하기", primary: true }];
   return (
-    <header className="site-bar sticky top-0 z-20">
-      <div className="site-bar-inner mx-auto flex h-16 w-full max-w-page items-center gap-1 rounded-pill border border-transparent px-5 sm:h-18 sm:gap-4 sm:px-9">
-        <Link
-          href="/"
-          className="shrink-0 rounded-control focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange"
-        >
-          <Image src={logo} alt="DONUTS 홈" priority sizes="128px" className="block h-auto w-20 sm:w-32" />
-        </Link>
-        <div className="ml-auto min-w-0">
-          <SiteNav links={links} />
-        </div>
-        <div className="shrink-0 sm:border-l sm:border-line sm:pl-4">
-          <AccountNav links={account} />
-        </div>
+    <SiteBar>
+      <Link
+        href="/"
+        className="shrink-0 rounded-control focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange"
+      >
+        <Image src={logo} alt="DONUTS 홈" priority sizes="128px" className="block h-auto w-20 sm:w-32" />
+      </Link>
+      <div className="ml-auto min-w-0">
+        <SiteNav links={links} />
       </div>
-    </header>
+      <div className="shrink-0 sm:border-l sm:border-line sm:pl-4">
+        <AccountNav links={account} />
+      </div>
+    </SiteBar>
   );
 }
 

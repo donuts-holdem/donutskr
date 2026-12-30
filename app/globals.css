@@ -44,6 +44,7 @@
   --container-page: 75rem; /* 1200px */
   --container-feed: 33.75rem; /* 540px */
   --container-tabs: 70.5rem; /* 1128px */
+  --container-bar: 60rem; /* 떠 있는 머리 영역 960px */
   --container-header: 90rem; /* 1440px */
 
   --text-micro: 0.75rem; /* 12px */
@@ -70,6 +71,8 @@
   --shadow-feed: 0 8px 28px rgb(0 0 0 / 0.04);
   --shadow-bar: 0 10px 30px -12px rgb(16 16 16 / 0.22);
   --shadow-card: 0 14px 24px -10px rgb(70 22 0 / 0.55); /* 주황 테이블에 떨어지는 카드 그림자 */
+
+  --ease-morph: cubic-bezier(0.32, 0.72, 0, 1); /* 모양이 바뀌는 움직임: 바로 반응하고 부드럽게 멈춘다 */
 
   /* 홈 첫 화면의 카드가 처음 한 번 오른쪽 위에서 테이블로 나뉜다. */
   --animate-deal: deal 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
@@ -106,31 +109,33 @@
 }
 
 /*
-  공개 화면 머리 영역. 기본은 위에 붙어 있는 흰 띠이고, 스크롤 연동 애니메이션을 지원하면
-  내려가면서 떠 있는 알약 모양으로 줄어든다. 움직임 줄이기 설정에서는 흰 띠 그대로 둔다.
+  공개 화면 머리 영역(components/site/SiteBar.tsx). 흰 띠로 붙어 있다가 data-floating이 붙으면 떠 있는 알약으로 바뀐다.
+  배경(surface)과 메뉴(inner)가 같은 시간과 곡선으로 함께 움직인다. 머리 영역의 높이는 그대로라 본문이 밀리지 않는다.
 */
 @layer components {
-  .site-bar { @apply border-b border-line bg-bg; }
-  @supports (animation-timeline: scroll()) {
-    @media (prefers-reduced-motion: no-preference) {
-      .site-bar { @apply border-transparent bg-transparent; }
-      .site-bar-inner {
-        animation: bar-float linear both;
-        animation-timeline: scroll(root);
-        animation-range: 0 8rem;
-      }
-    }
+  .site-bar { @apply sticky top-0 z-20 h-16 sm:h-18; }
+  .site-bar-surface,
+  .site-bar-inner {
+    transition: all 0.55s var(--ease-morph);
   }
-  @keyframes bar-float {
-    to {
-      max-width: min(60rem, 100% - 1rem);
-      padding-inline: 1rem;
-      transform: translateY(0.5rem);
-      border-color: var(--color-line);
-      background-color: var(--color-bg);
-      box-shadow: var(--shadow-bar);
-    }
+  .site-bar-surface {
+    @apply absolute inset-0 mx-auto border border-transparent border-b-line bg-bg;
+    max-width: 100%;
   }
+  .site-bar-inner {
+    @apply relative mx-auto flex h-full items-center gap-1 px-5 sm:gap-4 sm:px-9;
+    max-width: min(var(--container-page), 100%);
+  }
+  .site-bar[data-floating] .site-bar-surface,
+  .site-bar[data-floating] .site-bar-inner {
+    max-width: min(var(--container-bar), 100% - 1rem);
+    transform: translateY(0.5rem);
+  }
+  .site-bar[data-floating] .site-bar-surface {
+    @apply border-line shadow-bar;
+    border-radius: 2.25rem; /* 높이의 절반. 999px로 두면 전환 첫 순간에 다 둥글어진다 */
+  }
+  .site-bar[data-floating] .site-bar-inner { @apply pr-2.5 pl-5 sm:pr-3.5 sm:pl-7; }
 }
 
 /* 위지윅 본문(활동 소개). 저장 시 허용 태그만 남긴다(lib/activities/sanitize.ts). */

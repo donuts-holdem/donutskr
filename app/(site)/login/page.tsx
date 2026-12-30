@@ -18,10 +18,10 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
   return (
     <>
       <PageBand>
-        <h1 className="text-display leading-display font-bold tracking-display">로그인</h1>
+        <h1 className="text-center text-display leading-display font-bold tracking-display">로그인</h1>
       </PageBand>
       <div className="mx-auto w-full max-w-page px-5 pt-8 pb-16 sm:px-9 sm:pt-12">
-        <div className="max-w-md">
+        <div className="mx-auto max-w-md text-center text-balance">
           <Lead className="text-base">가입할 때 쓴 카카오 또는 구글 계정으로 로그인합니다.</Lead>
           <Card className="mt-0">
             <SocialLoginButtons next="/my" />
