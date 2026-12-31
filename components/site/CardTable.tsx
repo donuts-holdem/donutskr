@@ -1,4 +1,5 @@
 import Image, { type StaticImageData } from "next/image";
+import { Suspense } from "react";
 import { PokerChip, SPADE } from "@/components/site/PokerChip";
 import { cn } from "@/lib/utils";
 import tables from "@/public/apl-event-cartoon-01-v2.png";
@@ -24,15 +25,15 @@ export const PICTURE_SLOTS = EVENT_ART.length;
 /** 왼쪽 위부터 나누는 순서. 숫자는 그림 자리, 글자는 카드 끗수, back은 뒷면. */
 const LAYOUT = ["back", 0, "K", 1, 2, "A", 3, "back", "10", 4, "J", "Q"] as const;
 
-export function CardTable({ photos, className }: { photos: readonly string[]; className?: string }) {
-  const pictures = EVENT_ART.map((art, index) => (photos[index] ? { src: photos[index] } : art));
+/** 사진 주소는 promise로 받는다. 주소를 기다리는 동안에도 카드는 먼저 깔린다. */
+export function CardTable({ photos, className }: { photos: Promise<readonly string[]>; className?: string }) {
   return (
     <div aria-hidden="true" className={cn("pointer-events-none perspective-distant", className)}>
       <ul className="grid w-max origin-center rotate-x-38 -rotate-z-18 grid-cols-4 gap-4 transform-3d sm:gap-5">
         {LAYOUT.map((slot, index) => (
           <li key={index} className={cn(index % 2 === 1 && "translate-y-10 sm:translate-y-14")}>
             <div className="motion-safe:animate-deal" style={{ animationDelay: `${index * 40}ms` }}>
-              {slot === "back" ? <CardBack /> : typeof slot === "number" ? <PictureCard {...pictures[slot]} /> : <SpadeCard rank={slot} />}
+              {slot === "back" ? <CardBack /> : typeof slot === "number" ? <PictureCard photos={photos} slot={slot} /> : <SpadeCard rank={slot} />}
             </div>
           </li>
         ))}
@@ -43,14 +44,22 @@ export function CardTable({ photos, className }: { photos: readonly string[]; cl
 
 const cardClass = "relative aspect-5/7 w-32 overflow-hidden rounded-card bg-bg shadow-card sm:w-48";
 
-function PictureCard({ src, className }: Picture) {
+function PictureCard(props: { photos: Promise<readonly string[]>; slot: number }) {
   return (
     <div className={cn(cardClass, "p-1.5 sm:p-2")}>
       <div className="relative size-full overflow-hidden rounded-control">
-        <Image src={src} alt="" fill sizes="(min-width: 640px) 360px, 240px" className={cn("object-cover", className)} />
+        <Suspense fallback={null}>
+          <CardPicture {...props} />
+        </Suspense>
       </div>
     </div>
   );
+}
+
+async function CardPicture({ photos, slot }: { photos: Promise<readonly string[]>; slot: number }) {
+  const photo = (await photos)[slot];
+  const { src, className }: Picture = photo ? { src: photo } : EVENT_ART[slot];
+  return <Image src={src} alt="" fill sizes="(min-width: 640px) 360px, 240px" className={cn("object-cover", className)} />;
 }
 
 function SpadeCard({ rank }: { rank: string }) {
