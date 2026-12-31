@@ -7,12 +7,11 @@ const WEEKDAYS = ["일", "월", "화", "수", "목", "금", "토"];
 
 export type CalendarItem = { id: string; title: string; starts_at: string; ends_at: string | null; href: string };
 
-/** 그 달 활동. 데스크톱은 월간 격자, 휴대폰은 날짜순 목록. 활동이 없으면 empty만. */
-export function MonthCalendar({ month, items, today, empty }: {
+/** 그 달 활동. 데스크톱은 월간 격자, 휴대폰은 날짜순 목록. 활동이 없는 달에는 빈 격자만 그리고, 안내는 부르는 쪽이 아래에 둔다. */
+export function MonthCalendar({ month, items, today }: {
   month: MonthKey;
   items: readonly CalendarItem[];
   today: string;
-  empty: React.ReactNode;
 }) {
   const monthPrefix = monthKey(month);
   const byDay = new Map<string, CalendarItem[]>();
@@ -40,78 +39,78 @@ export function MonthCalendar({ month, items, today, empty }: {
         </nav>
       </div>
 
-      {inMonth.length === 0 ? empty : (
-        <>
-          <ol className="divide-y divide-line border-y border-line sm:hidden">
-            {inMonth.map(item => (
-              <li key={item.id}>
-                <Link href={item.href} className="flex items-baseline gap-4 py-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange">
-                  <span className="w-10 shrink-0 text-xl font-bold tabular-nums tracking-title text-orange-ink">{Number(kstDay(item.starts_at).slice(8))}</span>
-                  <span className="min-w-0">
-                    <span className="block font-bold text-ink break-keep">{item.title}</span>
-                    <span className="mt-0.5 block text-small text-ink-mute">{formatPeriod(item.starts_at, item.ends_at)}</span>
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ol>
-
-          <div className="hidden overflow-hidden rounded-card border border-line sm:block">
-            <table className="w-full table-fixed border-collapse text-left">
-              <caption className="sr-only">{month.year}년 {month.month}월 활동 캘린더</caption>
-              <thead>
-                <tr>
-                  {WEEKDAYS.map((day, index) => (
-                    <th key={day} scope="col" className={cn("bg-panel py-3 text-center text-micro font-bold text-ink-mute", index === 0 && "text-orange-deep")}>{day}</th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {monthGrid(month).map((week, weekIndex) => (
-                  <tr key={weekIndex}>
-                    {week.map((day, dayIndex) => {
-                      const dayItems = day ? byDay.get(day) ?? [] : [];
-                      return (
-                        <td key={dayIndex} className="h-28 border-t border-line-soft p-2 align-top not-first:border-l">
-                          {day && (
-                            <>
-                              <span
-                                className={cn(
-                                  "grid size-6 place-items-center rounded-full text-micro tabular-nums",
-                                  day === today ? "bg-orange-ink font-bold text-white" : "text-ink-soft",
-                                )}
-                              >
-                                {Number(day.slice(8))}
-                              </span>
-                              <ul className="mt-1 space-y-0.5">
-                                {dayItems.slice(0, 3).map(item => (
-                                  <li key={item.id}>
-                                    <Link
-                                      href={item.href}
-                                      title={item.title}
-                                      className={cn(
-                                        "block truncate rounded-md px-2 py-1 text-micro leading-tight font-bold focus-visible:outline-2 focus-visible:outline-orange",
-                                        kstDay(item.starts_at) === day ? "bg-orange-ink text-white" : "bg-orange-wash text-orange-deep",
-                                      )}
-                                    >
-                                      {item.title}
-                                    </Link>
-                                  </li>
-                                ))}
-                                {dayItems.length > 3 && <li className="px-1 text-micro text-ink-mute">+{dayItems.length - 3}</li>}
-                              </ul>
-                            </>
-                          )}
-                        </td>
-                      );
-                    })}
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </>
+      {inMonth.length > 0 && (
+        <ol className="divide-y divide-line border-y border-line sm:hidden">
+          {inMonth.map(item => (
+            <li key={item.id}>
+              <Link href={item.href} className="flex items-baseline gap-4 py-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange">
+                <span className="w-10 shrink-0 text-xl font-bold tabular-nums tracking-title text-orange-ink">{Number(kstDay(item.starts_at).slice(8))}</span>
+                <span className="min-w-0">
+                  <span className="block font-bold text-ink break-keep">{item.title}</span>
+                  <span className="mt-0.5 block text-small text-ink-mute">{formatPeriod(item.starts_at, item.ends_at)}</span>
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ol>
       )}
+
+      <div className="hidden overflow-hidden rounded-card border border-line sm:block">
+        <table className="w-full table-fixed border-collapse text-left">
+          <caption className="sr-only">{month.year}년 {month.month}월 활동 캘린더</caption>
+          <thead>
+            <tr>
+              {WEEKDAYS.map((day, index) => (
+                <th key={day} scope="col" className={cn("bg-panel py-3 text-center text-micro font-bold text-ink-mute", index === 0 && "text-orange-deep")}>{day}</th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {monthGrid(month).map((week, weekIndex) => (
+              <tr key={weekIndex}>
+                {week.map((day, dayIndex) => {
+                  const dayItems = day ? byDay.get(day) ?? [] : [];
+                  return (
+                    <td key={dayIndex} className="h-28 border-t border-line-soft p-2 align-top not-first:border-l">
+                      {day && (
+                        <>
+                          <span
+                            className={cn(
+                              "grid size-6 place-items-center rounded-full text-micro tabular-nums",
+                              day === today ? "bg-orange-ink font-bold text-white" : "text-ink-soft",
+                            )}
+                          >
+                            {Number(day.slice(8))}
+                          </span>
+                          {dayItems.length > 0 && (
+                            <ul className="mt-1 space-y-0.5">
+                              {dayItems.slice(0, 3).map(item => (
+                                <li key={item.id}>
+                                  <Link
+                                    href={item.href}
+                                    title={item.title}
+                                    className={cn(
+                                      "block truncate rounded-md px-2 py-1 text-micro leading-tight font-bold focus-visible:outline-2 focus-visible:outline-orange",
+                                      kstDay(item.starts_at) === day ? "bg-orange-ink text-white" : "bg-orange-wash text-orange-deep",
+                                    )}
+                                  >
+                                    {item.title}
+                                  </Link>
+                                </li>
+                              ))}
+                              {dayItems.length > 3 && <li className="px-1 text-micro text-ink-mute">+{dayItems.length - 3}</li>}
+                            </ul>
+                          )}
+                        </>
+                      )}
+                    </td>
+                  );
+                })}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </section>
   );
 }

@@ -17,6 +17,7 @@ import { CardTable, PICTURE_SLOTS } from "@/components/site/CardTable";
 import { RecoveryRedirect } from "@/components/site/RecoveryRedirect";
 import { pageMetadata } from "@/lib/site/seo";
 import { publicStorageUrl } from "@/lib/storage";
+import { cn } from "@/lib/utils";
 import eventScene from "@/public/apl-event-cartoon-02-v2.png";
 import aplPoster from "@/public/apl-intercollegiate-poster.png";
 
@@ -42,7 +43,6 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
     ? latestMonthBefore(month, [APL_ACTIVITY.starts_at, await lastStartBefore(month)].filter(startsAt => startsAt !== null))
     : null;
   const lastMonthLink = lastMonth && { href: `/?month=${monthKey(lastMonth)}#calendar`, label: `${lastMonth.month}월 활동 보기` };
-  const nothingOpen = "지금 모집 중인 활동이 없습니다. 새 활동은 가입 후 공지톡방에서 가장 먼저 알려 드립니다.";
 
   return (
     <>
@@ -102,20 +102,18 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
       )}
 
       <div id="calendar" className="mt-20 sm:mt-28">
-        <MonthCalendar
-          month={month}
-          items={calendarItems}
-          today={kstDay(now.toISOString())}
-          empty={hasOpen ? (
-            <p className="border-t border-line py-8 text-base text-ink-soft">
+        <MonthCalendar month={month} items={calendarItems} today={kstDay(now.toISOString())} />
+        {/* 휴대폰의 빈 달에는 달력이 없어 안내가 달 제목 바로 아래로 온다. */}
+        <div className={cn("sm:mt-8", !emptyMonth && "mt-8")}>
+          {!hasOpen ? (
+            <EmptyHand more={lastMonthLink}>지금 모집 중인 활동이 없습니다. 새 활동은 가입 후 공지톡방에서 가장 먼저 알려 드립니다.</EmptyHand>
+          ) : emptyMonth && (
+            <p className="text-base text-ink-soft">
               {month.month}월에 등록된 활동이 없습니다.{" "}
               {lastMonthLink && <Link href={lastMonthLink.href} scroll={false} className="font-bold text-orange-ink underline-offset-2 hover:underline">{lastMonthLink.label}</Link>}
             </p>
-          ) : (
-            <EmptyHand more={lastMonthLink}>{nothingOpen}</EmptyHand>
           )}
-        />
-        {!hasOpen && !emptyMonth && <div className="mt-8"><EmptyHand>{nothingOpen}</EmptyHand></div>}
+        </div>
       </div>
 
       {withPhotos.length > 0 && (
