@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { activityDays, formatPeriod, kstDay, monthGrid, monthRange, parseMonth, shiftMonth } from "@/lib/activities/calendar";
+import { activityDays, formatPeriod, kstDay, latestMonthBefore, monthGrid, monthRange, parseMonth, shiftMonth } from "@/lib/activities/calendar";
 import { sanitizeActivityHtml } from "@/lib/activities/sanitize";
 import { isCurrent } from "@/lib/activities/types";
 import { isoToKstLocal, kstLocalToIso, parseActivityForm } from "@/lib/activities/validation";
@@ -39,6 +39,13 @@ describe("캘린더 계산", () => {
 
   it("기간을 한국어로 표시한다", () => {
     expect(formatPeriod("2026-12-23T10:30:00Z", "2026-12-23T13:00:00Z")).toMatch(/12월 23일.*19:30 – 22:00/);
+  });
+
+  it("그 달보다 앞선 가장 최근 활동의 달을 한국 시간으로 찾는다", () => {
+    const starts = ["2026-11-02T10:00:00Z", "2026-12-31T15:00:00Z", "2027-02-01T00:00:00Z"];
+    expect(latestMonthBefore({ year: 2027, month: 2 }, starts)).toEqual({ year: 2027, month: 1 });
+    expect(latestMonthBefore({ year: 2027, month: 1 }, starts)).toEqual({ year: 2026, month: 11 });
+    expect(latestMonthBefore({ year: 2026, month: 11 }, starts)).toBeNull();
   });
 });
 

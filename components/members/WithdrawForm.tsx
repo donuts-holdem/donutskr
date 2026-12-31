@@ -2,7 +2,8 @@
 
 import { useActionState } from "react";
 import { withdraw, type ActionState } from "@/app/members/actions";
-import { FieldError, FieldLabel, TextInput } from "@/components/apply/primitives";
+import { cn } from "@/lib/utils";
+import { FieldError, FieldLabel, TextInput, primaryButton } from "@/components/apply/primitives";
 
 export function WithdrawForm() {
   const [state, action, pending] = useActionState<ActionState, FormData>(withdraw, {});
@@ -13,7 +14,7 @@ export function WithdrawForm() {
       <button
         type="submit"
         disabled={pending}
-        className="mt-6 rounded-control bg-error px-6 py-4 text-small font-bold text-white hover:bg-orange-deep focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange disabled:cursor-wait"
+        className={cn(primaryButton, "mt-6 bg-error disabled:cursor-wait")}
       >
         {pending ? "탈퇴 처리 중…" : "탈퇴하고 모든 정보 삭제"}
       </button>

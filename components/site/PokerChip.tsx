@@ -10,7 +10,7 @@ const NOTCHES = Array.from({ length: 10 }, (_, index) => {
   return [point(36, center - half), point(48, center - half * 0.9), point(48, center + half * 0.9), point(36, center + half)].join(" ");
 });
 
-const SPADE =
+export const SPADE =
   "M0,-15 C3.5,-9 13,-4.5 13,3 C13,9 6.5,11 2,7.5 C2.5,10.5 4,13 6,15 L-6,15 C-4,13 -2.5,10.5 -2,7.5 C-6.5,11 -13,9 -13,3 C-13,-4.5 -3.5,-9 0,-15 Z";
 
 export function PokerChip({ className, cutClassName = "fill-bg", children }: {

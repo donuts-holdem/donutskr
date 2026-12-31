@@ -68,7 +68,7 @@ export function MemberInfoFields({ defaults = {} }: { defaults?: MemberDefaults 
           {ENROLLMENT_STATUSES.map(status => (
             <label key={status} className="relative block cursor-pointer">
               <input type="radio" name="enrollmentStatus" value={status} required defaultChecked={defaults.enrollment_status === status} className="peer sr-only" />
-              <span className="block rounded-md border border-line px-2 py-3 text-center text-sm transition-colors peer-checked:border-orange peer-checked:bg-orange-ink peer-checked:font-bold peer-checked:text-white peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-orange hover:border-orange">
+              <span className="block rounded-control border border-line px-2 py-3 text-center text-sm transition-colors peer-checked:border-orange peer-checked:bg-orange-ink peer-checked:font-bold peer-checked:text-white peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-orange hover:border-orange">
                 {status}
               </span>
             </label>

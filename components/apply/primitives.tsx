@@ -1,10 +1,17 @@
+import { Check } from "lucide-react";
 import type { ComponentProps, ReactNode } from "react";
+import { PageBand } from "@/components/site/PageBand";
 import { PokerChip } from "@/components/site/PokerChip";
 import { cn } from "@/lib/utils";
 
 /* do-nuts.kr 신청 흐름이 공유하는 표현 컴포넌트. 상태가 없어 서버·클라이언트 어디서나 쓴다. */
 
 const focusRing = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange";
+
+/* 공개 화면의 버튼과 버튼 모양 링크는 모두 알약이다. */
+const buttonShape = cn("inline-flex min-h-12 items-center justify-center rounded-pill px-7 text-sm font-bold transition-colors", focusRing);
+export const primaryButton = cn(buttonShape, "bg-orange-ink text-white hover:bg-orange-deep active:bg-orange-deep");
+export const quietButton = cn(buttonShape, "bg-quiet text-ink-soft hover:bg-line active:bg-line");
 
 /* 카드와 읽을거리가 함께 쓰는 글 규칙. 설명 문단은 한 줄이 너무 길어지지 않게 폭을 제한한다. */
 const copyRules = cn(
@@ -66,16 +73,10 @@ export function FlowLayout({ title, rail, label, children }: {
 }) {
   return (
     <>
-      <div className="relative isolate overflow-hidden bg-orange-ink text-white">
-        <PokerChip
-          className="absolute -right-10 -bottom-44 -z-10 hidden size-96 text-orange-deep motion-safe:animate-chip-in sm:inline-grid"
-          cutClassName="fill-orange-ink"
-        />
-        <div className="mx-auto w-full max-w-page px-5 pt-10 pb-10 sm:px-9 sm:pt-14 sm:pb-14">{title}</div>
-      </div>
+      <PageBand>{title}</PageBand>
       <div className="mx-auto w-full max-w-page px-5 pt-8 pb-10 sm:px-9 sm:pt-12 sm:pb-16">
         <div className="sm:flex sm:gap-8 lg:gap-12">
-          <div className="shrink-0 sm:sticky sm:top-8 sm:w-36 sm:self-start">{rail}</div>
+          <div className="shrink-0 sm:sticky sm:top-24 sm:w-36 sm:self-start">{rail}</div>
           <section className="min-w-0 flex-1" aria-label={label}>{children}</section>
         </div>
       </div>
@@ -127,7 +128,7 @@ export function StepRail({ labels, current, mobile = "labels", onSelect, canSele
                   onClick={() => { if (!active) onSelect(index); }}
                   className={cn(
                     itemClass,
-                    "w-full rounded-control text-left transition-colors sm:px-2",
+                    "w-full rounded-control text-left transition-colors sm:-ml-2 sm:px-2",
                     "enabled:hover:bg-quiet enabled:hover:text-ink disabled:cursor-not-allowed disabled:opacity-60",
                     focusRing,
                   )}
@@ -175,9 +176,8 @@ export function NextButton({ className, ...props }: ComponentProps<"button">) {
   return (
     <button
       className={cn(
-        "min-w-40 rounded-control bg-orange-ink px-6 py-4 text-small font-bold text-white transition-colors",
-        "hover:bg-orange-deep active:bg-orange-deep disabled:cursor-default disabled:bg-line disabled:text-ink-soft",
-        focusRing,
+        primaryButton,
+        "min-w-40 disabled:cursor-default disabled:bg-line disabled:text-ink-soft",
         className,
       )}
       {...props}
@@ -189,11 +189,7 @@ export function BackButton({ className, ...props }: ComponentProps<"button">) {
   return (
     <button
       type="button"
-      className={cn(
-        "rounded-control bg-quiet px-6 py-4 text-small font-bold text-ink-soft transition-colors hover:bg-line active:bg-line",
-        focusRing,
-        className,
-      )}
+      className={cn(quietButton, className)}
       {...props}
     />
   );
@@ -255,16 +251,17 @@ function KakaoMark() {
   );
 }
 
-export function KakaoLink({ href, children }: { href: string; children: ReactNode }) {
+export function KakaoLink({ href, children, className }: { href: string; children: ReactNode; className?: string }) {
   return (
     <a
       href={href}
       target="_blank"
       rel="noopener noreferrer"
       className={cn(
-        "inline-flex items-center justify-center gap-2 rounded-xl bg-kakao px-4.5 py-3 text-lead font-bold text-kakao-ink",
+        "inline-flex items-center justify-center gap-2 rounded-pill bg-kakao px-4 py-3 text-lead font-bold whitespace-nowrap text-kakao-ink sm:px-6",
         "transition-transform hover:-translate-y-0.5 active:translate-y-0",
         focusRing,
+        className,
       )}
     >
       <KakaoMark />
@@ -277,8 +274,8 @@ export function KakaoLink({ href, children }: { href: string; children: ReactNod
 
 export function Checkmark() {
   return (
-    <div aria-hidden="true" className="mt-2 mb-7 grid size-16 place-items-center rounded-full bg-orange-ink text-3xl">
-      ✓
+    <div aria-hidden="true" className="mt-2 mb-7 grid size-16 place-items-center rounded-full bg-orange-ink text-white">
+      <Check className="size-8" strokeWidth={3} />
     </div>
   );
 }

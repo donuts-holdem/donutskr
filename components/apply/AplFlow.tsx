@@ -7,6 +7,7 @@ import { useDigitGroups } from "@/hooks/use-digit-groups";
 import { useStepFocus } from "@/hooks/use-step-focus";
 import { useStoredFlag } from "@/hooks/use-stored-flag";
 import { cn } from "@/lib/utils";
+import { AplTitle } from "@/components/apply/AplTitle";
 import {
   Actions, BackButton, Card, Checkmark, Choice, FieldError, FieldLabel, FlowLayout, FlowProgress,
   Hint, KakaoLink, Lead, NextButton, StepRail, StepTitle, TextButton, TextInput, inputClass,
@@ -126,11 +127,7 @@ export function AplFlow({ overview, story, details, qualified, schedule }: {
   return (
     <FlowLayout
       label="DO:NUTS × APL INTERCOLLEGIATE 참가신청"
-      title={
-        <h1 className="text-step leading-tight font-bold tracking-title break-words sm:text-display sm:leading-display sm:tracking-display">
-          DO:NUTS <span className="text-ink">× APL</span><br />INTERCOLLEGIATE
-        </h1>
-      }
+      title={<AplTitle />}
       rail={
         <StepRail
           labels={STEPS}
@@ -211,7 +208,7 @@ export function AplFlow({ overview, story, details, qualified, schedule }: {
                   id="apl-size"
                   value={matchingSize}
                   onChange={event => setMatchingSize(Number(event.target.value))}
-                  className={cn(inputClass, "rounded-md")}
+                  className={cn(inputClass, "h-12.5")}
                 >
                   {[1, 2, 3].map(size => <option key={size} value={size}>{size}명</option>)}
                 </select>
@@ -275,13 +272,10 @@ export function AplFlow({ overview, story, details, qualified, schedule }: {
               <p aria-live="polite" className="mt-5">{slots.size}개 시간대 선택</p>
             </fieldset>
           </Card>
-          {!schedule.applicationOpen && (
-            <p className="text-small text-error">참가 신청 기간(2026년 11월 15일~12월 17일)이 끝났습니다.</p>
-          )}
           <Actions>
             <BackButton onClick={() => go(3)}>← 이전</BackButton>
-            <NextButton type="submit" disabled={submitting || !schedule.applicationOpen} aria-busy={submitting}>
-              {submitting ? "제출 중…" : schedule.applicationOpen ? "신청서 제출하기" : "신청 마감"}
+            <NextButton type="submit" disabled={submitting} aria-busy={submitting}>
+              {submitting ? "제출 중…" : "신청서 제출하기"}
             </NextButton>
           </Actions>
           <FieldError id="apl-submit-error">{submitError}</FieldError>
@@ -323,7 +317,7 @@ function SlotRow({ dateLabel, time, closedLabel, checked, onChange }: {
         />
         <span
           className={cn(
-            "flex flex-wrap items-center justify-center gap-3 rounded-md border border-line px-1 py-3 text-sm transition-colors",
+            "flex flex-wrap items-center justify-center gap-3 rounded-control border border-line px-1 py-3 text-sm transition-colors",
             "peer-checked:border-orange peer-checked:bg-orange-ink peer-checked:text-white",
             "peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-orange",
             !closed && "hover:border-orange",

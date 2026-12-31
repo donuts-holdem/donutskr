@@ -25,27 +25,29 @@ export default async function JoinPage({ searchParams }: { searchParams: Promise
     <FlowLayout
       title={
         <h1 className="text-display leading-display font-bold tracking-display">
-          DO:NUTS <span className="text-ink">가입</span>
+          DO:NUTS 가입
         </h1>
       }
       rail={<StepRail labels={STEPS} current={step} />}
     >
       {step === 0 && (
-        <>
-          <Lead className="text-base">
-            카카오 또는 구글 계정으로 가입합니다. 다음 단계에서 가입정보를 입력합니다.{" "}
-            이미 회원이라면 <Link href="/login" className="font-bold text-orange-ink underline-offset-4 hover:underline">로그인</Link>하세요.
-          </Lead>
-          <Card className="mt-0">
-            <SocialLoginButtons />
-            {error === "login" && <p role="alert" className="text-small text-error">로그인을 마치지 못했습니다. 다시 시도해 주세요.</p>}
-            <p className="text-micro! text-ink-mute!">
-              계속하면 <Link href="/terms" className="underline">이용약관</Link>과 <Link href="/privacy" className="underline">개인정보처리방침</Link>에 동의하게 됩니다.
-              카카오와 구글 계정은 서로 연결되지 않습니다. 나중에도 처음 가입한 방법으로 로그인해 주세요.
-            </p>
-          </Card>
+        <div className="grid gap-12 lg:grid-cols-2">
+          <div>
+            <Lead className="text-base">
+              카카오 또는 구글 계정으로 가입합니다. 다음 단계에서 가입정보를 입력합니다.{" "}
+              이미 회원이라면 <Link href="/login" className="font-bold text-orange-ink underline-offset-4 hover:underline">로그인</Link>하세요.
+            </Lead>
+            <Card className="mt-0">
+              <SocialLoginButtons />
+              {error === "login" && <p role="alert" className="text-small text-error">로그인을 마치지 못했습니다. 다시 시도해 주세요.</p>}
+              <p className="text-micro! text-ink-mute!">
+                계속하면 <Link href="/terms" className="underline">이용약관</Link>과 <Link href="/privacy" className="underline">개인정보처리방침</Link>에 동의하게 됩니다.
+                카카오와 구글 계정은 서로 연결되지 않습니다. 나중에도 처음 가입한 방법으로 로그인해 주세요.
+              </p>
+            </Card>
+          </div>
           <MembershipIntro />
-        </>
+        </div>
       )}
 
       {step === 1 && (

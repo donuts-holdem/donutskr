@@ -74,7 +74,7 @@ export function ResultForm({ memberId, result }: { memberId: string; result?: To
             type="button"
             onClick={() => fileInput.current?.click()}
             disabled={uploading}
-            className="rounded-md border border-line px-4 py-2.5 text-small font-bold hover:border-orange hover:text-orange-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange disabled:cursor-wait"
+            className="min-h-11 rounded-pill border border-line px-5 text-small font-bold hover:border-orange hover:text-orange-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange disabled:cursor-wait"
           >
             {uploading ? "올리는 중…" : evidencePath ? "바우처 사진 바꾸기" : "바우처 사진 올리기"}
           </button>
@@ -108,7 +108,7 @@ export function ResultForm({ memberId, result }: { memberId: string; result?: To
           </div>
           <div>
             <FieldLabel htmlFor="result-online">진행 방식</FieldLabel>
-            <select id="result-online" name="isOnline" defaultValue={result?.is_online === true ? "online" : result?.is_online === false ? "offline" : ""} className={cn(inputClass, "rounded-md")}>
+            <select id="result-online" name="isOnline" defaultValue={result?.is_online === true ? "online" : result?.is_online === false ? "offline" : ""} className={cn(inputClass, "h-12.5")}>
               <option value="">선택 안 함</option>
               <option value="offline">오프라인</option>
               <option value="online">온라인</option>
