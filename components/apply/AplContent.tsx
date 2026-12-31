@@ -17,36 +17,38 @@ const OVERVIEW_FACTS = [
   { term: "신청", detail: "2026년 11월 15일~12월 17일" },
 ] as const;
 
-/** 1단계 첫 화면: 포스터와 핵심 정보. 신청 시작 버튼은 AplFlow가 바로 아래에 붙인다. */
+/**
+ * 1단계 첫 화면: 포스터와 핵심 정보. 신청 시작 버튼은 AplFlow가 바로 아래에 붙인다.
+ * 휴대폰은 포스터 옆에 제목을, 그 아래 전체 폭으로 핵심 정보를 둔다. 더 넓으면 정보의 마지막 줄을 포스터 아래 끝에 맞춘다.
+ */
 export function AplOverview({ closed = false }: { closed?: boolean }) {
   return (
-    <section aria-labelledby="apl-overview-title" className="sm:flex sm:items-start sm:gap-8 lg:gap-12">
+    <section aria-labelledby="apl-overview-title" className="grid grid-cols-3 gap-x-5 gap-y-6 sm:grid-cols-12 sm:gap-x-8 lg:gap-x-12">
       <Image
         src={poster}
         alt="APL Intercollegiate Team Event. 12월 23일 수요일 19시 30분 시작. 세종대학교 광개토홀. 대학 장학금 총 6,000,000원."
-        sizes="(min-width: 1024px) 256px, (min-width: 640px) 224px, 112px"
+        sizes="(min-width: 640px) 256px, 33vw"
         priority
-        className="float-left mr-4 mb-3 block h-auto w-28 shrink-0 rounded-control sm:float-none sm:m-0 sm:w-56 sm:rounded-card lg:w-64"
+        className="block h-auto w-full rounded-control sm:col-span-4 sm:row-span-2 sm:rounded-card lg:col-span-3"
       />
-      {/* 휴대폰에서는 포스터를 작게 띄워 제목·설명이 옆을 감싸고, 핵심 정보는 그 아래 전체 폭으로 내려간다. */}
-      <div className="min-w-0 sm:flex-1">
+      <div className="col-span-2 self-center sm:col-span-8 sm:self-start lg:col-span-9">
         <h2 id="apl-overview-title" className="text-xl font-bold tracking-title break-keep sm:text-step">
-          학교의 이름을 걸고, 하나의 팀으로.
+          학교의 이름을 걸고, <br className="sm:hidden" />하나의 팀으로.
         </h2>
         {!closed && (
           <p className="mt-2 max-w-2xl text-small leading-copy text-ink-soft break-keep sm:mt-3 sm:text-base">
             각 학교를 대표하는 4인 1팀, 총 10개 학교의 10개 팀이 출전하여 총 600만 원의 장학금을 두고 경쟁합니다.
           </p>
         )}
-        <dl className="clear-left mt-5 max-w-2xl divide-y divide-line-soft border-y border-line-soft">
-          {OVERVIEW_FACTS.map(fact => (
-            <div key={fact.term} className="flex gap-5 py-3">
-              <dt className="w-14 shrink-0 text-small font-bold text-ink">{fact.term}</dt>
-              <dd className="text-small leading-copy text-ink-soft break-keep">{fact.detail}</dd>
-            </div>
-          ))}
-        </dl>
       </div>
+      <dl className="col-span-3 divide-y divide-line-soft border-y border-line-soft sm:col-span-8 sm:self-end lg:col-span-9">
+        {OVERVIEW_FACTS.map(fact => (
+          <div key={fact.term} className="flex items-baseline gap-5 py-3 sm:gap-8 lg:py-4">
+            <dt className="w-14 shrink-0 text-small font-bold text-ink sm:text-base">{fact.term}</dt>
+            <dd className="text-small leading-copy text-ink-soft break-keep sm:text-base">{fact.detail}</dd>
+          </div>
+        ))}
+      </dl>
     </section>
   );
 }

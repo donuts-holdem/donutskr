@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { connection } from "next/server";
+import { Suspense } from "react";
 import { ActivityCard, coverUrl } from "@/components/activities/ActivityCard";
+import { CalendarAnchor } from "@/components/activities/CalendarAnchor";
 import { EmptyHand } from "@/components/activities/EmptyHand";
 import { MonthCalendar } from "@/components/activities/MonthCalendar";
 import { PhotoGallery } from "@/components/activities/PhotoGallery";
@@ -23,26 +25,12 @@ import aplPoster from "@/public/apl-intercollegiate-poster.png";
 
 export const metadata: Metadata = pageMetadata({ absoluteTitle: "DO:NUTS · 대학생 포커 클럽 도너츠", path: "/" });
 
-export default async function HomePage({ searchParams }: { searchParams: Promise<{ month?: string; withdrawn?: string }> }) {
+type HomeSearchParams = Promise<{ month?: string; withdrawn?: string }>;
+
+/** 첫 화면과 클럽 소개를 먼저 보내고, 활동 조회가 필요한 부분은 준비되는 대로 이어 보낸다. */
+export default async function HomePage({ searchParams }: { searchParams: HomeSearchParams }) {
   await connection();
-  const now = new Date();
-  const params = await searchParams;
-  const month = parseMonth(params.month, now);
-  const [open, monthActivities, photoPaths] = await Promise.all([listOpenActivities(now), listMonthActivities(month), listRecentPhotoPaths(PICTURE_SLOTS)]);
-  const current = open.filter(activity => isCurrent(activity, now));
-  const upcoming = open.filter(activity => !isCurrent(activity, now));
-  const showApl = aplEventActive(now);
-  const withPhotos = monthActivities.filter(activity => activity.activity_photos.length > 0);
-  const calendarItems = [
-    ...monthActivities.map(activity => ({ ...activity, href: `/activities/${activity.id}` })),
-    APL_ACTIVITY,
-  ];
-  const hasOpen = current.length + upcoming.length > 0 || showApl;
-  const emptyMonth = monthActivities.length === 0 && !kstDay(APL_ACTIVITY.starts_at).startsWith(monthKey(month));
-  const lastMonth = emptyMonth
-    ? latestMonthBefore(month, [APL_ACTIVITY.starts_at, await lastStartBefore(month)].filter(startsAt => startsAt !== null))
-    : null;
-  const lastMonthLink = lastMonth && { href: `/?month=${monthKey(lastMonth)}#calendar`, label: `${lastMonth.month}월 활동 보기` };
+  const photos = listRecentPhotoPaths(PICTURE_SLOTS).then(paths => paths.map(path => publicStorageUrl("activity-photos", path)!));
 
   return (
     <>
@@ -72,12 +60,61 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
           </div>
         </div>
         <CardTable
-          photos={photoPaths.map(path => publicStorageUrl("activity-photos", path)!)}
+          photos={photos}
           className="-z-10 mt-4 -mb-24 -ml-8 h-120 md:absolute md:top-1/2 md:left-1/2 md:m-0 md:h-auto md:-translate-y-1/2"
         />
       </section>
 
-      <div className="mx-auto w-full max-w-page px-5 pb-20 sm:px-9 sm:pb-28">
+      <div className="mx-auto flow-root w-full max-w-page px-5 pb-20 sm:px-9 sm:pb-28">
+      {/* 한 화면 높이를 비워 두어 활동이 들어올 때 보이는 내용이 밀리지 않게 한다. */}
+      <Suspense fallback={<div className="min-h-dvh"><p role="status" className="sr-only">활동을 불러오는 중입니다.</p></div>}>
+        <Activities searchParams={searchParams} />
+      </Suspense>
+
+      {/* 클럽 소개. 지난 대회 그림을 크게 두고 사실 세 줄을 나란히 놓는다. */}
+      <section aria-label="클럽 소개" className="mt-20 grid gap-8 sm:mt-28 lg:grid-cols-12 lg:items-end lg:gap-12">
+        <Image
+          src={eventScene}
+          alt="2024년 COEX 대학 홀덤 대회에서 대학별 배너 앞 테이블에 둘러앉은 참가자들의 일러스트"
+          sizes="(min-width: 1024px) 640px, 100vw"
+          className="h-auto w-full rounded-feature lg:col-span-7"
+        />
+        <dl className="divide-y divide-line border-y border-line lg:col-span-5">
+          {CLUB_FACTS.map(fact => (
+            <div key={fact.term} className="py-6 sm:py-7">
+              <dt className="text-3xl leading-none font-bold tracking-title text-orange-ink sm:text-4xl">{fact.term}</dt>
+              <dd className="mt-3 text-base leading-relaxed text-ink-soft break-keep sm:text-lg">{fact.detail}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+      </div>
+    </>
+  );
+}
+
+async function Activities({ searchParams }: { searchParams: HomeSearchParams }) {
+  const now = new Date();
+  const params = await searchParams;
+  const month = parseMonth(params.month, now);
+  const [open, monthActivities, lastStart] = await Promise.all([listOpenActivities(now), listMonthActivities(month), lastStartBefore(month)]);
+  const current = open.filter(activity => isCurrent(activity, now));
+  const upcoming = open.filter(activity => !isCurrent(activity, now));
+  const showApl = aplEventActive(now);
+  const withPhotos = monthActivities.filter(activity => activity.activity_photos.length > 0);
+  const calendarItems = [
+    ...monthActivities.map(activity => ({ ...activity, href: `/activities/${activity.id}` })),
+    APL_ACTIVITY,
+  ];
+  const hasOpen = current.length + upcoming.length > 0 || showApl;
+  const emptyMonth = monthActivities.length === 0 && !kstDay(APL_ACTIVITY.starts_at).startsWith(monthKey(month));
+  const lastMonth = emptyMonth
+    ? latestMonthBefore(month, [APL_ACTIVITY.starts_at, lastStart].filter(startsAt => startsAt !== null))
+    : null;
+  const lastMonthLink = lastMonth && { href: `/?month=${monthKey(lastMonth)}#calendar`, label: `${lastMonth.month}월 활동 보기` };
+
+  return (
+    <>
       {params.withdrawn && (
         <p role="status" className="mt-10 rounded-card bg-quiet px-5 py-4 text-small text-ink-soft">탈퇴가 완료되었습니다. 그동안 함께해 주셔서 고맙습니다.</p>
       )}
@@ -101,7 +138,7 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
         </section>
       )}
 
-      <div id="calendar" className="mt-20 sm:mt-28">
+      <CalendarAnchor className="mt-20 sm:mt-28">
         <MonthCalendar month={month} items={calendarItems} today={kstDay(now.toISOString())} />
         {/* 휴대폰의 빈 달에는 달력이 없어 안내가 달 제목 바로 아래로 온다. */}
         <div className={cn("sm:mt-8", !emptyMonth && "mt-8")}>
@@ -114,7 +151,7 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
             </p>
           )}
         </div>
-      </div>
+      </CalendarAnchor>
 
       {withPhotos.length > 0 && (
         <section aria-labelledby="gallery-title" className="mt-20 sm:mt-28">
@@ -136,25 +173,6 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
           </div>
         </section>
       )}
-
-      {/* 클럽 소개. 지난 대회 그림을 크게 두고 사실 세 줄을 나란히 놓는다. */}
-      <section aria-label="클럽 소개" className="mt-20 grid gap-8 sm:mt-28 lg:grid-cols-12 lg:items-end lg:gap-12">
-        <Image
-          src={eventScene}
-          alt="2024년 COEX 대학 홀덤 대회에서 대학별 배너 앞 테이블에 둘러앉은 참가자들의 일러스트"
-          sizes="(min-width: 1024px) 640px, 100vw"
-          className="h-auto w-full rounded-feature lg:col-span-7"
-        />
-        <dl className="divide-y divide-line border-y border-line lg:col-span-5">
-          {CLUB_FACTS.map(fact => (
-            <div key={fact.term} className="py-6 sm:py-7">
-              <dt className="text-3xl leading-none font-bold tracking-title text-orange-ink sm:text-4xl">{fact.term}</dt>
-              <dd className="mt-3 text-base leading-relaxed text-ink-soft break-keep sm:text-lg">{fact.detail}</dd>
-            </div>
-          ))}
-        </dl>
-      </section>
-      </div>
     </>
   );
 }

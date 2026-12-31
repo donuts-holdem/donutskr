@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { connection } from "next/server";
+import { Suspense } from "react";
 import { InstagramIcon } from "@/components/site/InstagramIcon";
 import { SiteBar } from "@/components/site/SiteBar";
 import { AccountNav, type AccountLink, SiteNav } from "@/components/site/SiteNav";
@@ -9,19 +10,23 @@ import { getMemberSession } from "@/lib/members/server";
 import { INSTAGRAM_HANDLE, INSTAGRAM_URL } from "@/lib/site/links";
 import logo from "@/public/donuts-logo-trimmed.png";
 
+const GUEST_LINKS: AccountLink[] = [{ href: "/login", label: "로그인" }, { href: "/join", label: "가입하기", primary: true }];
+
+/** 로그인 상태에 맞는 계정 메뉴. 회원 확인을 기다리는 동안 화면을 막지 않도록 Suspense 안에서만 쓴다. */
+async function SessionNav() {
+  const { user, member } = await getMemberSession().catch(() => ({ user: null, member: null }));
+  if (member) return <AccountNav links={[{ href: "/my", label: "마이페이지" }]} />;
+  if (user) return <AccountNav links={[{ href: "/join", label: "가입 마저 하기", primary: true }]} />;
+  return <AccountNav links={GUEST_LINKS} />;
+}
+
 export async function SiteHeader() {
   await connection();
-  const { user, member } = await getMemberSession().catch(() => ({ user: null, member: null }));
   const links = [
     { href: "/", label: "활동" },
     { href: "/programs", label: "프로그램" },
     ...(aplEventActive(new Date()) ? [{ href: "/apl", label: "APL 신청" }] : []),
   ];
-  const account: AccountLink[] = member
-    ? [{ href: "/my", label: "마이페이지" }]
-    : user
-      ? [{ href: "/join", label: "가입 마저 하기", primary: true }]
-      : [{ href: "/login", label: "로그인" }, { href: "/join", label: "가입하기", primary: true }];
   return (
     <SiteBar>
       <Link
@@ -34,7 +39,10 @@ export async function SiteHeader() {
         <SiteNav links={links} />
       </div>
       <div className="shrink-0 sm:border-l sm:border-line sm:pl-4">
-        <AccountNav links={account} />
+        {/* 기다리는 동안 같은 너비를 비워 두어 메뉴가 밀리지 않게 한다. */}
+        <Suspense fallback={<div inert className="invisible"><AccountNav links={GUEST_LINKS} /></div>}>
+          <SessionNav />
+        </Suspense>
       </div>
     </SiteBar>
   );
