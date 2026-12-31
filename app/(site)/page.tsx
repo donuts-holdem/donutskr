@@ -82,28 +82,22 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
         <p role="status" className="mt-10 rounded-card bg-quiet px-5 py-4 text-small text-ink-soft">탈퇴가 완료되었습니다. 그동안 함께해 주셔서 고맙습니다.</p>
       )}
 
-      {/* 열린 활동도 이 달 활동도 없으면 빈 안내가 겹치므로 달력 자리에서 한 번만 말한다. */}
-      {(hasOpen || !emptyMonth) && (
+      {/* 달력 위에는 보고 있는 달에 따라 달라지는 것을 두지 않는다. 달을 넘길 때 화살표가 밀린다. */}
+      {hasOpen && (
         <section aria-labelledby="now-title" className="mt-16 sm:mt-24">
           <h2 id="now-title" className="text-2xl font-bold tracking-title sm:text-step">지금 모집·진행 중</h2>
-          {!hasOpen ? (
-            <div className="mt-6">
-              <EmptyHand>{nothingOpen}</EmptyHand>
-            </div>
-          ) : (
-            <ul className="mt-6 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
-              {showApl && (
-                <li>
-                  <ActivityCard href={APL_ACTIVITY.href} activity={APL_ACTIVITY} cover={aplPoster} />
-                </li>
-              )}
-              {[...current, ...upcoming].map(activity => (
-                <li key={activity.id}>
-                  <ActivityCard activity={activity} href={`/activities/${activity.id}`} cover={coverUrl(activity.activity_photos)} status={isCurrent(activity, now) ? "진행 중" : "예정"} />
-                </li>
-              ))}
-            </ul>
-          )}
+          <ul className="mt-6 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+            {showApl && (
+              <li>
+                <ActivityCard href={APL_ACTIVITY.href} activity={APL_ACTIVITY} cover={aplPoster} />
+              </li>
+            )}
+            {[...current, ...upcoming].map(activity => (
+              <li key={activity.id}>
+                <ActivityCard activity={activity} href={`/activities/${activity.id}`} cover={coverUrl(activity.activity_photos)} status={isCurrent(activity, now) ? "진행 중" : "예정"} />
+              </li>
+            ))}
+          </ul>
         </section>
       )}
 
@@ -121,6 +115,7 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
             <EmptyHand more={lastMonthLink}>{nothingOpen}</EmptyHand>
           )}
         />
+        {!hasOpen && !emptyMonth && <div className="mt-8"><EmptyHand>{nothingOpen}</EmptyHand></div>}
       </div>
 
       {withPhotos.length > 0 && (
