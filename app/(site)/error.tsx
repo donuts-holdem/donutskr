@@ -1,6 +1,6 @@
 "use client";
 
-import { StatusView } from "@/components/site/StatusView";
+import { StatusView, statusButton } from "@/components/site/StatusView";
 
 export default function SiteError({ unstable_retry }: { error: Error & { digest?: string }; unstable_retry: () => void }) {
   return (
@@ -9,7 +9,7 @@ export default function SiteError({ unstable_retry }: { error: Error & { digest?
         <button
           type="button"
           onClick={() => unstable_retry()}
-          className="rounded-control bg-orange-ink px-6 py-4 text-small font-bold text-white transition-colors hover:bg-orange-deep focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange"
+          className={statusButton}
         >
           다시 시도
         </button>

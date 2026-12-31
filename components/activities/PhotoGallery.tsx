@@ -3,9 +3,10 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import type { ActivityPhoto } from "@/lib/activities/types";
+import { cn } from "@/lib/utils";
 
-/** 사진 격자와 전체 화면 보기(←/→, Esc). */
-export function PhotoGallery({ photos, title, urls }: { photos: ActivityPhoto[]; title: string; urls: Record<string, string> }) {
+/** 사진 격자와 전체 화면 보기(←/→, Esc). lead면 격자 대신 첫 사진 한 장을 크게 보여 준다. */
+export function PhotoGallery({ photos, title, urls, lead = false }: { photos: ActivityPhoto[]; title: string; urls: Record<string, string>; lead?: boolean }) {
   const [open, setOpen] = useState<number | null>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
 
@@ -27,21 +28,22 @@ export function PhotoGallery({ photos, title, urls }: { photos: ActivityPhoto[];
 
   return (
     <>
-      <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
-        {photos.map((photo, index) => (
+      <ul className={cn(!lead && "grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4")}>
+        {(lead ? photos.slice(0, 1) : photos).map((photo, index) => (
           <li key={photo.id}>
             <button
               type="button"
               onClick={() => setOpen(index)}
-              className="block w-full overflow-hidden rounded-card bg-quiet focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange"
+              className={cn(lead ? "rounded-feature" : "rounded-card", "block w-full overflow-hidden bg-quiet focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange")}
             >
               <Image
                 src={urls[photo.id]}
                 alt={`${title} 사진 ${index + 1}`}
                 width={photo.width}
                 height={photo.height}
-                sizes="(min-width: 1024px) 280px, 50vw"
-                className="aspect-square w-full object-cover transition-transform hover:scale-105"
+                sizes={lead ? "(min-width: 1024px) 740px, 100vw" : "(min-width: 1024px) 280px, 50vw"}
+                priority={lead}
+                className={cn(lead ? "aspect-video" : "aspect-square transition-transform hover:scale-105", "w-full object-cover")}
               />
             </button>
           </li>

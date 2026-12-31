@@ -6,8 +6,8 @@ import { ActivityCard, coverUrl } from "@/components/activities/ActivityCard";
 import { EmptyHand } from "@/components/activities/EmptyHand";
 import { MonthCalendar } from "@/components/activities/MonthCalendar";
 import { PhotoGallery } from "@/components/activities/PhotoGallery";
-import { kstDay, parseMonth } from "@/lib/activities/calendar";
-import { listMonthActivities, listOpenActivities, listRecentPhotoPaths } from "@/lib/activities/server";
+import { kstDay, latestMonthBefore, monthKey, parseMonth } from "@/lib/activities/calendar";
+import { lastStartBefore, listMonthActivities, listOpenActivities, listRecentPhotoPaths } from "@/lib/activities/server";
 import { isCurrent } from "@/lib/activities/types";
 import { APL_ACTIVITY, aplEventActive } from "@/lib/applications/apl-event";
 import { CLUB_FACTS } from "@/lib/site/facts";
@@ -34,9 +34,15 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
   const withPhotos = monthActivities.filter(activity => activity.activity_photos.length > 0);
   const calendarItems = [
     ...monthActivities.map(activity => ({ ...activity, href: `/activities/${activity.id}` })),
-    ...(showApl ? [APL_ACTIVITY] : []),
+    APL_ACTIVITY,
   ];
   const hasOpen = current.length + upcoming.length > 0 || showApl;
+  const emptyMonth = monthActivities.length === 0 && !kstDay(APL_ACTIVITY.starts_at).startsWith(monthKey(month));
+  const lastMonth = emptyMonth
+    ? latestMonthBefore(month, [APL_ACTIVITY.starts_at, await lastStartBefore(month)].filter(startsAt => startsAt !== null))
+    : null;
+  const lastMonthLink = lastMonth && { href: `/?month=${monthKey(lastMonth)}#calendar`, label: `${lastMonth.month}월 활동 보기` };
+  const nothingOpen = "지금 모집 중인 활동이 없습니다. 새 활동은 가입 후 공지톡방에서 가장 먼저 알려 드립니다.";
 
   return (
     <>
@@ -76,30 +82,45 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
         <p role="status" className="mt-10 rounded-card bg-quiet px-5 py-4 text-small text-ink-soft">탈퇴가 완료되었습니다. 그동안 함께해 주셔서 고맙습니다.</p>
       )}
 
-      <section aria-labelledby="now-title" className="mt-16 sm:mt-24">
-        <h2 id="now-title" className="text-2xl font-bold tracking-title sm:text-step">지금 모집·진행 중</h2>
-        {!hasOpen ? (
-          <div className="mt-6">
-            <EmptyHand>지금 모집 중인 활동이 없습니다. 새 활동은 가입 후 공지톡방에서 가장 먼저 알려 드립니다.</EmptyHand>
-          </div>
-        ) : (
-          <ul className="mt-6 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
-            {showApl && (
-              <li>
-                <ActivityCard href={APL_ACTIVITY.href} activity={APL_ACTIVITY} cover={aplPoster} />
-              </li>
-            )}
-            {[...current, ...upcoming].map(activity => (
-              <li key={activity.id}>
-                <ActivityCard activity={activity} href={`/activities/${activity.id}`} cover={coverUrl(activity.activity_photos)} status={isCurrent(activity, now) ? "진행 중" : "예정"} />
-              </li>
-            ))}
-          </ul>
-        )}
-      </section>
+      {/* 열린 활동도 이 달 활동도 없으면 빈 안내가 겹치므로 달력 자리에서 한 번만 말한다. */}
+      {(hasOpen || !emptyMonth) && (
+        <section aria-labelledby="now-title" className="mt-16 sm:mt-24">
+          <h2 id="now-title" className="text-2xl font-bold tracking-title sm:text-step">지금 모집·진행 중</h2>
+          {!hasOpen ? (
+            <div className="mt-6">
+              <EmptyHand>{nothingOpen}</EmptyHand>
+            </div>
+          ) : (
+            <ul className="mt-6 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+              {showApl && (
+                <li>
+                  <ActivityCard href={APL_ACTIVITY.href} activity={APL_ACTIVITY} cover={aplPoster} />
+                </li>
+              )}
+              {[...current, ...upcoming].map(activity => (
+                <li key={activity.id}>
+                  <ActivityCard activity={activity} href={`/activities/${activity.id}`} cover={coverUrl(activity.activity_photos)} status={isCurrent(activity, now) ? "진행 중" : "예정"} />
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
+      )}
 
       <div id="calendar" className="mt-20 sm:mt-28">
-        <MonthCalendar month={month} items={calendarItems} today={kstDay(now.toISOString())} />
+        <MonthCalendar
+          month={month}
+          items={calendarItems}
+          today={kstDay(now.toISOString())}
+          empty={hasOpen ? (
+            <p className="border-t border-line py-8 text-base text-ink-soft">
+              {month.month}월에 등록된 활동이 없습니다.{" "}
+              {lastMonthLink && <Link href={lastMonthLink.href} scroll={false} className="font-bold text-orange-ink underline-offset-2 hover:underline">{lastMonthLink.label}</Link>}
+            </p>
+          ) : (
+            <EmptyHand more={lastMonthLink}>{nothingOpen}</EmptyHand>
+          )}
+        />
       </div>
 
       {withPhotos.length > 0 && (

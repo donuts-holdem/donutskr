@@ -37,6 +37,12 @@ export function kstDay(iso: string) {
   return new Date(new Date(iso).getTime() + KST_OFFSET_MS).toISOString().slice(0, 10);
 }
 
+/** 시작 시각들 가운데 그 달보다 앞선 가장 최근 달. 없으면 null. */
+export function latestMonthBefore(key: MonthKey, startsAt: readonly string[]): MonthKey | null {
+  const latest = startsAt.map(iso => kstDay(iso).slice(0, 7)).filter(month => month < monthKey(key)).sort().at(-1);
+  return latest ? { year: Number(latest.slice(0, 4)), month: Number(latest.slice(5)) } : null;
+}
+
 /** 일요일 시작 6×7 이하 격자. 다른 달 칸은 null. */
 export function monthGrid(key: MonthKey): (string | null)[][] {
   const first = new Date(Date.UTC(key.year, key.month - 1, 1));

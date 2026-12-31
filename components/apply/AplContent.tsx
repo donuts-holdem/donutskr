@@ -18,7 +18,7 @@ const OVERVIEW_FACTS = [
 ] as const;
 
 /** 1단계 첫 화면: 포스터와 핵심 정보. 신청 시작 버튼은 AplFlow가 바로 아래에 붙인다. */
-export function AplOverview() {
+export function AplOverview({ closed = false }: { closed?: boolean }) {
   return (
     <section aria-labelledby="apl-overview-title" className="sm:flex sm:items-start sm:gap-8 lg:gap-12">
       <Image
@@ -29,13 +29,15 @@ export function AplOverview() {
         className="float-left mr-4 mb-3 block h-auto w-28 shrink-0 rounded-control sm:float-none sm:m-0 sm:w-56 sm:rounded-card lg:w-64"
       />
       {/* 휴대폰에서는 포스터를 작게 띄워 제목·설명이 옆을 감싸고, 핵심 정보는 그 아래 전체 폭으로 내려간다. */}
-      <div className="min-w-0">
+      <div className="min-w-0 sm:flex-1">
         <h2 id="apl-overview-title" className="text-xl font-bold tracking-title break-keep sm:text-step">
           학교의 이름을 걸고, 하나의 팀으로.
         </h2>
-        <p className="mt-2 max-w-2xl text-small leading-copy text-ink-soft break-keep sm:mt-3 sm:text-base">
-          각 학교를 대표하는 4인 1팀, 총 10개 학교의 10개 팀이 출전하여 총 600만 원의 장학금을 두고 경쟁합니다.
-        </p>
+        {!closed && (
+          <p className="mt-2 max-w-2xl text-small leading-copy text-ink-soft break-keep sm:mt-3 sm:text-base">
+            각 학교를 대표하는 4인 1팀, 총 10개 학교의 10개 팀이 출전하여 총 600만 원의 장학금을 두고 경쟁합니다.
+          </p>
+        )}
         <dl className="clear-left mt-5 max-w-2xl divide-y divide-line-soft border-y border-line-soft">
           {OVERVIEW_FACTS.map(fact => (
             <div key={fact.term} className="flex gap-5 py-3">
@@ -50,7 +52,7 @@ export function AplOverview() {
 }
 
 /** 1단계 아래쪽 읽을거리: 지난 대회 사진과 이어 온 이야기. */
-export function AplStory() {
+export function AplStory({ closed = false }: { closed?: boolean }) {
   return (
     <Prose aria-labelledby="apl-story-title">
       <div className="grid gap-4 sm:grid-cols-2">
@@ -58,8 +60,8 @@ export function AplStory() {
         <Image src={cartoonBanners} alt="대학별 배너가 있는 대회장에서 함께 플레이하는 참가자들의 카툰 일러스트" sizes="(min-width: 640px) 50vw, 100vw" className="block h-auto w-full rounded-xl sm:h-full sm:object-cover" />
       </div>
       <h2 id="apl-story-title" className="mt-8">대학 홀덤의 역사를 이어, APL과 함께.</h2>
-      <p>2023년과 2024년 삼성동 COEX에서 열린 한국 대학 홀덤 대회를 계승하는 이벤트입니다. 올해는 대한민국을 대표하는 포커 대회 APL과 함께 새로운 무대를 만들어 갑니다.</p>
-      <p>학교별 신청 인원에 맞춰 일정을 조율한 뒤 예선전을 진행할 예정입니다.</p>
+      <p>2023년과 2024년 삼성동 COEX에서 열린 한국 대학 홀덤 대회를 계승하는 이벤트입니다. 2026년에는 대한민국을 대표하는 포커 대회 APL과 함께 새로운 무대를 만들어 갑니다.</p>
+      {!closed && <p>학교별 신청 인원에 맞춰 일정을 조율한 뒤 예선전을 진행할 예정입니다.</p>}
     </Prose>
   );
 }

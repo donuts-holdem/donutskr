@@ -85,6 +85,24 @@ export async function listRecentPhotoPaths(count: number): Promise<string[]> {
   return data.map(photo => photo.path);
 }
 
+/** 그 달보다 먼저 시작한 가장 최근 활동의 시작 시각. 빈 달에서 지난 활동으로 가는 링크에만 쓰므로 실패하면 null. */
+export async function lastStartBefore(key: MonthKey): Promise<string | null> {
+  const supabase = await createServerSupabase();
+  const { data, error } = await supabase
+    .from("activities")
+    .select("starts_at")
+    .eq("published", true)
+    .lt("starts_at", monthRange(key).start.toISOString())
+    .order("starts_at", { ascending: false })
+    .limit(1)
+    .maybeSingle();
+  if (error) {
+    console.error("last activity unavailable", error.message);
+    return null;
+  }
+  return data?.starts_at ?? null;
+}
+
 /** 사이트맵용 공개 활동(상세 주소와 마지막 수정 시각). */
 export async function listSitemapActivities(): Promise<{ id: string; updated_at: string }[]> {
   const supabase = await createServerSupabase();

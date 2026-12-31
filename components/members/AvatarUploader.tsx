@@ -1,8 +1,8 @@
 "use client";
 
-import Image from "next/image";
 import { useRef, useState, useTransition } from "react";
 import { setAvatar } from "@/app/members/actions";
+import { PortraitCard } from "@/components/members/PortraitCard";
 import { IMAGE_ACCEPT, UploadError, uploadImage } from "@/lib/image-upload";
 
 export function AvatarUploader({ memberId, url, name }: { memberId: string; url: string | null; name: string }) {
@@ -27,25 +27,21 @@ export function AvatarUploader({ memberId, url, name }: { memberId: string; url:
   }
 
   return (
-    <div className="flex flex-col items-start gap-2">
+    <div className="space-y-6">
       <button
         type="button"
         onClick={() => input.current?.click()}
         disabled={pending}
         aria-busy={pending}
-        className="group relative size-28 overflow-hidden rounded-full bg-quiet focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange sm:size-32"
+        className="group relative block w-full rounded-card focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white disabled:cursor-wait"
       >
-        {preview ? (
-          <Image src={preview} alt={`${name} 프로필 사진`} fill sizes="128px" className="object-cover" unoptimized={preview.startsWith("blob:")} />
-        ) : (
-          <span className="grid size-full place-items-center text-3xl font-bold text-ink-faint">{name.slice(0, 1)}</span>
-        )}
-        <span className="absolute inset-x-0 bottom-0 bg-ink/70 py-1.5 text-center text-micro font-bold text-white opacity-90 group-hover:opacity-100">
-          {pending ? "올리는 중…" : "사진 변경"}
+        <PortraitCard name={name} url={preview} />
+        <span className="absolute inset-x-2 bottom-0 translate-y-1/2 rounded-pill bg-ink py-1 text-center sm:py-2 text-micro font-bold text-white transition-colors group-hover:bg-ink-soft sm:inset-x-12">
+          {pending ? "올리는 중…" : preview ? "사진 변경" : "사진 올리기"}
         </span>
       </button>
       <input ref={input} type="file" accept={IMAGE_ACCEPT} className="sr-only" tabIndex={-1} aria-hidden="true" onChange={event => onFile(event.target.files?.[0])} />
-      {error && <p role="alert" className="text-xs text-error">{error}</p>}
+      {error && <p role="alert" className="rounded-control bg-bg px-3 py-2 text-xs text-error">{error}</p>}
     </div>
   );
 }

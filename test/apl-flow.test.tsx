@@ -4,13 +4,16 @@ import { getAplSchedule } from "@/lib/applications/apl-schedule";
 
 const submit = vi.hoisted(() => vi.fn());
 vi.mock("@/app/apply/actions", () => ({ submitAplApplication: submit }));
+// 테스트 환경은 png를 크기 정보 없이 불러와 next/image가 그리지 못한다.
+vi.mock("@/components/apply/AplContent", () => ({ AplOverview: () => <p>개요</p>, AplStory: () => <p>이야기</p> }));
 
+import { AplClosed } from "@/components/apply/AplClosed";
 import { AplFlow } from "@/components/apply/AplFlow";
 
 const schedule = getAplSchedule(new Date("2026-12-10T12:00:00+09:00"));
 
-function renderFlow(view = schedule) {
-  return render(<AplFlow overview={<p>개요</p>} story={<p>이야기</p>} details={<p>상세</p>} qualified={<p>진출 현황</p>} schedule={view} />);
+function renderFlow() {
+  return render(<AplFlow overview={<p>개요</p>} story={<p>이야기</p>} details={<p>상세</p>} qualified={<p>진출 현황</p>} schedule={schedule} />);
 }
 
 function fillBasicInfo() {
@@ -98,12 +101,13 @@ describe("DO:NUTS × APL 참가신청 흐름", () => {
     expect(localStorage.getItem("donuts-apl-team-submitted-v2")).toBe("1");
   });
 
-  it("신청 기간이 끝나면 제출 버튼을 막는다", () => {
-    renderFlow(getAplSchedule(new Date("2026-12-18T09:00:00+09:00")));
-    toBasicInfo();
-    fillBasicInfo();
-    const form = screen.getByRole("heading", { name: "참가 신청 - 일정" }).closest("form")!;
-    expect(within(form).getByRole("button", { name: "신청 마감" })).toBeDisabled();
+  it("신청 기간이 끝나면 신청 단계 없이 끝났다는 사실만 보여 준다", () => {
+    const { rerender } = render(<AplClosed ended={false} />);
+    expect(screen.getByText(/참가 신청이 끝났습니다/)).toBeVisible();
+    rerender(<AplClosed ended />);
+    expect(screen.getByText("대회가 끝났습니다.")).toBeVisible();
+    expect(screen.queryByRole("navigation", { name: "신청 단계" })).toBeNull();
+    expect(screen.queryByRole("button")).toBeNull();
   });
 
   it("신청한 기기에서는 완료 화면부터 보여 주고 다시 신청할 수 있다", () => {

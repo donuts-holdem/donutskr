@@ -57,8 +57,8 @@ export function ActivityCard({ activity, href, cover, status, note, headingLevel
   );
 }
 
-/** 사진 없는 활동의 카드 면. 날짜는 카드 글에도 있어 읽어 주지 않는다. */
-function DateFace({ startsAt }: { startsAt: string }) {
+/** 사진 없는 활동의 카드 면. 날짜는 옆 글에도 있어 읽어 주지 않는다. */
+export function DateFace({ startsAt }: { startsAt: string }) {
   const [, month, day] = kstDay(startsAt).split("-").map(Number);
   return (
     <div aria-hidden="true" className="size-full text-white">

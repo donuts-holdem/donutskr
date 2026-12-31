@@ -7,8 +7,13 @@ const WEEKDAYS = ["일", "월", "화", "수", "목", "금", "토"];
 
 export type CalendarItem = { id: string; title: string; starts_at: string; ends_at: string | null; href: string };
 
-/** 그 달 활동. 데스크톱은 월간 격자, 휴대폰은 날짜순 목록. 활동이 없으면 짧은 안내만. */
-export function MonthCalendar({ month, items, today }: { month: MonthKey; items: readonly CalendarItem[]; today: string }) {
+/** 그 달 활동. 데스크톱은 월간 격자, 휴대폰은 날짜순 목록. 활동이 없으면 empty만. */
+export function MonthCalendar({ month, items, today, empty }: {
+  month: MonthKey;
+  items: readonly CalendarItem[];
+  today: string;
+  empty: React.ReactNode;
+}) {
   const monthPrefix = monthKey(month);
   const byDay = new Map<string, CalendarItem[]>();
   for (const item of items) {
@@ -35,14 +40,7 @@ export function MonthCalendar({ month, items, today }: { month: MonthKey; items:
         </nav>
       </div>
 
-      {inMonth.length === 0 ? (
-        <p className="border-t border-line py-8 text-base text-ink-soft">
-          {month.month}월에 등록된 활동이 없습니다.{" "}
-          <Link href={`/?month=${monthKey(prev)}#calendar`} scroll={false} className="font-bold text-orange-ink underline-offset-2 hover:underline">
-            {prev.month}월 보기
-          </Link>
-        </p>
-      ) : (
+      {inMonth.length === 0 ? empty : (
         <>
           <ol className="divide-y divide-line border-y border-line sm:hidden">
             {inMonth.map(item => (

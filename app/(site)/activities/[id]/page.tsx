@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { KindBadge } from "@/components/activities/ActivityCard";
+import { DateFace, KindBadge } from "@/components/activities/ActivityCard";
 import { PhotoGallery } from "@/components/activities/PhotoGallery";
 import { KakaoLink } from "@/components/apply/primitives";
 import { formatPeriod, kstDay } from "@/lib/activities/calendar";
@@ -32,6 +32,7 @@ export default async function ActivityPage({ params }: Props) {
   const activity = await getActivity((await params).id);
   if (!activity) notFound();
   const photos = activity.activity_photos;
+  const photoUrls = Object.fromEntries(photos.map(photo => [photo.id, publicStorageUrl("activity-photos", photo.path)!]));
   const base = siteUrl();
   const event = activity.published && activity.kind !== "프로그램"
     ? eventJsonLd(base, {
@@ -49,34 +50,39 @@ export default async function ActivityPage({ params }: Props) {
     <article className="mx-auto w-full max-w-page px-5 pt-10 pb-16 sm:px-9 sm:pt-14">
       <JsonLd data={event} />
       <Link href={`/?month=${kstDay(activity.starts_at).slice(0, 7)}#calendar`} className="text-small font-bold text-ink-mute hover:text-orange-ink">← 캘린더</Link>
-      <header className="mt-6 max-w-3xl">
-        <div className="flex flex-wrap items-center gap-2">
-          <KindBadge kind={activity.kind} />
-          {activity.is_recruiting && <span className="text-micro font-bold text-orange-ink">모집 중</span>}
-          {!activity.published && <span className="text-micro font-bold text-error">비공개(운영진만 보임)</span>}
-        </div>
-        <h1 className="mt-3 text-3xl font-bold leading-tight tracking-title break-keep sm:text-4xl">{activity.title}</h1>
-        <dl className="mt-5 space-y-2 text-small">
-          <Fact label="일시">{formatPeriod(activity.starts_at, activity.ends_at)}</Fact>
-          {activity.location && <Fact label="장소">{activity.location}</Fact>}
-          {activity.partner_name && <Fact label="제휴">{activity.partner_name}{activity.partner_benefit && ` · ${activity.partner_benefit}`}</Fact>}
-        </dl>
-        {activity.summary && <p className="mt-5 text-base leading-copy text-ink-soft break-keep">{activity.summary}</p>}
-        {activity.kakao_link && <div className="mt-6"><KakaoLink href={activity.kakao_link}>카카오톡으로 참여하기</KakaoLink></div>}
-      </header>
+      <div className="mt-6 grid gap-x-12 gap-y-10 lg:grid-cols-3">
+        <header className="lg:col-span-2">
+          {photos.length > 0
+            ? <PhotoGallery lead title={activity.title} photos={photos} urls={photoUrls} />
+            : <div className="relative isolate h-48 overflow-hidden rounded-feature bg-orange-ink sm:h-72"><DateFace startsAt={activity.starts_at} /></div>}
+          <div className="mt-8 flex flex-wrap items-center gap-2">
+            <KindBadge kind={activity.kind} />
+            {activity.is_recruiting && <span className="text-micro font-bold text-orange-ink">모집 중</span>}
+            {!activity.published && <span className="text-micro font-bold text-error">비공개(운영진만 보임)</span>}
+          </div>
+          <h1 className="mt-3 text-3xl leading-tight font-bold tracking-title text-balance break-keep sm:text-5xl">{activity.title}</h1>
+          {activity.summary && <p className="mt-5 text-base leading-copy text-ink-soft break-keep sm:text-lg">{activity.summary}</p>}
+        </header>
 
-      {activity.body_html && (
-        <div className="rich-text mt-10 max-w-3xl border-t border-line-soft pt-8" dangerouslySetInnerHTML={{ __html: activity.body_html }} />
-      )}
+        {/* 언제·어디서·참여. 데스크톱에서는 본문을 읽는 동안 오른쪽에 붙어 따라온다. */}
+        <aside aria-label="일정과 참여" className="self-start rounded-feature bg-orange-wash p-5 sm:p-8 lg:sticky lg:top-24 lg:row-span-2">
+          <dl className="space-y-5">
+            <Fact label="일시">{formatPeriod(activity.starts_at, activity.ends_at)}</Fact>
+            {activity.location && <Fact label="장소">{activity.location}</Fact>}
+            {activity.partner_name && <Fact label="제휴">{activity.partner_name}{activity.partner_benefit && ` · ${activity.partner_benefit}`}</Fact>}
+          </dl>
+          {activity.kakao_link && <KakaoLink href={activity.kakao_link} className="mt-7 w-full">카카오톡으로 참여하기</KakaoLink>}
+        </aside>
 
-      {photos.length > 0 && (
-        <section aria-labelledby="photos-title" className="mt-12">
-          <h2 id="photos-title" className="mb-4 text-xl font-bold tracking-title">사진 <span className="text-small font-normal text-ink-mute">{photos.length}장</span></h2>
-          <PhotoGallery
-            title={activity.title}
-            photos={photos}
-            urls={Object.fromEntries(photos.map(photo => [photo.id, publicStorageUrl("activity-photos", photo.path)!]))}
-          />
+        {activity.body_html && (
+          <div className="rich-text lg:col-span-2" dangerouslySetInnerHTML={{ __html: activity.body_html }} />
+        )}
+      </div>
+
+      {photos.length > 1 && (
+        <section aria-labelledby="photos-title" className="mt-16">
+          <h2 id="photos-title" className="mb-4 text-2xl font-bold tracking-title">사진 <span className="text-small font-normal text-ink-mute">{photos.length}장</span></h2>
+          <PhotoGallery title={activity.title} photos={photos} urls={photoUrls} />
         </section>
       )}
     </article>
@@ -85,9 +91,9 @@ export default async function ActivityPage({ params }: Props) {
 
 function Fact({ label, children }: { label: string; children: React.ReactNode }) {
   return (
-    <div className="flex gap-4">
-      <dt className="w-10 shrink-0 text-ink-mute">{label}</dt>
-      <dd className="min-w-0 break-keep">{children}</dd>
+    <div>
+      <dt className="text-small text-ink-mute">{label}</dt>
+      <dd className="mt-1 text-base font-bold break-keep">{children}</dd>
     </div>
   );
 }

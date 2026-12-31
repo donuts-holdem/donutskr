@@ -32,7 +32,7 @@ function fitText(context: CanvasRenderingContext2D, text: string, maxWidth: numb
 /** 프로필 사진·입상 기록·누적 상금을 4:5 이미지(1080×1350, 인스타그램 피드 비율)로 그린다. */
 export async function drawProfileImage(input: { name: string; school: string; avatarUrl: string | null; total: number; results: ShareResult[] }) {
   // 캔버스는 웹폰트를 기다리지 않으므로, 그릴 글자가 든 분할 파일을 먼저 받아 둔다.
-  const text = [input.name, input.school, "TOTAL EARNINGS 입상 기록 아직 승인된 기록이 없습니다 외 건 위 원 do-nuts.kr 0123456789,₩",
+  const text = [input.name, input.school, "누적 상금 입상 기록 아직 승인된 기록이 없습니다 외 건 위 원 do-nuts.kr 0123456789,₩",
     ...input.results.map(result => result.tournament_name)].join(" ");
   await Promise.all(["400", "700"].map(weight => document.fonts.load(`${weight} 32px "Wanted Sans Variable"`, text).catch(() => [])));
   const canvas = document.createElement("canvas");
@@ -81,7 +81,7 @@ export async function drawProfileImage(input: { name: string; school: string; av
 
   c.fillStyle = MUTE;
   c.font = `bold 26px ${FONT}`;
-  c.fillText("TOTAL EARNINGS", 100, 600);
+  c.fillText("누적 상금", 100, 600);
   c.fillStyle = ORANGE;
   c.font = `bold 96px ${FONT}`;
   c.fillText(`₩${input.total.toLocaleString("ko-KR")}`, 96, 700);
@@ -162,7 +162,7 @@ export function ShareImageButton(props: Parameters<typeof drawProfileImage>[0]) 
         onClick={save}
         disabled={state === "drawing"}
         aria-busy={state === "drawing"}
-        className="rounded-control bg-ink px-5 py-3 text-small font-bold text-white hover:bg-ink-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange disabled:cursor-wait"
+        className="inline-flex min-h-12 items-center rounded-pill bg-ink px-7 text-sm font-bold text-white transition-colors hover:bg-ink-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange disabled:cursor-wait"
       >
         {state === "drawing" ? "이미지 만드는 중…" : "프로필 이미지 저장"}
       </button>

@@ -26,7 +26,7 @@ export function NoticeRoomButton({ requestedAt }: { requestedAt: string | null }
         onClick={open}
         aria-busy={pending}
         className={cn(
-          "inline-flex items-center justify-center gap-2 rounded-xl bg-kakao px-5 py-3.5 text-lead font-bold text-kakao-ink transition-transform",
+          "inline-flex items-center justify-center gap-2 rounded-pill bg-kakao px-6 py-3.5 text-lead font-bold text-kakao-ink transition-transform",
           "hover:-translate-y-0.5 active:translate-y-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange",
         )}
       >

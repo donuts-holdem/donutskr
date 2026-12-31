@@ -88,3 +88,16 @@ export function CardBack({ className }: { className?: string }) {
     </div>
   );
 }
+
+/** 뒤집지 않은 카드 세 장을 부채처럼 겹친 장식. 자리는 className으로 정한다. */
+export function CardFan({ className }: { className: string }) {
+  return (
+    <div aria-hidden="true" className={className}>
+      <div className="relative w-48">
+        <CardBack className="absolute bottom-0 -left-24 -rotate-12" />
+        <CardBack className="absolute bottom-6 -left-4 rotate-2" />
+        <CardBack className="absolute bottom-0 left-16 rotate-16" />
+      </div>
+    </div>
+  );
+}
